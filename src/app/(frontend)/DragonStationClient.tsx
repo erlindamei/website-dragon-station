@@ -717,7 +717,6 @@ export default function App() {
                 </div>
                 <h3>{tier.name.toUpperCase()} ROOM</h3>
                 <span className="available-badge">Available</span>
-                <p className="tier-tagline">{tier.tagline}</p>
                 <ul aria-label={`Fasilitas ${tier.name}`} className="mt-3 flex flex-1 flex-col gap-2 text-sm text-(--muted)">
                   {tier.facilities.map((facility) => (
                     <li className="flex items-start gap-2" key={facility}>
