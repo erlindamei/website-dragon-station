@@ -257,7 +257,7 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedId, setSelectedId] = useState("deluxe-ps4");
-  const [duration, setDuration] = useState<number | "open">(2);
+  const [duration, setDuration] = useState<number>(2);
   const [date, setDate] = useState(today);
   const [time, setTime] = useState("19:00");
   const [name, setName] = useState("");
@@ -275,7 +275,7 @@ export default function App() {
     () => packages.find((item) => item.id === selectedId) ?? packages[0],
     [selectedId],
   );
-  const total = duration === "open" ? null : selected.price * duration;
+  const total = selected.price * duration;
   const packageRooms = useMemo(() => roomsForPackage(selectedId), [selectedId]);
   const visibleRooms = useMemo(
     () => roomOptions.filter((room) => room.tier === activeTier),
@@ -1069,14 +1069,6 @@ export default function App() {
                           {hour} jam
                         </button>
                       ))}
-                      <button
-                        type="button"
-                        className={`open-duration ${duration === "open" ? "selected" : ""}`}
-                        onClick={() => setDuration("open")}
-                      >
-                        <span>Open</span>
-                        <small>Main sepuasnya</small>
-                      </button>
                     </div>
                   </div>
                   <div className="form-section form-grid">
@@ -1107,18 +1099,14 @@ export default function App() {
                       <span>Estimasi total</span>
                       <small>
                         {selected.tier} · {selected.console} ·{" "}
-                        {duration === "open" ? "Open · Main sepuasnya" : `${duration} jam`}
+                        {`${duration} jam`}
                       </small>
                     </div>
                     <strong>
-                      {total === null ? (
-                        <span>Dihitung di lokasi</span>
-                      ) : (
-                        <>
-                          <small>Rp</small>
-                          {total.toLocaleString("id-ID")}
-                        </>
-                      )}
+                      <>
+                        <small>Rp</small>
+                        {total.toLocaleString("id-ID")}
+                      </>
                     </strong>
                   </div>
                   {bookingError && (
@@ -1178,13 +1166,13 @@ export default function App() {
                         month: "long",
                         year: "numeric",
                       })}{" "}
-                      · {time} · {duration === "open" ? "Open" : `${duration} jam`}
+                      · {time} · {`${duration} jam`}
                     </strong>
                   </div>
                   <div>
                     <span>Estimasi</span>
                     <strong>
-                      {total === null ? "Dihitung di lokasi" : `Rp${total.toLocaleString("id-ID")}`}
+                      {`Rp${total.toLocaleString("id-ID")}`}
                     </strong>
                   </div>
                 </div>

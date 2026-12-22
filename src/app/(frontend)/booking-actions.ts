@@ -18,7 +18,7 @@ export type CreateBookingInput = {
   room: string
   date: string
   time: string
-  duration: number | 'open'
+  duration: number
 }
 
 export type BookingActionResult =
@@ -119,7 +119,7 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingA
   const roomId = typeof input.room === 'string' ? input.room : ''
   const selectedPackage = getPackage(packageId)
   const room = getRoom(roomId)
-  const durationHours = input.duration === 'open' ? 12 : Number(input.duration)
+  const durationHours = Number(input.duration)
 
   if (customerName.length < 2 || customerName.length > 80) {
     return { success: false, field: 'name', message: 'Masukkan nama lengkap yang valid.' }
@@ -149,7 +149,7 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingA
     p_room_id: room.id,
     p_start_at: start.toISOString(),
     p_duration_hours: durationHours,
-    p_booking_mode: input.duration === 'open' ? 'open' : 'fixed',
+    p_booking_mode: 'fixed',
   })
 
   if (!result.ok) {
