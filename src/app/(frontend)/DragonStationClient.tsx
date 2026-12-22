@@ -206,6 +206,53 @@ function CountUp({ target, pad = 0, suffix = "" }: { target: number; pad?: numbe
   );
 }
 
+function VisualEffects() {
+  useEffect(() => {
+    const glow = document.createElement("div");
+    glow.className = "cursor-glow";
+    document.body.appendChild(glow);
+    let raf = 0;
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+        glow.style.opacity = "1";
+      });
+    };
+    const leave = () => {
+      glow.style.opacity = "0";
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", leave);
+
+    const targets = document.querySelectorAll(
+      "main .section, main .marquee, main .cta-section",
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 },
+    );
+    targets.forEach((el) => {
+      el.classList.add("reveal");
+      observer.observe(el);
+    });
+    return () => {
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
+      observer.disconnect();
+      glow.remove();
+    };
+  }, []);
+  return null;
+}
+
 const packages = [
   {
     id: "regular-ps3",
@@ -444,6 +491,7 @@ export default function App() {
 
   return (
     <div className="site-shell">
+      <VisualEffects />
       <header className="nav">
         <a className="brand" href="#home" aria-label="Dragon Station">
           <span className="brand-mark">

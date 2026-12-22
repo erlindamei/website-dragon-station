@@ -2132,3 +2132,128 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Elemen visual futuristik */
+body {
+  background-image:
+    linear-gradient(rgba(150, 120, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 120, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-attachment: fixed;
+}
+.section,
+.cta-section {
+  position: relative;
+}
+.section::before,
+.cta-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1120px, 88%);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(185, 40, 255, 0.65),
+    rgba(17, 231, 208, 0.65),
+    transparent
+  );
+  box-shadow: 0 0 14px rgba(150, 60, 255, 0.45);
+  pointer-events: none;
+}
+.eyebrow,
+.open-badge,
+.floating-card,
+.tier-card,
+.booking-summary {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+.eyebrow {
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+}
+.button-primary {
+  background: linear-gradient(115deg, #8f18d8, #c027f2 48%, #0fb9c9);
+  background-size: 180% 100%;
+  background-position: 0% 50%;
+  transition:
+    background-position 0.45s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+.button-primary:hover {
+  background-position: 100% 50%;
+  box-shadow:
+    0 14px 42px rgba(156, 28, 221, 0.45),
+    0 0 26px rgba(17, 231, 208, 0.35);
+}
+.button-ghost:hover,
+.nav-links a:hover {
+  box-shadow: 0 0 20px rgba(17, 231, 208, 0.28);
+  text-shadow: 0 0 12px rgba(17, 231, 208, 0.6);
+}
+.tier-card,
+.room-card,
+.facility-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.tier-card:hover,
+.room-card:hover,
+.facility-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(185, 40, 255, 0.45);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.45),
+    0 0 30px rgba(150, 60, 255, 0.22);
+}
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    circle,
+    rgba(185, 40, 255, 0.13),
+    rgba(17, 231, 208, 0.07) 42%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .cursor-glow {
+    display: none;
+  }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
