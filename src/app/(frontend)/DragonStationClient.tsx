@@ -135,6 +135,40 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   );
 }
 
+function PlayStationLogo() {
+  return (
+    <svg className="marquee-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z" />
+    </svg>
+  );
+}
+
+function NetflixLogo() {
+  return (
+    <svg className="marquee-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m5.398 0 8.348 23.602c2.346.059 4.856.398 4.856.398L10.113 0H5.398zm8.489 0v9.172l4.715 13.33V0h-4.715zM5.398 1.5V24c1.873-.225 2.81-.312 4.715-.398V14.83L5.398 1.5z" />
+    </svg>
+  );
+}
+
+function MicLogo() {
+  return (
+    <svg className="marquee-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <rect x="9" y="2" width="6" height="12" rx="3" />
+      <path d="M5 10a7 7 0 0 0 14 0M12 19v3" />
+    </svg>
+  );
+}
+
+function SnackLogo() {
+  return (
+    <svg className="marquee-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 8h12l-1.5 12h-9L6 8Z" />
+      <path d="M6 8a3 3 0 0 1 6-2 3 3 0 0 1 6 2M10 12v4M14 12v4" />
+    </svg>
+  );
+}
+
 const packages = [
   {
     id: "regular-ps3",
@@ -522,13 +556,25 @@ export default function App() {
         </section>
 
         <section className="marquee" aria-label="Layanan tersedia">
-          <div>
-            <span>PLAYSTATION 3</span>
-            <i /> <span>PLAYSTATION 4</span>
-            <i /> <span>PLAYSTATION 5</span>
-            <i /> <span>NETFLIX</span>
-            <i /> <span>KARAOKE</span>
-            <i /> <span>SNACK & DRINKS</span>
+          <div className="marquee-track">
+            <div className="marquee-group">
+              <span><PlayStationLogo /> PLAYSTATION 3</span>
+              <i /> <span><PlayStationLogo /> PLAYSTATION 4</span>
+              <i /> <span><PlayStationLogo /> PLAYSTATION 5</span>
+              <i /> <span><NetflixLogo /> NETFLIX</span>
+              <i /> <span><MicLogo /> KARAOKE</span>
+              <i /> <span><SnackLogo /> SNACK & DRINKS</span>
+              <i />
+            </div>
+            <div className="marquee-group" aria-hidden="true">
+              <span><PlayStationLogo /> PLAYSTATION 3</span>
+              <i /> <span><PlayStationLogo /> PLAYSTATION 4</span>
+              <i /> <span><PlayStationLogo /> PLAYSTATION 5</span>
+              <i /> <span><NetflixLogo /> NETFLIX</span>
+              <i /> <span><MicLogo /> KARAOKE</span>
+              <i /> <span><SnackLogo /> SNACK & DRINKS</span>
+              <i />
+            </div>
           </div>
         </section>
 

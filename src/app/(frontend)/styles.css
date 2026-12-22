@@ -554,16 +554,43 @@ button {
   background: #0e0c11;
   border-bottom: 1px solid var(--line);
 }
-.marquee div {
+.marquee-track {
   display: flex;
-  justify-content: center;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: flex;
   align-items: center;
   gap: 30px;
-  min-width: max-content;
-  margin: auto;
+  padding-right: 30px;
   font-family: "Syne";
   font-size: 10px;
   letter-spacing: 0.16em;
+}
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+.marquee-group span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.marquee-logo {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: #9a93a8;
 }
 .marquee i {
   width: 4px;
@@ -1912,12 +1939,8 @@ footer {
   .hero-stats span {
     font-size: 7px;
   }
-  .marquee {
-    overflow: auto hidden;
-  }
-  .marquee div {
-    justify-content: flex-start;
-    padding-left: 20px;
+  .marquee-track {
+    animation-duration: 20s;
   }
   .section {
     padding: 80px 20px;
