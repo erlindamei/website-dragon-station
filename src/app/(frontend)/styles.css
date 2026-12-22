@@ -2932,3 +2932,19 @@ html[data-theme="light"] body::after {
     width: 100%;
   }
 }
+
+/* Kolom nama bilik tetap saat timeline digeser */
+.schedule-corner,
+.schedule-room {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+}
+.schedule-corner {
+  background: #151319;
+  box-shadow: 8px 0 16px rgba(0, 0, 0, 0.45);
+}
+.schedule-room {
+  background: #111015;
+  box-shadow: 8px 0 16px rgba(0, 0, 0, 0.45);
+}
