@@ -2396,3 +2396,12 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.tier-grid .tier-card,
+.tier-grid .tier-card:hover,
+.tier-grid .tier-card:active,
+.tier-grid .tier-card:focus-within {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
