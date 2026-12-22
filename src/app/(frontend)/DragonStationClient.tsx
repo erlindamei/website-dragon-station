@@ -326,7 +326,7 @@ const tierDescriptions = [
     name: "Suite",
     image: "/room-suite.svg",
     tagline: "Ultimate PS5 lounge",
-    facilities: ["1 ruangan lebih luas dengan AC", "1 TV berukuran lebih besar", "Kapasitas 1 bilik eksklusif"],
+    facilities: ["Ruangan lebih luas", "Layar TV lebih besar", "AC yang sejuk", "Sofa empuk dan nyaman", "Cocok untuk rame-rame"],
     color: "pink",
   },
 ];
@@ -689,7 +689,7 @@ export default function App() {
                 </ul>
                 <div className="tier-meta flex-wrap gap-x-2">
                   <span className="text-sm!">
-                    {packages.filter((item) => item.tier === tier.name).map((item) => `${item.units} ${item.console.replace("PlayStation ", "PS")}`).join(" · ")}
+                    {packages.filter((item) => item.tier === tier.name).map((item) => `${item.units > 1 ? `${item.units} ` : ""}${item.console.replace("PlayStation ", "PS")}`).join(" · ")}
                   </span>
                   <strong className="tier-price">
                     {tier.name !== "Suite" && "PS mulai "}
@@ -705,7 +705,7 @@ export default function App() {
                     openBooking(firstPackage?.id);
                   }}
                 >
-                  BOOK {tier.name.toUpperCase()} <Icon name="arrow" size={17} />
+                  PESAN {tier.name.toUpperCase()} SEKARANG <Icon name="arrow" size={17} />
                 </button>
               </article>
             ))}
