@@ -312,7 +312,7 @@ const tierDescriptions = [
     name: "Extra",
     image: "/room-extra.svg",
     tagline: "Enhanced comfort",
-    facilities: ["1 ruangan dengan 2 TV", "Kapasitas 2 bilik"],
+    facilities: ["Ruang bermain bersama (2 TV dalam 1 ruangan)", "AC sejuk", "Sofa nyaman"],
     color: "cyan",
   },
   {
