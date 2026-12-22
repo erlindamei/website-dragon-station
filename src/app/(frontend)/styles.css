@@ -3082,3 +3082,26 @@ html[data-theme="light"] body::after {
     animation: none;
   }
 }
+
+/* Label fasilitas 2 per baris di HP */
+@media (max-width: 760px) {
+  .facility-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .facility-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 13px 12px;
+  }
+  .facility-item strong {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .facility-item small {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+}
