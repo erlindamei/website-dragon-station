@@ -2290,3 +2290,57 @@ body {
   filter: drop-shadow(0 0 6px rgba(255, 43, 214, 0.35));
   opacity: 0.55;
 }
+
+/* Kartu Choose Your Arena */
+.tier-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.tier-visual {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(420px 220px at 85% -10%, rgba(185, 40, 255, 0.28), transparent 65%),
+    radial-gradient(380px 200px at -10% 110%, rgba(17, 231, 208, 0.2), transparent 65%),
+    linear-gradient(rgba(150, 120, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 120, 255, 0.06) 1px, transparent 1px);
+  background-size: auto, auto, 34px 34px, 34px 34px;
+  transform: scale(1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tier-card:hover .tier-visual,
+.tier-card:active .tier-visual,
+.tier-card:focus-within .tier-visual {
+  transform: scale(1.22);
+}
+.tier-card:hover,
+.tier-card:active,
+.tier-card:focus-within {
+  border-color: rgba(17, 231, 208, 0.75);
+  box-shadow:
+    0 0 0 1px rgba(17, 231, 208, 0.55),
+    0 0 28px rgba(17, 231, 208, 0.35),
+    0 0 54px rgba(185, 40, 255, 0.3),
+    0 22px 48px rgba(0, 0, 0, 0.5);
+}
+.tier-price {
+  font-family: "Syne";
+  font-size: 26px;
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(17, 231, 208, 0.35);
+}
+.tier-price small {
+  font-size: 13px;
+}
+.tier-book {
+  margin-top: 18px;
+  width: 100%;
+  justify-content: center;
+  padding: 13px 18px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}

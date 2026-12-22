@@ -322,22 +322,22 @@ const packages = [
 const tierDescriptions = [
   {
     name: "Reguler",
-    facilities: ["Area luar dengan kipas angin", "Kursi sofa · 6 TV"],
+    facilities: ["Area luar dengan kipas angin", "Kursi sofa · 6 TV", "Kapasitas 6 bilik"],
     color: "mint",
   },
   {
     name: "Extra",
-    facilities: ["1 ruangan dengan 2 TV"],
+    facilities: ["1 ruangan dengan 2 TV", "Kapasitas 2 bilik"],
     color: "cyan",
   },
   {
     name: "Deluxe",
-    facilities: ["4 ruangan · 1 TV per ruangan", "Netflix dan karaoke tersedia"],
+    facilities: ["4 ruangan · 1 TV per ruangan", "Netflix dan karaoke tersedia", "Kapasitas 4 bilik"],
     color: "purple",
   },
   {
     name: "Suite",
-    facilities: ["1 ruangan lebih luas dengan AC", "1 TV berukuran lebih besar"],
+    facilities: ["1 ruangan lebih luas dengan AC", "1 TV berukuran lebih besar", "Kapasitas 1 bilik eksklusif"],
     color: "pink",
   },
 ];
@@ -684,6 +684,7 @@ export default function App() {
           <div className="tier-grid">
             {tierDescriptions.map((tier, index) => (
               <article className={`tier-card flex min-w-0 flex-col ${tier.color}`} key={tier.name}>
+                <div className="tier-visual" aria-hidden="true" />
                 <div className="tier-index">0{index + 1}</div>
                 <div className="tier-icon">
                   <Icon
@@ -712,7 +713,7 @@ export default function App() {
                   <span className="text-sm!">
                     {packages.filter((item) => item.tier === tier.name).map((item) => `${item.units} ${item.console.replace("PlayStation ", "PS")}`).join(" · ")}
                   </span>
-                  <strong className="text-base!">
+                  <strong className="tier-price">
                     {tier.name !== "Suite" && "PS mulai "}
                     {Math.min(...packages.filter((item) => item.tier === tier.name).map((item) => item.price)) / 1000}K
                     <small className="ml-0.5 text-sm! text-(--muted)!">/jam</small>
@@ -720,13 +721,13 @@ export default function App() {
                 </div>
                 <button
                   type="button"
-                  className="min-h-11 rounded-md text-sm! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--cyan)"
+                  className="tier-book button button-primary"
                   onClick={() => {
                     const firstPackage = packages.find((item) => item.tier === tier.name);
                     openBooking(firstPackage?.id);
                   }}
                 >
-                  Pilih kelas <Icon name="arrow" size={17} />
+                  BOOK {tier.name.toUpperCase()} <Icon name="arrow" size={17} />
                 </button>
               </article>
             ))}
