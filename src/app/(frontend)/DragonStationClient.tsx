@@ -569,9 +569,9 @@ export default function App() {
           <div className="hero-content">
             <div className="eyebrow">
               <span>
-                <Icon name="zap" size={15} />
+                <Icon name="clock" size={15} />
               </span>{" "}
-              DRAGON STATION / NEXT LEVEL EXPERIENCE
+              BUKA 24 JAM · SETIAP HARI
             </div>
             <h1>
               YOUR GAME.
