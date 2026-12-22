@@ -542,9 +542,6 @@ export default function App() {
           </button>
         </nav>
         <div className="nav-actions">
-          <span className="open-badge">
-            <i /> Open 24 Hours
-          </span>
           <button className="button button-primary nav-cta gap-y-[9px]! gap-x-[20px]!" onClick={() => openBooking()}>
             <Icon name="calendar" size={17} /> Booking
           </button>
@@ -583,7 +580,7 @@ export default function App() {
               <span>
                 <Icon name="clock" size={15} />
               </span>{" "}
-              BUKA 24 JAM · SETIAP HARI
+              OPEN 24 HOURS | EVERYDAY
             </div>
             <h1>
               YOUR GAME.
