@@ -896,32 +896,30 @@ export default function App() {
               <div className={`price-group ${tier.color}`} key={tier.name}>
                 <h3>{tier.name}</h3>
                 <div className="price-options">
-                  {packages
-                    .filter((item) => item.tier === tier.name)
-                    .map((item) => (
-                      <button key={item.id} onClick={() => openBooking(item.id)}>
-                        <span>{item.tier === "Suite" ? "PS5, Netflix, Karaoke" : item.console.replace("PlayStation ", "PS")}</span>
-                        <strong>Rp{item.price.toLocaleString("id-ID")}/jam</strong>
-                        <small>{item.units} unit</small>
-                      </button>
-                    ))}
+                  {tier.name === "Deluxe"
+                    ? [
+                        ["Netflix", "10K"],
+                        ["Karaoke", "15K"],
+                        ["Netflix + Karaoke", "15K"],
+                        ["PS + Netflix + Karaoke", "15K"],
+                      ].map(([service, rate]) => (
+                        <div className="price-chip" key={service}>
+                          <span>{service}</span>
+                          <strong>{rate}/jam</strong>
+                        </div>
+                      ))
+                    : packages
+                        .filter((item) => item.tier === tier.name)
+                        .map((item) => (
+                          <button key={item.id} onClick={() => openBooking(item.id)}>
+                            <span>{item.tier === "Suite" ? "PS5, Netflix, Karaoke" : item.console.replace("PlayStation ", "PS")}</span>
+                            <strong>Rp{item.price.toLocaleString("id-ID")}/jam</strong>
+                            <small>{item.units} unit</small>
+                          </button>
+                        ))}
                 </div>
               </div>
             ))}
-          </div>
-          <div className="mx-auto mt-5 max-w-[1050px] scroll-mt-24 rounded-2xl border border-(--line) bg-(--panel) p-5 sm:p-6" id="deluxe-rates">
-            <h3 className="text-lg font-bold">Netflix, karaoke &amp; bundling Deluxe</h3>
-            <p className="mt-1! text-sm text-(--muted)">Tarif per jam. Harga PS saja tercantum di daftar konsol di atas.</p>
-            <dl className="mt-4 grid gap-x-6 md:grid-cols-2">
-              {deluxeEntertainment.map(([service, rate]) => (
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-t border-(--line) py-2.5 text-sm" key={service}>
-                  <dt>{service}</dt>
-                  <dd className="font-bold text-(--mint)">{rate}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-4! text-sm text-(--muted)"><strong className="text-white">Rekomendasi:</strong> Deluxe PS + Netflix dengan tarif yang sama seperti PS saja. Belum ada promo aktif yang diumumkan.</p>
-            <p className="mt-4! text-sm text-(--muted)">Reservasi online tersedia untuk PlayStation. Untuk Netflix, karaoke, atau bundling, tanyakan ketersediaan kepada petugas di lokasi.</p>
           </div>
         </section>
         <section className="section scroll-mt-20" id="contact" aria-labelledby="contact-title">
