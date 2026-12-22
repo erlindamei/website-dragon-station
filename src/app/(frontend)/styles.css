@@ -2768,3 +2768,27 @@ html[data-theme="light"] body::after {
     radial-gradient(620px 400px at 50% 92%, rgba(140, 70, 255, 0.14), transparent 65%);
   mix-blend-mode: multiply;
 }
+
+/* Batas tiap kartu ruangan */
+.tier-grid .tier-card {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 16px 16px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.tier-grid .tier-card:hover,
+.tier-grid .tier-card:active,
+.tier-grid .tier-card:focus-within {
+  border-color: rgba(17, 231, 208, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(17, 231, 208, 0.4),
+    0 0 30px rgba(150, 60, 255, 0.28),
+    0 14px 34px rgba(0, 0, 0, 0.4);
+}
+@media (max-width: 760px) {
+  .tier-grid .tier-card {
+    padding: 10px 10px 14px;
+    border-radius: 16px;
+  }
+}
