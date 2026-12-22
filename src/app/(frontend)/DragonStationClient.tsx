@@ -319,7 +319,7 @@ const tierDescriptions = [
     name: "Deluxe",
     image: "/room-deluxe.svg",
     tagline: "Netflix & karaoke experience",
-    facilities: ["4 ruangan · 1 TV per ruangan", "Netflix dan karaoke tersedia", "Kapasitas 4 bilik"],
+    facilities: ["Ruang privat yang bersih & nyaman", "AC sejuk", "Sofa empuk"],
     color: "purple",
   },
   {
