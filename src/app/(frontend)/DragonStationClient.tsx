@@ -208,22 +208,6 @@ function CountUp({ target, pad = 0, suffix = "" }: { target: number; pad?: numbe
 
 function VisualEffects() {
   useEffect(() => {
-    const glow = document.createElement("div");
-    glow.className = "cursor-glow";
-    document.body.appendChild(glow);
-    let raf = 0;
-    const move = (e: PointerEvent) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
-        glow.style.opacity = "1";
-      });
-    };
-    const leave = () => {
-      glow.style.opacity = "0";
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    document.documentElement.addEventListener("pointerleave", leave);
 
     const targets = document.querySelectorAll(
       "main .section, main .marquee, main .cta-section",
@@ -244,10 +228,7 @@ function VisualEffects() {
       observer.observe(el);
     });
     return () => {
-      window.removeEventListener("pointermove", move);
-      document.documentElement.removeEventListener("pointerleave", leave);
       observer.disconnect();
-      glow.remove();
     };
   }, []);
   return null;
