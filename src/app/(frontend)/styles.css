@@ -2948,3 +2948,28 @@ html[data-theme="light"] body::after {
   background: #111015;
   box-shadow: 8px 0 16px rgba(0, 0, 0, 0.45);
 }
+
+/* Kolom bilik ramping di HP, timeline lebih lega */
+@media (max-width: 760px) {
+  .schedule-axis,
+  .schedule-row {
+    grid-template-columns: 92px 1fr;
+  }
+  .schedule-corner {
+    padding-left: 10px;
+    font-size: 8px;
+  }
+  .schedule-room {
+    padding: 0 10px;
+  }
+  .schedule-room strong {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+  .schedule-room span {
+    font-size: 8px;
+  }
+  .schedule-scroll {
+    min-width: 760px;
+  }
+}
