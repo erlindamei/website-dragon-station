@@ -475,9 +475,9 @@ export default function App() {
               Rental PlayStation 24/7
             </div>
             <h1>
-              24 JAM. 13 BILIK.
+              MAIN TANPA BATAS.
               <br />
-              TANPA <em>ANTRI.</em>
+              <em>LEVEL UP</em> BARENG.
             </h1>
             <p>
               Booking online, datang, langsung main. Lihat ketersediaan real-time, pilih bilik
