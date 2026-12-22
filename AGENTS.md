@@ -13,3 +13,6 @@ Frontend Next.js + React + TypeScript + Tailwind CSS, database Supabase
   `rooms`; keduanya harus selalu sama.
 - Env yang dibutuhkan: lihat `.env.example`. Publishable key aman untuk
   publik; secret/service_role key tidak boleh masuk repo atau frontend.
+- Panel admin ada di `/admin` (login Supabase Auth, hak admin lewat
+  `app_metadata.role = 'admin'`); opsi durasi Open tidak ditawarkan
+  di reservasi online agar bilik tidak terkunci 12 jam.
