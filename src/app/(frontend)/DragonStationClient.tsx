@@ -326,7 +326,7 @@ const tierDescriptions = [
     name: "Suite",
     image: "/room-suite.svg",
     tagline: "Ultimate PS5 lounge",
-    facilities: ["Ruangan lebih luas", "Layar TV lebih besar", "AC yang sejuk", "Sofa empuk dan nyaman", "Cocok untuk rame-rame"],
+    facilities: ["Ruang privat lebih luas, bersih dan nyaman", "Layar TV lebih besar", "AC yang sejuk", "Sofa empuk dan nyaman", "Cocok untuk rame-rame"],
     color: "pink",
   },
 ];
