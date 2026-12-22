@@ -917,6 +917,191 @@ export default function App() {
                         <strong>{rate}/jam</strong>
                       </div>
                     ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="section scroll-mt-20" id="contact" aria-labelledby="contact-title">
+          <div className="section-heading">
+            <span className="text-sm font-bold tracking-widest text-(--cyan) uppercase">Kunjungi kami</span>
+            <h2 id="contact-title">Lokasi <em>&amp; Kontak</em></h2>
+          </div>
+          <div className="mt-8 grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <div className="flex flex-col items-start gap-6 rounded-2xl border border-(--line) bg-(--panel) p-6 sm:p-8">
+              <dl className="grid gap-5 text-sm">
+                <div>
+                  <dt className="flex items-center gap-2 font-bold"><Icon name="pin" size={18} /> Alamat</dt>
+                  <dd className="mt-1 text-(--muted)">{stationAddress}</dd>
+                </div>
+                <div>
+                  <dt className="flex items-center gap-2 font-bold"><Icon name="clock" size={18} /> Jam operasional</dt>
+                  <dd className="mt-1 text-(--muted)">Buka 24 jam setiap hari</dd>
+                </div>
+                <div>
+                  <dt className="font-bold">WhatsApp CS</dt>
+                  <dd className="mt-1 text-(--muted)">Nomor resmi belum tersedia.</dd>
+                </div>
+              </dl>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-(--cyan) px-4 text-sm font-bold text-[#07110f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--cyan)"
+                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+              >
+                Buka di Google Maps <Icon name="arrow" size={17} />
+              </a>
+            </div>
+            <iframe
+              title="Peta lokasi Dragon Station di Payaman, Nganjuk"
+              src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
+              loading="lazy"
+              className="min-h-80 w-full rounded-2xl border border-(--line) bg-(--panel) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--cyan)"
+            />
+          </div>
+        </section>
+
+        <section className="section cta-section">
+          <div className="cta-card">
+            <div className="cta-grid" />
+            <div>
+              <span className="section-kicker">Final Call</span>
+              <h2>
+                Ready Player One?
+                <br />
+                <em>Book Your Arena!</em>
+              </h2>
+              <p>
+                Pilih waktu, tentukan ruangan, dan amankan sesi bermainmu dalam beberapa langkah.
+              </p>
+            </div>
+            <button className="button button-light button-large" onClick={() => openBooking()}>
+              Book Your Arena <Icon name="arrow" />
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="footer-main">
+          <div className="footer-brand">
+            <a className="brand" href="#home">
+              <span className="brand-mark">
+                <Image
+                  src="/dragon-station-logo.svg"
+                  alt=""
+                  width={46}
+                  height={46}
+                  unoptimized
+                />
+              </span>
+              <span>
+                <strong>DRAGON</strong>
+                <small>STATION</small>
+              </span>
+            </a>
+            <p>Markas mabar 24 jam dengan pilihan konsol dan ruang untuk setiap gaya main.</p>
+          </div>
+          <div>
+            <h4>Jelajahi</h4>
+            <a href="#rooms">Pilihan ruang</a>
+            <a href="#facilities">Fasilitas</a>
+            <a href="#availability">Ketersediaan live</a>
+            <a href="#pricing">Daftar harga</a>
+            <a href="#contact" className="inline-flex min-h-11 items-center text-sm! text-(--muted)! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--cyan)">Lokasi &amp; Kontak</a>
+          </div>
+          <div>
+            <h4>Informasi</h4>
+            <span>Buka 24 jam nonstop</span>
+            <span>13 unit konsol</span>
+            <span>Reservasi online</span>
+          </div>
+          <div className="footer-book">
+            <h4>Waktunya mabar</h4>
+            <p>Jangan biarkan slot favoritmu diambil pemain lain.</p>
+            <button onClick={() => openBooking()}>
+              Booking slot <Icon name="arrow" size={17} />
+            </button>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2025 Dragon Station. All rights reserved.</span>
+          <span>Play. Chill. Repeat.</span>
+        </div>
+      </footer>
+
+      {bookingOpen && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onMouseDown={(e) => e.target === e.currentTarget && setBookingOpen(false)}
+        >
+          <div
+            className="booking-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="booking-title"
+          >
+            <button
+              className="modal-close"
+              onClick={() => setBookingOpen(false)}
+              aria-label="Tutup formulir"
+            >
+              <Icon name="x" />
+            </button>
+            {!submitted ? (
+              <>
+                <div className="modal-heading">
+                  <span className="modal-icon">
+                    <Icon name="calendar" />
+                  </span>
+                  <div>
+                    <span>Reservasi online</span>
+                    <h2 id="booking-title">Amankan slot mainmu.</h2>
+                    <p>Isi detail berikut. Pembayaran dilakukan langsung di lokasi.</p>
+                  </div>
+                </div>
+                <form onSubmit={submitBooking}>
+                  <div className="form-section">
+                    <label className="form-label">01 · Pilih unit</label>
+                    <div className="package-select-grid">
+                      {packages.map((item) => (
+                        <button
+                          type="button"
+                          className={selectedId === item.id ? "selected" : ""}
+                          onClick={() => choosePackage(item.id)}
+                          key={item.id}
+                        >
+                          <span>{item.tier}</span>
+                          <strong>{item.console.replace("PlayStation ", "PS")}</strong>
+                          <small>Rp{item.price.toLocaleString("id-ID")}/jam</small>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="form-section">
+                    <div className="duration-heading">
+                      <span className="form-label">02 · Pilih bilik</span>
+                      <small>{packageRooms.length} bilik untuk paket ini</small>
+                    </div>
+                    <div className="room-select-grid">
+                      {packageRooms.map((room) => {
+                        const occupied = availability.some((booking) => booking.room === room.id);
+                        return (
+                          <button
+                            type="button"
+                            className={selectedRoom === room.id ? "selected" : ""}
+                            onClick={() => {
+                              setSelectedRoom(room.id);
+                              setBookingError("");
+                            }}
+                            key={room.id}
+                          >
+                            <span>{room.label}</span>
+                            <small className={occupied ? "has-booking" : ""}>
+                              {occupied ? "Lihat jam tersedia" : "Kosong seharian"}
+                            </small>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                   <div className="form-section form-grid">
