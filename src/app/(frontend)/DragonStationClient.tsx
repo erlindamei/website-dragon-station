@@ -373,6 +373,7 @@ export default function App() {
   const [bookingCode, setBookingCode] = useState("");
   const [selectedRoom, setSelectedRoom] = useState("deluxe-ps4-1");
   const [activeTier, setActiveTier] = useState<TierName>("Deluxe");
+  const [openPriceTier, setOpenPriceTier] = useState<string>("Deluxe");
   const [availability, setAvailability] = useState<PublicBooking[]>([]);
   const [availabilityLoading, setAvailabilityLoading] = useState(true);
   const [bookingPending, setBookingPending] = useState(false);
@@ -891,35 +892,56 @@ export default function App() {
             </h2>
             <p>Pilih konsol dan kelas favoritmu. Semua harga dihitung per jam.</p>
           </div>
-          <div className="price-groups">
-            {tierDescriptions.map((tier) => (
-              <div className={`price-group ${tier.color}`} key={tier.name}>
-                <h3>{tier.name}</h3>
-                <div className="price-options">
-                  {packages
-                    .filter((item) => item.tier === tier.name)
-                    .map((item) => (
-                      <button key={item.id} onClick={() => openBooking(item.id)}>
-                        <span>{item.tier === "Suite" ? "PS5, Netflix, Karaoke" : item.console.replace("PlayStation ", "PS")}</span>
-                        <strong>Rp{item.price.toLocaleString("id-ID")}/jam</strong>
-                        <small>{item.units} unit</small>
-                      </button>
-                    ))}
-                  {tier.name === "Deluxe" &&
-                    [
-                      ["Netflix", "10K"],
-                      ["Karaoke", "15K"],
-                      ["Netflix + Karaoke", "15K"],
-                      ["PS + Netflix + Karaoke", "15K"],
-                    ].map(([service, rate]) => (
-                      <div className="price-chip" key={service}>
-                        <span>{service}</span>
-                        <strong>{rate}/jam</strong>
-                      </div>
-                    ))}
+          <div className="price-accordion">
+            {tierDescriptions.map((tier) => {
+              const open = openPriceTier === tier.name;
+              const cheapest = Math.min(
+                ...packages.filter((item) => item.tier === tier.name).map((item) => item.price),
+              );
+              return (
+                <div className={`price-acc-item ${open ? "is-open" : ""}`} key={tier.name}>
+                  <button
+                    type="button"
+                    className="price-acc-head"
+                    aria-expanded={open}
+                    onClick={() => setOpenPriceTier(open ? "" : tier.name)}
+                  >
+                    <span className="price-acc-name">{tier.name}</span>
+                    <span className="price-acc-from">
+                      mulai Rp{cheapest.toLocaleString("id-ID")}/jam
+                    </span>
+                    <span className="price-acc-chevron">
+                      <Icon name="chevron" size={18} />
+                    </span>
+                  </button>
+                  {open && (
+                    <div className="price-acc-body">
+                      {packages
+                        .filter((item) => item.tier === tier.name)
+                        .map((item) => (
+                          <button key={item.id} onClick={() => openBooking(item.id)}>
+                            <span>{item.tier === "Suite" ? "PS5, Netflix, Karaoke" : item.console.replace("PlayStation ", "PS")}</span>
+                            <strong>Rp{item.price.toLocaleString("id-ID")}/jam</strong>
+                            <small>{item.units} unit · ketuk untuk booking</small>
+                          </button>
+                        ))}
+                      {tier.name === "Deluxe" &&
+                        [
+                          ["Netflix", "10K"],
+                          ["Karaoke", "15K"],
+                          ["Netflix + Karaoke", "15K"],
+                          ["PS + Netflix + Karaoke", "15K"],
+                        ].map(([service, rate]) => (
+                          <div className="price-chip" key={service}>
+                            <span>{service}</span>
+                            <strong>{rate}/jam</strong>
+                          </div>
+                        ))}
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
         <section className="section scroll-mt-20" id="contact" aria-labelledby="contact-title">
