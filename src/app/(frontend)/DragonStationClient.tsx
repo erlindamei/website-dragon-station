@@ -705,7 +705,7 @@ export default function App() {
                     openBooking(firstPackage?.id);
                   }}
                 >
-                  PESAN {tier.name.toUpperCase()} SEKARANG <Icon name="arrow" size={17} />
+                  BOOK {tier.name.toUpperCase()} <Icon name="arrow" size={17} />
                 </button>
               </article>
             ))}
