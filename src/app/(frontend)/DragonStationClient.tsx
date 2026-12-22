@@ -944,39 +944,46 @@ export default function App() {
             })}
           </div>
         </section>
-        <section className="section scroll-mt-20" id="contact" aria-labelledby="contact-title">
-          <div className="section-heading">
-            <span className="text-sm font-bold tracking-widest text-(--cyan) uppercase">Kunjungi kami</span>
+        <section className="section scroll-mt-20 contact-compact" id="contact" aria-labelledby="contact-title">
+          <div className="contact-head">
+            <span className="section-kicker">Kunjungi kami</span>
             <h2 id="contact-title">Lokasi <em>&amp; Kontak</em></h2>
           </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-            <div className="flex flex-col items-start gap-6 rounded-2xl border border-(--line) bg-(--panel) p-6 sm:p-8">
-              <dl className="grid gap-5 text-sm">
+          <div className="contact-grid">
+            <div className="contact-card">
+              <div className="contact-row">
+                <span className="contact-icon"><Icon name="pin" size={17} /></span>
                 <div>
-                  <dt className="flex items-center gap-2 font-bold"><Icon name="pin" size={18} /> Alamat</dt>
-                  <dd className="mt-1 text-(--muted)">{stationAddress}</dd>
+                  <strong>Alamat</strong>
+                  <p>{stationAddress}</p>
                 </div>
+              </div>
+              <div className="contact-row">
+                <span className="contact-icon"><Icon name="clock" size={17} /></span>
                 <div>
-                  <dt className="flex items-center gap-2 font-bold"><Icon name="clock" size={18} /> Jam operasional</dt>
-                  <dd className="mt-1 text-(--muted)">Buka 24 jam setiap hari</dd>
+                  <strong>Jam operasional</strong>
+                  <p>Buka 24 jam setiap hari</p>
                 </div>
+              </div>
+              <div className="contact-row">
+                <span className="contact-icon"><Icon name="users" size={17} /></span>
                 <div>
-                  <dt className="font-bold">WhatsApp CS</dt>
-                  <dd className="mt-1 text-(--muted)">Nomor resmi belum tersedia.</dd>
+                  <strong>WhatsApp CS</strong>
+                  <p>Nomor resmi belum tersedia.</p>
                 </div>
-              </dl>
+              </div>
               <a
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-(--cyan) px-4 text-sm font-bold text-[#07110f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--cyan)"
+                className="contact-maps-btn"
                 href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
               >
-                Buka di Google Maps <Icon name="arrow" size={17} />
+                Buka di Google Maps <Icon name="arrow" size={16} />
               </a>
             </div>
             <iframe
               title="Peta lokasi Dragon Station di Payaman, Nganjuk"
               src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
               loading="lazy"
-              className="min-h-80 w-full rounded-2xl border border-(--line) bg-(--panel) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--cyan)"
+              className="contact-map"
             />
           </div>
         </section>
