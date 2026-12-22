@@ -229,6 +229,7 @@ language plpgsql
 security definer
 set search_path = public
 as $$
+#variable_conflict use_column
 declare
   v_name text := btrim(coalesce(p_customer_name, ''));
   v_phone text := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
@@ -258,7 +259,7 @@ begin
 
   select * into v_room
   from public.rooms
-  where id = p_room_id and package_id = p_package_id and is_active;
+  where rooms.id = p_room_id and rooms.package_id = p_package_id and rooms.is_active;
 
   if not found then
     raise exception 'Pilih bilik yang sesuai dengan paket.';

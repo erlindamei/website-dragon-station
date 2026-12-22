@@ -1,0 +1,102 @@
+-- Perbaikan error: column reference "id" is ambiguous
+-- Jalankan sekali di Supabase Dashboard > SQL Editor > Run.
+
+create or replace function public.create_reservation(
+  p_customer_name text,
+  p_phone text,
+  p_package_id text,
+  p_room_id text,
+  p_start_at timestamptz,
+  p_duration_hours integer,
+  p_booking_mode text default 'fixed'
+)
+returns table (
+  id uuid,
+  code text,
+  estimated_total integer,
+  status text
+)
+language plpgsql
+security definer
+set search_path = public
+as $$
+#variable_conflict use_column
+declare
+  v_name text := btrim(coalesce(p_customer_name, ''));
+  v_phone text := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
+  v_room public.rooms%rowtype;
+  v_max_advance integer;
+  v_ends_at timestamptz;
+  v_code text;
+  v_id uuid;
+  v_total integer;
+begin
+  if left(v_phone, 2) = '62' then
+    v_phone := '0' || substr(v_phone, 3);
+  end if;
+
+  if char_length(v_name) < 2 or char_length(v_name) > 80 then
+    raise exception 'Masukkan nama lengkap yang valid.';
+  end if;
+  if v_phone !~ '^08[0-9]{8,13}$' then
+    raise exception 'Masukkan nomor WhatsApp Indonesia yang valid.';
+  end if;
+  if p_duration_hours is null or p_duration_hours < 1 or p_duration_hours > 12 then
+    raise exception 'Durasi harus antara 1 sampai 12 jam.';
+  end if;
+  if p_booking_mode not in ('fixed', 'open') then
+    raise exception 'Mode reservasi tidak valid.';
+  end if;
+
+  select * into v_room
+  from public.rooms
+  where rooms.id = p_room_id and rooms.package_id = p_package_id and rooms.is_active;
+
+  if not found then
+    raise exception 'Pilih bilik yang sesuai dengan paket.';
+  end if;
+
+  select coalesce((select value::integer from public.settings where key = 'max_advance_days'), 90)
+    into v_max_advance;
+
+  if p_start_at < now() - interval '5 minutes' then
+    raise exception 'Pilih jadwal yang belum lewat.';
+  end if;
+  if p_start_at > now() + make_interval(days => v_max_advance) then
+    raise exception 'Pilih jadwal dalam % hari ke depan.', v_max_advance;
+  end if;
+
+  if exists (
+    select 1 from public.reservations
+    where phone = v_phone
+      and status in ('terkonfirmasi', 'checked_in')
+      and ends_at > now()
+  ) then
+    raise exception 'Nomor WhatsApp ini masih memiliki reservasi aktif. Selesaikan atau batalkan dulu reservasi tersebut.';
+  end if;
+
+  v_ends_at := p_start_at + make_interval(hours => p_duration_hours);
+  v_total := case when p_booking_mode = 'open' then null
+                  else v_room.hourly_rate * p_duration_hours end;
+  v_code := 'DS-' || to_char(p_start_at at time zone 'Asia/Jakarta', 'YYYYMMDD')
+            || '-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 6));
+
+  begin
+    insert into public.reservations (
+      code, room_id, package_id, customer_name, phone,
+      starts_at, ends_at, duration_hours, booking_mode,
+      estimated_total, status, source
+    ) values (
+      v_code, v_room.id, v_room.package_id, v_name, v_phone,
+      p_start_at, v_ends_at, p_duration_hours, p_booking_mode,
+      v_total, 'terkonfirmasi', 'online'
+    )
+    returning reservations.id into v_id;
+  exception
+    when exclusion_violation then
+      raise exception 'Slot bilik tersebut baru saja dipesan pelanggan lain. Pilih jam atau bilik lain.';
+  end;
+
+  return query select v_id, v_code, v_total, 'terkonfirmasi'::text;
+end;
+$$;
