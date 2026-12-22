@@ -2703,3 +2703,37 @@ body {
     font-size: 11px;
   }
 }
+
+/* Mode terang / gelap */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffd75e;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.06);
+  box-shadow: 0 0 18px rgba(255, 215, 94, 0.35);
+}
+html[data-theme="light"] {
+  color-scheme: light;
+}
+html[data-theme="light"] body {
+  background: #f4f2f8;
+}
+html[data-theme="light"] .site-shell {
+  filter: invert(1) hue-rotate(180deg);
+}
+html[data-theme="light"] .site-shell img,
+html[data-theme="light"] .site-shell iframe,
+html[data-theme="light"] .hero-photo,
+html[data-theme="light"] .facility-photo {
+  filter: invert(1) hue-rotate(180deg);
+}

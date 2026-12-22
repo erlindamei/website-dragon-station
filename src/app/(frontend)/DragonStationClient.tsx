@@ -362,6 +362,15 @@ const formatTime = (value: string) =>
 
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  useEffect(() => {
+    const saved = window.localStorage.getItem("ds-theme");
+    if (saved === "light" || saved === "dark") setTheme(saved);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("ds-theme", theme);
+  }, [theme]);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedId, setSelectedId] = useState("deluxe-ps4");
   const [duration, setDuration] = useState<number>(2);
@@ -525,6 +534,19 @@ export default function App() {
           </span>
           <button className="button button-primary nav-cta gap-y-[9px]! gap-x-[20px]!" onClick={() => openBooking()}>
             <Icon name="calendar" size={17} /> Booking
+          </button>
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={theme === "dark" ? "Mode terang" : "Mode gelap"}
+            title={theme === "dark" ? "Mode terang" : "Mode gelap"}
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          >
+            {theme === "dark" ? (
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+            ) : (
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+            )}
           </button>
           <button
             className="menu-button"
