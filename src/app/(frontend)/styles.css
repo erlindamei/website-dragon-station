@@ -2737,3 +2737,34 @@ html[data-theme="light"] .hero-photo,
 html[data-theme="light"] .facility-photo {
   filter: invert(1) hue-rotate(180deg);
 }
+
+/* Mode terang lebih berwarna */
+html[data-theme="light"] body {
+  background:
+    radial-gradient(700px 420px at 8% -5%, rgba(255, 105, 220, 0.35), transparent 65%),
+    radial-gradient(760px 460px at 95% 8%, rgba(64, 224, 255, 0.38), transparent 65%),
+    radial-gradient(800px 520px at 50% 110%, rgba(150, 90, 255, 0.3), transparent 65%),
+    linear-gradient(180deg, #fdf4ff 0%, #eef9ff 45%, #f3efff 100%);
+  background-attachment: fixed;
+}
+html[data-theme="light"] .site-shell {
+  filter: invert(1) hue-rotate(180deg) saturate(1.55) contrast(1.03);
+}
+html[data-theme="light"] .site-shell img,
+html[data-theme="light"] .site-shell iframe,
+html[data-theme="light"] .hero-photo,
+html[data-theme="light"] .facility-photo {
+  filter: invert(1) hue-rotate(180deg) saturate(1.25);
+}
+html[data-theme="light"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 340px at 12% 18%, rgba(255, 80, 200, 0.14), transparent 65%),
+    radial-gradient(560px 360px at 88% 30%, rgba(0, 200, 255, 0.16), transparent 65%),
+    radial-gradient(620px 400px at 50% 92%, rgba(140, 70, 255, 0.14), transparent 65%);
+  mix-blend-mode: multiply;
+}
