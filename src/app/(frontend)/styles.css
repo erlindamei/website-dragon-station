@@ -2792,3 +2792,54 @@ html[data-theme="light"] body::after {
     border-radius: 16px;
   }
 }
+
+/* Hero ringkas di HP */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+    padding: 104px 20px 34px;
+    align-items: flex-start;
+  }
+  .hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+  .hero h1 {
+    margin-top: 14px;
+    font-size: clamp(38px, 11.5vw, 48px);
+    line-height: 1.02;
+  }
+  .hero-content > p {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .hero-actions {
+    flex-direction: row;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .hero-actions .button {
+    flex: 1;
+    justify-content: center;
+    padding: 13px 8px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .hero-proof {
+    margin-top: 18px;
+    gap: 10px;
+  }
+  .hero-console {
+    display: none;
+  }
+  .hero-floor {
+    height: 120px;
+    opacity: 0.55;
+  }
+  .hero-stats {
+    height: auto;
+    padding: 14px 8px;
+  }
+}
