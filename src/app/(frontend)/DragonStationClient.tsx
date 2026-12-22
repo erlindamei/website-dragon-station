@@ -305,7 +305,7 @@ const tierDescriptions = [
     name: "Reguler",
     image: "/room-reguler.svg",
     tagline: "Simple gaming experience",
-    facilities: ["Area luar dengan kipas angin", "Kursi sofa · 6 TV", "Kapasitas 6 bilik"],
+    facilities: ["Area bermain terbuka", "Kipas angin", "Sofa nyaman"],
     color: "mint",
   },
   {
