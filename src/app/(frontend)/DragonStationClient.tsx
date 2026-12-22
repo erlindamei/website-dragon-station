@@ -891,34 +891,21 @@ export default function App() {
             </h2>
             <p>Pilih konsol dan kelas favoritmu. Semua harga dihitung per jam.</p>
           </div>
-          <div className="price-table-wrap">
-            <div className="price-table-head">
-              <span>Pilihan unit</span>
-              <span>Jumlah unit</span>
-              <span>Harga / jam</span>
-              <span />
-            </div>
-            {packages.map((item) => (
-              <div className={`price-row ${item.tier === "Suite" ? "featured" : ""}`} key={item.id}>
-                <div className="price-name">
-                  <span>
-                    <Icon name={item.icon} />
-                  </span>
-                  <div>
-                    <strong>
-                      {item.tier} · {item.console}
-                    </strong>
-                    <small>{item.note}</small>
-                  </div>
+          <div className="price-groups">
+            {tierDescriptions.map((tier) => (
+              <div className={`price-group ${tier.color}`} key={tier.name}>
+                <h3>{tier.name}</h3>
+                <div className="price-options">
+                  {packages
+                    .filter((item) => item.tier === tier.name)
+                    .map((item) => (
+                      <button key={item.id} onClick={() => openBooking(item.id)}>
+                        <span>{item.console.replace("PlayStation ", "PS")}</span>
+                        <strong>Rp{item.price.toLocaleString("id-ID")}/jam</strong>
+                        <small>{item.units} unit</small>
+                      </button>
+                    ))}
                 </div>
-                <div className="unit-pill">{item.units} unit</div>
-                <div className="price-value">
-                  <small>Rp</small>
-                  {item.price.toLocaleString("id-ID")}
-                </div>
-                <button onClick={() => openBooking(item.id)}>
-                  Pilih <Icon name="chevron" size={16} />
-                </button>
               </div>
             ))}
           </div>

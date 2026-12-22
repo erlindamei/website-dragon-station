@@ -2405,3 +2405,68 @@ body {
   outline: none;
   box-shadow: none;
 }
+
+/* Pricing ringkas per kelas */
+.price-groups {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+.price-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 22px 26px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.price-group:hover {
+  border-color: rgba(17, 231, 208, 0.55);
+  box-shadow: 0 0 26px rgba(150, 60, 255, 0.22);
+}
+.price-group h3 {
+  font-family: "Syne";
+  font-size: clamp(26px, 3vw, 38px);
+  letter-spacing: 0.02em;
+}
+.price-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.price-options button {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 8, 16, 0.55);
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+.price-options button:hover {
+  border-color: rgba(17, 231, 208, 0.8);
+  box-shadow: 0 0 20px rgba(17, 231, 208, 0.3);
+  transform: translateY(-2px);
+}
+.price-options span {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  font-weight: 700;
+}
+.price-options strong {
+  font-family: "Syne";
+  font-size: 20px;
+}
+.price-options small {
+  color: #948e9d;
+  font-size: 11px;
+}
