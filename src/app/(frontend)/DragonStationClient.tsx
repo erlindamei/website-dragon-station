@@ -509,23 +509,25 @@ export default function App() {
               <span>
                 <Icon name="zap" size={15} />
               </span>{" "}
-              Rental PlayStation 24/7
+              DRAGON STATION / NEXT LEVEL EXPERIENCE
             </div>
             <h1>
-              MAIN TANPA BATAS.
+              YOUR GAME.
               <br />
-              <em>LEVEL UP</em> BARENG.
+              <span className="h1-purple">YOUR RULES.</span>
+              <br />
+              <span className="h1-cyan">YOUR ARENA.</span>
             </h1>
             <p>
-              Booking online, datang, langsung main. Lihat ketersediaan real-time, pilih bilik
-              dan jamnya — reservasimu langsung terkonfirmasi, tanpa perlu chat admin dulu.
+              Bukan sekadar bermain. Rasakan pengalaman gaming tanpa batas bersama Dragon
+              Station.
             </p>
             <div className="hero-actions">
               <button className="button button-primary button-large" onClick={() => openBooking()}>
-                Booking sekarang <Icon name="arrow" size={19} />
+                BOOK YOUR ROOM <Icon name="arrow" size={19} />
               </button>
-              <a className="button button-ghost button-large" href="#pricing">
-                <Icon name="play" size={19} /> Lihat harga
+              <a className="button button-ghost button-large" href="#rooms">
+                EXPLORE ARENA
               </a>
             </div>
             <div className="hero-proof">
