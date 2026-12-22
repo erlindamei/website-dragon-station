@@ -775,8 +775,6 @@ export default function App() {
                   ["gamepad", "Pilihan Game Beragam", "Berbagai game untuk menemani keseruanmu."],
                   ["wifi", "Wi-Fi Gratis", "Tetap terhubung selama bermain."],
                   ["utensils", "Snack & Minuman", "Beragam pilihan tersedia langsung di kasir."],
-                  ["clock", "Buka 24 Jam", "Main kapan saja sesuai keinginanmu."],
-                  ["wallet", "Pembayaran Non-Tunai", "Praktis, bayar langsung di tempat."],
                   ["car", "Area Parkir", "Fasilitas parkir untuk pelanggan."],
                   ["moon", "Mushola", "Tempat beribadah bagi pelanggan."],
                   ["bath", "Kamar Mandi", "Fasilitas umum untuk kenyamananmu."],
