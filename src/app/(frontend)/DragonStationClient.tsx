@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import React, { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import {
   createBooking,
@@ -166,6 +166,43 @@ function SnackLogo() {
       <path d="M6 8h12l-1.5 12h-9L6 8Z" />
       <path d="M6 8a3 3 0 0 1 6-2 3 3 0 0 1 6 2M10 12v4M14 12v4" />
     </svg>
+  );
+}
+
+function CountUp({ target, pad = 0, suffix = "" }: { target: number; pad?: number; suffix?: string }) {
+  const ref = React.useRef<HTMLElement>(null);
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let raf = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        const start = performance.now();
+        const duration = 1400;
+        const tick = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setValue(Math.round(target * eased));
+          if (progress < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [target]);
+  return (
+    <strong ref={ref}>
+      {String(value).padStart(pad, "0")}
+      {suffix}
+    </strong>
   );
 }
 
@@ -537,20 +574,20 @@ export default function App() {
           </div>
           <div className="hero-stats">
             <div>
-              <strong>13</strong>
-              <span>Unit konsol aktif</span>
+              <CountUp target={13} />
+              <span>ACTIVE CONSOLES</span>
             </div>
             <div>
-              <strong>4</strong>
-              <span>Tingkatan layanan</span>
+              <CountUp target={4} pad={2} />
+              <span>ROOM CLASSES</span>
             </div>
             <div>
-              <strong>3</strong>
-              <span>Generasi PlayStation</span>
+              <CountUp target={3} pad={2} />
+              <span>PLAYSTATION GENERATIONS</span>
             </div>
             <div>
-              <strong>24/7</strong>
-              <span>Buka nonstop</span>
+              <CountUp target={24} suffix="/7" />
+              <span>GAMING ACCESS</span>
             </div>
           </div>
         </section>
