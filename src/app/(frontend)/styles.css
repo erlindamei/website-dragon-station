@@ -367,9 +367,9 @@ button {
 .hero-console {
   position: absolute;
   z-index: 1;
-  right: max(3vw, 24px);
+  right: max(5vw, 30px);
   top: 22%;
-  width: min(39vw, 560px);
+  width: 39vw;
   height: 480px;
 }
 .console-glow {
@@ -390,43 +390,35 @@ button {
 }
 .controller {
   position: absolute;
-  width: min(420px, 92%);
-  aspect-ratio: 420 / 280;
-  top: 80px;
+  width: 420px;
+  height: 260px;
+  top: 90px;
   left: 4%;
   transform: rotate(-9deg);
   filter: drop-shadow(0 38px 30px rgba(0, 0, 0, 0.65));
 }
 .controller-body {
   position: absolute;
-  inset: 12% 3% 22%;
-  border-radius: 46% 46% 38% 38% / 52% 52% 48% 48%;
+  inset: 35px 12px 25px;
+  border-radius: 42% 42% 35% 35% / 38% 38% 62% 62%;
+  clip-path: polygon(
+    7% 14%,
+    25% 1%,
+    75% 1%,
+    93% 14%,
+    99% 82%,
+    92% 100%,
+    74% 84%,
+    26% 84%,
+    8% 100%,
+    1% 82%
+  );
   background: linear-gradient(155deg, #35313c, #141218 55%, #08070a);
   border: 2px solid #5b5363;
   box-shadow:
     inset 0 7px 12px rgba(255, 255, 255, 0.08),
     inset 0 -15px 25px #050506,
     0 0 55px rgba(185, 40, 255, 0.22);
-}
-.controller-body::before,
-.controller-body::after {
-  content: "";
-  position: absolute;
-  bottom: -34%;
-  width: 24%;
-  height: 72%;
-  border-radius: 999px;
-  background: linear-gradient(160deg, #2c2833, #100e13 70%);
-  border: 2px solid #4c4457;
-  z-index: -1;
-}
-.controller-body::before {
-  left: 2%;
-  transform: rotate(18deg);
-}
-.controller-body::after {
-  right: 2%;
-  transform: rotate(-18deg);
 }
 .controller-light {
   position: absolute;
@@ -1809,10 +1801,8 @@ footer {
     max-width: 600px;
   }
   .hero-console {
-    right: 0;
+    right: -100px;
     opacity: 0.75;
-    transform: scale(0.82);
-    transform-origin: center right;
   }
   .hero-content > p {
     max-width: 520px;
@@ -1921,7 +1911,7 @@ footer {
   .hero-console {
     width: 100%;
     height: 250px;
-    right: 0;
+    right: -80px;
     top: 470px;
     opacity: 0.3;
     transform: scale(0.75);
