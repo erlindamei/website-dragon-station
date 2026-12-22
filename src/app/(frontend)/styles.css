@@ -2257,3 +2257,36 @@ body {
     transition: none;
   }
 }
+
+/* Lantai grid perspektif synthwave di hero */
+.hero {
+  overflow: hidden;
+}
+.hero-floor {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: -12%;
+  height: 46%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(17, 231, 208, 0.5) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 43, 214, 0.5) 2px, transparent 2px);
+  background-size: 72px 72px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: center bottom;
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 92%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 92%
+  );
+  filter: drop-shadow(0 0 6px rgba(255, 43, 214, 0.35));
+  opacity: 0.55;
+}

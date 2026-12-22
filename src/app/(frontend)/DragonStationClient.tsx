@@ -550,6 +550,7 @@ export default function App() {
         <section className="hero" id="home">
           <div className="hero-photo" />
           <div className="hero-grid" />
+          <div className="hero-floor" aria-hidden="true" />
           <div className="orb orb-one" />
           <div className="orb orb-two" />
           <div className="hero-content">
