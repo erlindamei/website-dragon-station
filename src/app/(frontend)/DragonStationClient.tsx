@@ -303,21 +303,29 @@ const packages = [
 const tierDescriptions = [
   {
     name: "Reguler",
+    image: "/room-reguler.svg",
+    tagline: "Simple gaming experience",
     facilities: ["Area luar dengan kipas angin", "Kursi sofa · 6 TV", "Kapasitas 6 bilik"],
     color: "mint",
   },
   {
     name: "Extra",
+    image: "/room-extra.svg",
+    tagline: "Enhanced comfort",
     facilities: ["1 ruangan dengan 2 TV", "Kapasitas 2 bilik"],
     color: "cyan",
   },
   {
     name: "Deluxe",
+    image: "/room-deluxe.svg",
+    tagline: "Netflix & karaoke experience",
     facilities: ["4 ruangan · 1 TV per ruangan", "Netflix dan karaoke tersedia", "Kapasitas 4 bilik"],
     color: "purple",
   },
   {
     name: "Suite",
+    image: "/room-suite.svg",
+    tagline: "Ultimate PS5 lounge",
     facilities: ["1 ruangan lebih luas dengan AC", "1 TV berukuran lebih besar", "Kapasitas 1 bilik eksklusif"],
     color: "pink",
   },
@@ -665,23 +673,12 @@ export default function App() {
           <div className="tier-grid">
             {tierDescriptions.map((tier, index) => (
               <article className={`tier-card flex min-w-0 flex-col ${tier.color}`} key={tier.name}>
-                <div className="tier-visual" aria-hidden="true" />
-                <div className="tier-index">0{index + 1}</div>
-                <div className="tier-icon">
-                  <Icon
-                    name={
-                      index === 0
-                        ? "gamepad"
-                        : index === 1
-                          ? "users"
-                          : index === 2
-                            ? "sparkles"
-                            : "zap"
-                    }
-                    size={26}
-                  />
+                <div className="tier-photo">
+                  <Image src={tier.image} alt={`Suasana ${tier.name} Room`} width={720} height={480} unoptimized />
                 </div>
-                <h3>{tier.name}</h3>
+                <h3>{tier.name.toUpperCase()} ROOM</h3>
+                <span className="available-badge">Available</span>
+                <p className="tier-tagline">{tier.tagline}</p>
                 <ul aria-label={`Fasilitas ${tier.name}`} className="mt-3 flex flex-1 flex-col gap-2 text-sm text-(--muted)">
                   {tier.facilities.map((facility) => (
                     <li className="flex items-start gap-2" key={facility}>
@@ -712,26 +709,6 @@ export default function App() {
                 </button>
               </article>
             ))}
-          </div>
-          <div className="entertainment-strip flex-wrap">
-            <div className="entertainment-copy">
-              <span className="mini-icon shrink-0"><Icon name="tv" /></span>
-              <div>
-                <small className="text-sm!">Paket hiburan Deluxe</small>
-                <strong>Nonton atau karaoke? Bisa dua-duanya.</strong>
-              </div>
-            </div>
-            <div className="entertainment-price flex-wrap">
-              <span className="text-sm!">
-                Netflix <strong>{deluxeEntertainment[0][1]}/jam</strong>
-              </span>
-              <span className="text-sm!">
-                Netflix + karaoke <strong>{deluxeEntertainment[4][1]}/jam</strong>
-              </span>
-              <a className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-bold text-(--cyan)! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--cyan)" href="#deluxe-rates">
-                Lihat semua paket <Icon name="arrow" size={16} />
-              </a>
-            </div>
           </div>
         </section>
 
