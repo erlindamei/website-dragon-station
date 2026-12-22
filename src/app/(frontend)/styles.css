@@ -237,7 +237,7 @@ button {
       #09080c 100%
     ),
     linear-gradient(0deg, #09080c 0%, transparent 45%),
-    url("https://images.unsplash.com/photo-1701281941392-fd6c2d8d652b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1800")
+    url("https://images.unsplash.com/photo-1701281941392-fd6c2d8d652b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=70&w=1200")
       center/cover;
   opacity: 0.24;
   filter: saturate(0.75) hue-rotate(45deg);
@@ -848,7 +848,7 @@ button {
   background:
     linear-gradient(0deg, rgba(10, 8, 13, 0.86), transparent 55%),
     linear-gradient(90deg, transparent, #121016 100%),
-    url("https://images.unsplash.com/photo-1701281941392-fd6c2d8d652b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=1000")
+    url("https://images.unsplash.com/photo-1701281941392-fd6c2d8d652b?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=70&w=1000")
       center/cover;
   filter: saturate(0.8) hue-rotate(40deg);
 }
@@ -2841,5 +2841,94 @@ html[data-theme="light"] body::after {
   .hero-stats {
     height: auto;
     padding: 14px 8px;
+  }
+}
+
+/* Lokasi & Kontak satu kartu ringkas */
+.contact-compact {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.contact-bar {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(12px);
+}
+.contact-bar-main {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.contact-bar-main > div {
+  flex: 1;
+  min-width: 0;
+}
+.contact-bar h2 {
+  font-size: clamp(22px, 4vw, 30px);
+}
+.contact-bar p {
+  margin-top: 4px;
+  color: #b9b3c9;
+  font-size: 14px;
+}
+.contact-bar .contact-wa {
+  font-size: 12px;
+  color: #948e9d;
+}
+.contact-open-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(22, 163, 74, 0.2);
+  color: #4ade80;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.contact-open-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
+}
+.contact-bar-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.contact-bar-actions .contact-maps-btn {
+  flex: 1;
+  margin-top: 0;
+  min-height: 46px;
+}
+.contact-map-toggle {
+  padding: 0 18px;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid rgba(17, 231, 208, 0.45);
+  background: rgba(17, 231, 208, 0.08);
+  color: var(--cyan);
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.contact-bar .contact-map {
+  margin-top: 14px;
+  height: 260px;
+}
+@media (max-width: 520px) {
+  .contact-bar-actions {
+    flex-direction: column;
+  }
+  .contact-map-toggle {
+    width: 100%;
   }
 }

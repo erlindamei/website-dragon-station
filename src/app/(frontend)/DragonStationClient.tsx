@@ -383,6 +383,7 @@ export default function App() {
   const [selectedRoom, setSelectedRoom] = useState("deluxe-ps4-1");
   const [activeTier, setActiveTier] = useState<TierName>("Deluxe");
   const [openPriceTier, setOpenPriceTier] = useState<string>("Deluxe");
+  const [mapOpen, setMapOpen] = useState(false);
   const [availability, setAvailability] = useState<PublicBooking[]>([]);
   const [availabilityLoading, setAvailabilityLoading] = useState(true);
   const [bookingPending, setBookingPending] = useState(false);
@@ -967,46 +968,35 @@ export default function App() {
           </div>
         </section>
         <section className="section scroll-mt-20 contact-compact" id="contact" aria-labelledby="contact-title">
-          <div className="contact-head">
-            <span className="section-kicker">Kunjungi kami</span>
-            <h2 id="contact-title">Lokasi <em>&amp; Kontak</em></h2>
-          </div>
-          <div className="contact-grid">
-            <div className="contact-card">
-              <div className="contact-row">
-                <span className="contact-icon"><Icon name="pin" size={17} /></span>
-                <div>
-                  <strong>Alamat</strong>
-                  <p>{stationAddress}</p>
-                </div>
+          <div className="contact-bar">
+            <div className="contact-bar-main">
+              <span className="contact-icon"><Icon name="pin" size={18} /></span>
+              <div>
+                <h2 id="contact-title">Lokasi <em>&amp; Kontak</em></h2>
+                <p>{stationAddress} · Buka 24 jam setiap hari</p>
+                <p className="contact-wa">WhatsApp CS: nomor resmi belum tersedia.</p>
               </div>
-              <div className="contact-row">
-                <span className="contact-icon"><Icon name="clock" size={17} /></span>
-                <div>
-                  <strong>Jam operasional</strong>
-                  <p>Buka 24 jam setiap hari</p>
-                </div>
-              </div>
-              <div className="contact-row">
-                <span className="contact-icon"><Icon name="users" size={17} /></span>
-                <div>
-                  <strong>WhatsApp CS</strong>
-                  <p>Nomor resmi belum tersedia.</p>
-                </div>
-              </div>
+              <span className="contact-open-badge"><i /> 24/7</span>
+            </div>
+            <div className="contact-bar-actions">
               <a
                 className="contact-maps-btn"
                 href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
               >
                 Buka di Google Maps <Icon name="arrow" size={16} />
               </a>
+              <button type="button" className="contact-map-toggle" aria-expanded={mapOpen} onClick={() => setMapOpen(!mapOpen)}>
+                {mapOpen ? "Sembunyikan peta" : "Lihat peta"}
+              </button>
             </div>
-            <iframe
-              title="Peta lokasi Dragon Station di Payaman, Nganjuk"
-              src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
-              loading="lazy"
-              className="contact-map"
-            />
+            {mapOpen && (
+              <iframe
+                title="Peta lokasi Dragon Station di Payaman, Nganjuk"
+                src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
+                loading="lazy"
+                className="contact-map"
+              />
+            )}
           </div>
         </section>
 
