@@ -2973,3 +2973,35 @@ html[data-theme="light"] body::after {
     min-width: 760px;
   }
 }
+
+.hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 231, 208, 0.35);
+  background: rgba(17, 231, 208, 0.07);
+  color: #d9fff8;
+  font-size: 13px;
+  font-weight: 600;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.hero-location:hover {
+  border-color: rgba(17, 231, 208, 0.8);
+  box-shadow: 0 0 20px rgba(17, 231, 208, 0.3);
+}
+.hero-location svg {
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .hero-location {
+    margin-top: 16px;
+    font-size: 12px;
+  }
+  .hero-proof {
+    margin-top: 16px;
+  }
+}

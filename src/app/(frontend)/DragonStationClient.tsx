@@ -592,6 +592,12 @@ export default function App() {
                 EXPLORE ARENA
               </a>
             </div>
+            <a
+              className="hero-location"
+              href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+            >
+              <Icon name="pin" size={16} /> {stationAddress}
+            </a>
             <div className="hero-proof">
               <div className="avatar-stack">
                 <span>DS</span>
