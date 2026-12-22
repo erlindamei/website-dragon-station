@@ -900,7 +900,7 @@ export default function App() {
                     .filter((item) => item.tier === tier.name)
                     .map((item) => (
                       <button key={item.id} onClick={() => openBooking(item.id)}>
-                        <span>{item.console.replace("PlayStation ", "PS")}</span>
+                        <span>{item.tier === "Suite" ? "PS5, Netflix, Karaoke" : item.console.replace("PlayStation ", "PS")}</span>
                         <strong>Rp{item.price.toLocaleString("id-ID")}/jam</strong>
                         <small>{item.units} unit</small>
                       </button>
