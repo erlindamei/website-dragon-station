@@ -511,30 +511,30 @@ export default function App() {
         </a>
         <nav className={mobileOpen ? "nav-links is-open" : "nav-links"} aria-label="Navigasi utama">
           <a href="#home" onClick={() => setMobileOpen(false)}>
-            Beranda
+            Home
           </a>
           <a href="#rooms" onClick={() => setMobileOpen(false)}>
-            Pilihan Ruang
+            Rooms
           </a>
           <a href="#facilities" onClick={() => setMobileOpen(false)}>
-            Fasilitas
+            Facilities
           </a>
           <a href="#availability" onClick={() => setMobileOpen(false)}>
-            Ketersediaan
+            Availability
           </a>
           <a href="#pricing" onClick={() => setMobileOpen(false)}>
-            Harga
+            Pricing
           </a>
           <button className="button button-primary nav-mobile-cta" onClick={() => openBooking()}>
-            Reservasi
+            Booking
           </button>
         </nav>
         <div className="nav-actions">
           <span className="open-badge">
-            <i /> Buka 24 Jam
+            <i /> Open 24 Hours
           </span>
           <button className="button button-primary nav-cta gap-y-[9px]! gap-x-[20px]!" onClick={() => openBooking()}>
-            <Icon name="calendar" size={17} /> Reservasi
+            <Icon name="calendar" size={17} /> Booking
           </button>
           <button
             className="menu-button"
@@ -669,11 +669,11 @@ export default function App() {
         <section className="section rooms-section" id="rooms">
           <div className="section-heading split-heading">
             <div>
-              <span className="section-kicker">Pilih gaya mainmu</span>
+              <span className="section-kicker">Choose Your Arena</span>
               <h2>
-                Empat kelas.
+                Choose Your
                 <br />
-                <em>Satu standar nyaman.</em>
+                <em>Arena.</em>
               </h2>
             </div>
             <p>
@@ -765,9 +765,9 @@ export default function App() {
               <div className="photo-credit">Foto: Branden Skeli / Unsplash</div>
             </div>
             <div className="facility-content">
-              <span className="section-kicker">Lebih dari sekadar rental</span>
+              <span className="section-kicker">Gaming Experience</span>
               <h2>
-                Semua yang kamu butuhkan, <em>dalam satu tempat.</em>
+                The Gaming <em>Experience.</em>
               </h2>
               <p>
                 Main fokus, istirahat nyaman. Kami menyiapkan ruang bersih dan fasilitas lengkap
@@ -800,11 +800,11 @@ export default function App() {
         <section className="section availability-section" id="availability">
           <div className="section-heading split-heading availability-heading">
             <div>
-              <span className="section-kicker">Status bilik real-time</span>
+              <span className="section-kicker">Find Your Gaming Time</span>
               <h2>
-                Cek slot.
+                Find Your
                 <br />
-                <em>Langsung amankan.</em>
+                <em>Gaming Time.</em>
               </h2>
             </div>
             <div className="live-copy">
@@ -926,9 +926,9 @@ export default function App() {
 
         <section className="section pricing-section" id="pricing">
           <div className="section-heading centered">
-            <span className="section-kicker">Harga transparan</span>
+            <span className="section-kicker">Pricing &amp; Packages</span>
             <h2>
-              Main lebih puas, <em>tetap hemat.</em>
+              Pricing &amp; <em>Packages.</em>
             </h2>
             <p>Pilih konsol dan kelas favoritmu. Semua harga dihitung per jam.</p>
           </div>
@@ -1019,18 +1019,18 @@ export default function App() {
           <div className="cta-card">
             <div className="cta-grid" />
             <div>
-              <span className="section-kicker">Dragon Station menunggumu</span>
+              <span className="section-kicker">Final Call</span>
               <h2>
-                Siap naik level
+                Ready Player One?
                 <br />
-                malam ini?
+                <em>Book Your Arena!</em>
               </h2>
               <p>
                 Pilih waktu, tentukan ruangan, dan amankan sesi bermainmu dalam beberapa langkah.
               </p>
             </div>
             <button className="button button-light button-large" onClick={() => openBooking()}>
-              Reservasi sekarang <Icon name="arrow" />
+              Book Your Arena <Icon name="arrow" />
             </button>
           </div>
         </section>
