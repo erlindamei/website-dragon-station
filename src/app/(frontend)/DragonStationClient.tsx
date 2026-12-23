@@ -942,7 +942,6 @@ export default function App() {
             <h2>
               Pricing &amp; <em>Packages.</em>
             </h2>
-            <p>Pilih konsol dan kelas favoritmu. Semua harga dihitung per jam.</p>
           </div>
           <div className="price-accordion">
             {tierDescriptions.map((tier) => {
