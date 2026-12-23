@@ -3977,3 +3977,23 @@ a.contact-ref-item:hover { color: #fff; }
     background-position: center;
   }
 }
+
+/* Label open 24 hours lebih kecil lagi */
+.hero .eyebrow {
+  padding: 4px 12px 4px 6px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  gap: 7px;
+}
+.hero .eyebrow > span { width: 20px; height: 20px; border-radius: 7px; }
+.hero .eyebrow svg { width: 12px; height: 12px; }
+@media (max-width: 760px) {
+  .hero .eyebrow {
+    padding: 3px 9px 3px 5px;
+    font-size: 7.5px;
+    letter-spacing: 0.16em;
+    gap: 5px;
+  }
+  .hero .eyebrow > span { width: 16px; height: 16px; border-radius: 5px; }
+  .hero .eyebrow svg { width: 10px; height: 10px; }
+}
