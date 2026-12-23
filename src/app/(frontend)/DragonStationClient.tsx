@@ -1050,9 +1050,19 @@ export default function App() {
                 Pilih waktu, tentukan ruangan, dan amankan sesi bermainmu dalam beberapa langkah.
               </p>
             </div>
-            <button className="button button-light button-large" onClick={() => openBooking()}>
-              Book Your Arena <Icon name="arrow" />
-            </button>
+            <div className="cta-side">
+              <Image
+                src="/dragon-logo-neon.svg"
+                alt=""
+                width={220}
+                height={164}
+                unoptimized
+                className="cta-logo"
+              />
+              <button className="button button-primary button-large" onClick={() => openBooking()}>
+                Book Your Arena <Icon name="arrow" />
+              </button>
+            </div>
           </div>
         </section>
       </main>

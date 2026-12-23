@@ -4258,3 +4258,44 @@ a.contact-ref-item:hover { color: #fff; }
 @media (max-width: 760px) {
   .hero .eyebrow { font-size: 8.5px; }
 }
+
+/* CTA Dark Glass Neon Soft lebih kecil */
+.cta-card {
+  padding: 30px 38px;
+  border-radius: 22px;
+  border: 1px solid rgba(150,120,255,.28);
+  background:
+    radial-gradient(520px 260px at 88% 20%, rgba(185,40,255,.20), transparent 65%),
+    radial-gradient(460px 240px at 6% 110%, rgba(17,231,208,.13), transparent 65%),
+    linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+  box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 36px rgba(120,40,255,.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.cta-card .section-kicker { color: var(--cyan); }
+.cta-card h2 { color: #fff; }
+.cta-card h2 em {
+  background: linear-gradient(90deg, var(--purple), #ef6aff 52%, var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+}
+.cta-card p { color: var(--muted); }
+.cta-side {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.cta-logo {
+  width: 190px;
+  height: auto;
+  border-radius: 16px;
+  -webkit-mask-image: radial-gradient(105% 100% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(105% 100% at 50% 50%, #000 62%, transparent 100%);
+  filter: drop-shadow(0 0 24px rgba(255,74,216,.35));
+}
+@media (max-width: 760px) {
+  .cta-card { padding: 24px 20px; }
+  .cta-logo { width: 150px; }
+}
