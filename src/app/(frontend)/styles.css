@@ -4026,3 +4026,9 @@ a.contact-ref-item:hover { color: #fff; }
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+
+/* Tombol BOOK kartu kelas tanpa border */
+.tier-book {
+  border: 0;
+  box-shadow: none;
+}
