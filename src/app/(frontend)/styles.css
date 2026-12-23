@@ -3135,3 +3135,12 @@ html[data-theme="light"] body::after {
   pointer-events: none;
   background: linear-gradient(180deg, transparent 55%, rgba(20, 4, 40, 0.45));
 }
+
+/* Frame foto ruangan lebih panjang ke bawah */
+.tier-photo {
+  aspect-ratio: 3 / 4;
+}
+.tier-photo img {
+  object-fit: cover;
+  object-position: center;
+}
