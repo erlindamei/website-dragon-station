@@ -3915,3 +3915,10 @@ a.contact-ref-item:hover { color: #fff; }
   background: transparent;
   box-shadow: none;
 }
+
+/* Contact mepet kiri kanan */
+.contact-ref {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
+  padding-inline: 8px;
+}
