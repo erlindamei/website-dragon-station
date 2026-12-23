@@ -3690,3 +3690,13 @@ html[data-theme="light"] body::after {
     mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
   }
 }
+
+/* Font Contact Information sama seperti judul lain */
+.contact-big-title {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.contact-eyebrow {
+  font-weight: 800;
+}
