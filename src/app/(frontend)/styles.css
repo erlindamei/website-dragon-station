@@ -4401,3 +4401,45 @@ a.contact-ref-item:hover { color: #fff; }
 @media (max-width: 760px) {
   .cta-section { padding-top: 80px; }
 }
+
+/* Tulisan fasilitas lebih besar + animasi gerak kanan-kiri */
+.facility-item h3 {
+  font-size: 23px;
+}
+.facility-item p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+@keyframes facility-sway {
+  from { transform: translateX(-6px); }
+  to { transform: translateX(6px); }
+}
+.revealed .facility-item,
+.facility-item.revealed {
+  animation:
+    facility-border 7s ease-in-out infinite alternate,
+    facility-sway 3.2s ease-in-out infinite alternate;
+}
+.facility-item:nth-child(2) { animation-delay: 0s, -0.8s; }
+.facility-item:nth-child(3) { animation-delay: 0s, -1.6s; }
+.facility-item:nth-child(4) { animation-delay: 0s, -2.4s; }
+.facility-item:nth-child(5) { animation-delay: 0s, -1.2s; }
+.facility-item:nth-child(6) { animation-delay: 0s, -2s; }
+.facility-item:hover,
+.facility-item:active {
+  animation-play-state: paused;
+}
+@media (max-width: 760px) {
+  .facility-item h3 { font-size: 17px; }
+  .facility-item p { font-size: 14px; }
+  @keyframes facility-sway {
+    from { transform: translateX(-4px); }
+    to { transform: translateX(4px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .revealed .facility-item,
+  .facility-item.revealed {
+    animation: none;
+  }
+}
