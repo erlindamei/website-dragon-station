@@ -3236,3 +3236,24 @@ html[data-theme="light"] body::after {
     height: auto;
   }
 }
+
+/* Tombol Instagram di kartu informasi */
+.contact-ig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7);
+  box-shadow: 0 10px 28px rgba(238, 42, 123, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.contact-ig-btn:hover,
+.contact-ig-btn:active {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(238, 42, 123, 0.5), 0 0 26px rgba(98, 40, 215, 0.45);
+}
