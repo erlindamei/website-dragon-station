@@ -3938,3 +3938,12 @@ a.contact-ref-item:hover { color: #fff; }
 @media (max-width: 760px) {
   .contact-big-title { font-size: clamp(30px, 9vw, 40px); }
 }
+
+/* Judul Contact lebih besar ke bawah */
+.contact-big-title {
+  font-size: clamp(38px, 4.6vw, 58px);
+  line-height: 1.12;
+}
+@media (max-width: 760px) {
+  .contact-big-title { font-size: clamp(34px, 10vw, 46px); line-height: 1.12; }
+}
