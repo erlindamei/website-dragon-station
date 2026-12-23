@@ -4232,3 +4232,21 @@ a.contact-ref-item:hover { color: #fff; }
 .hero-reel-play svg {
   margin-left: 4px;
 }
+
+/* Contact & Information sama persis Find Your Gaming Time */
+.contact-big-title {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(38px, 4.2vw, 62px);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+.contact-big-title em {
+  background: linear-gradient(90deg, var(--purple), #ef6aff 52%, var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (max-width: 760px) {
+  .contact-big-title { font-size: 38px; }
+}
