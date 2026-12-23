@@ -4250,3 +4250,11 @@ a.contact-ref-item:hover { color: #fff; }
 @media (max-width: 760px) {
   .contact-big-title { font-size: 38px; }
 }
+
+/* Tulisan OPEN sedikit lebih besar */
+.hero .eyebrow {
+  font-size: 10px;
+}
+@media (max-width: 760px) {
+  .hero .eyebrow { font-size: 8.5px; }
+}
