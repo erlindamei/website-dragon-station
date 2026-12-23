@@ -755,7 +755,6 @@ export default function App() {
                 </span>{" "}
                 Comfort first
               </div>
-              <div className="photo-credit">Foto: Branden Skeli / Unsplash</div>
             </div>
             <div className="facility-content">
               <span className="section-kicker">Gaming Experience</span>

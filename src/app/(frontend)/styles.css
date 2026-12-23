@@ -3363,3 +3363,25 @@ html[data-theme="light"] body::after {
   width: 14px;
   height: 14px;
 }
+
+/* Foto fasilitas: logo Dragon Station + kolom fasilitas sampai garis bawah */
+.facility-photo {
+  background-image:
+    linear-gradient(90deg, transparent 62%, rgba(10, 9, 13, 0.88)),
+    linear-gradient(0deg, rgba(10, 9, 13, 0.35), transparent 45%),
+    url("/dragon-station-front.svg");
+  background-size: cover;
+  background-position: center;
+}
+.facility-content {
+  display: flex;
+  flex-direction: column;
+}
+.facility-list {
+  flex: 1;
+  align-content: stretch;
+  grid-auto-rows: 1fr;
+}
+.facility-item {
+  height: 100%;
+}
