@@ -3385,3 +3385,4 @@ html[data-theme="light"] body::after {
 .facility-item {
   height: 100%;
 }
+.facility-photo { filter: none; }
