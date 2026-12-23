@@ -4216,3 +4216,11 @@ a.contact-ref-item:hover { color: #fff; }
     mask-image: linear-gradient(180deg, #000 52%, transparent 100%);
   }
 }
+
+/* HP: tepi atas video promosi memudar memanjang ke atas */
+@media (max-width: 900px) {
+  .hero-reel {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 30%, #000 58%, transparent 100%);
+  }
+}
