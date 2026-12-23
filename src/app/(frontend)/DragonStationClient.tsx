@@ -1050,14 +1050,6 @@ export default function App() {
               </p>
             </div>
             <div className="cta-side">
-              <Image
-                src="/dragon-logo-neon.svg"
-                alt=""
-                width={220}
-                height={164}
-                unoptimized
-                className="cta-logo"
-              />
               <button className="button button-primary button-large" onClick={() => openBooking()}>
                 Book Your Arena <Icon name="arrow" />
               </button>

@@ -4364,3 +4364,23 @@ a.contact-ref-item:hover { color: #fff; }
 @media (max-width: 760px) {
   .facility-content h2 { font-size: 38px; }
 }
+
+/* CTA tanpa logo, tulisan di tengah */
+.cta-card {
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+}
+.cta-card p {
+  margin-inline: auto;
+}
+.cta-side {
+  justify-items: center;
+}
+@media (max-width: 760px) {
+  .cta-card { align-items: center; }
+  .cta-card .button { width: auto; }
+}
