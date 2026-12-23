@@ -989,9 +989,6 @@ export default function App() {
             <div className="contact-ref-left">
               <p className="contact-eyebrow">— Keep Close</p>
               <h2 id="contact-title" className="contact-big-title">Contact &amp; <em>Information.</em></h2>
-              <p className="contact-info-sub">
-                Dragon Station buka 24 jam setiap hari. Hubungi kami atau datang langsung ke arena untuk bermain kapan pun kamu mau.
-              </p>
               <div className="contact-ref-grid">
                 <a className="contact-ref-item" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer">
                   <Icon name="pin" size={20} />

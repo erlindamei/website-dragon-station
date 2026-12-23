@@ -3922,3 +3922,11 @@ a.contact-ref-item:hover { color: #fff; }
   max-width: none;
   padding-inline: 8px;
 }
+
+/* Judul Contact & Information lebih besar */
+.contact-big-title {
+  font-size: clamp(44px, 5.4vw, 72px);
+}
+@media (max-width: 760px) {
+  .contact-big-title { font-size: clamp(38px, 11vw, 52px); }
+}
