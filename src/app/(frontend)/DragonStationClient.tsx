@@ -540,6 +540,9 @@ export default function App() {
           <a href="#pricing" onClick={() => setMobileOpen(false)}>
             Pricing
           </a>
+          <a href="#contact" onClick={() => setMobileOpen(false)}>
+            Contact
+          </a>
           <button className="button button-primary nav-mobile-cta" onClick={() => openBooking()}>
             Booking
           </button>
@@ -985,7 +988,7 @@ export default function App() {
           <div className="contact-ref">
             <div className="contact-ref-left">
               <p className="contact-eyebrow">— Keep Close</p>
-              <h2 id="contact-title" className="contact-big-title">Get In <em>Touch.</em></h2>
+              <h2 id="contact-title" className="contact-big-title">Contact &amp; <em>Information.</em></h2>
               <p className="contact-info-sub">
                 Dragon Station buka 24 jam setiap hari. Hubungi kami atau datang langsung ke arena untuk bermain kapan pun kamu mau.
               </p>
