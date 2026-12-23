@@ -3847,3 +3847,25 @@ a.contact-ref-item:hover { color: #fff; }
   color: var(--muted);
   opacity: .65;
 }
+
+/* Kotak Contact & Information lebih kecil */
+.contact-ref {
+  grid-template-columns: minmax(0, 560px);
+  padding: 30px 32px;
+  border-radius: 18px;
+}
+.contact-big-title {
+  font-size: clamp(30px, 3.6vw, 42px);
+}
+.contact-ref-grid {
+  margin-top: 22px;
+  gap: 18px 16px;
+}
+.contact-follow {
+  margin-top: 26px;
+  padding-top: 18px;
+}
+@media (max-width: 760px) {
+  .contact-ref { padding: 24px 20px; }
+  .contact-big-title { font-size: clamp(27px, 8.5vw, 34px); }
+}
