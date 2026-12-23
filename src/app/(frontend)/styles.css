@@ -4204,3 +4204,15 @@ a.contact-ref-item:hover { color: #fff; }
     max-height: 500px;
   }
 }
+
+/* Tepi video promosi memudar panjang menyatu frame */
+.hero-reel {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 38%, #000 82%, transparent 100%);
+}
+@media (max-width: 900px) {
+  .hero-reel {
+    -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 52%, transparent 100%);
+  }
+}
