@@ -620,6 +620,15 @@ export default function App() {
               </div>
             </div>
           </div>
+          <div className="hero-reel">
+            <iframe
+              title="Video promosi Dragon Station di Instagram"
+              src="https://www.instagram.com/reel/DE1-mR2zyp-/embed"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
           <div className="hero-console" aria-hidden="true">
             <div className="console-glow" />
             <div className="controller">
