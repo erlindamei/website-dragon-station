@@ -38,9 +38,6 @@ type IconName =
 
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
-    play: (
-      <path d="M8 5v14l11-7z" fill="currentColor" stroke="none" />
-    ),
     arrow: (
       <>
         <path d="M5 12h14" />
