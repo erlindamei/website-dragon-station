@@ -4384,3 +4384,12 @@ a.contact-ref-item:hover { color: #fff; }
   .cta-card { align-items: center; }
   .cta-card .button { width: auto; }
 }
+
+/* FINAL CALL di pojok kiri CTA */
+.cta-card > div:first-of-type {
+  width: 100%;
+}
+.cta-card .section-kicker {
+  display: block;
+  text-align: left;
+}
