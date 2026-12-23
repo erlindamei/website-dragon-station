@@ -4332,3 +4332,11 @@ a.contact-ref-item:hover { color: #fff; }
   .facility-item p { font-size: 12.5px; }
   .facility-icon { width: 46px; height: 46px; }
 }
+
+/* Jarak kotak fasilitas ke tepi bawah sedikit saja */
+.facility-content {
+  padding-bottom: 28px;
+}
+.facility-panel {
+  min-height: 0;
+}
