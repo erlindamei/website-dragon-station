@@ -988,44 +988,73 @@ export default function App() {
           </div>
         </section>
         <section className="section scroll-mt-20 contact-compact" id="contact" aria-labelledby="contact-title">
-          <div className="contact-bar">
-            <div className="contact-bar-main">
-              <span className="contact-icon"><Icon name="pin" size={18} /></span>
-              <div>
-                <h2 id="contact-title">Lokasi <em>&amp; Kontak</em></h2>
-                <p>{stationAddress} · Buka 24 jam setiap hari</p>
-                <p className="contact-wa">WhatsApp CS: nomor resmi belum tersedia.</p>
+          <div className="contact-info-card">
+            <div className="contact-info-main">
+              <h2 id="contact-title">Contact <em>Information</em></h2>
+              <p className="contact-info-sub">
+                Dragon Station buka 24 jam setiap hari. Hubungi kami atau datang langsung ke arena.
+              </p>
+              <div className="contact-info-rows">
+                <div className="contact-info-row">
+                  <span><Icon name="clock" size={18} /></span>
+                  <div>
+                    <strong>Open 24 Hours</strong>
+                    <small>Setiap hari, tanpa libur</small>
+                  </div>
+                  <span className="contact-open-badge"><i /> 24/7</span>
+                </div>
+                <div className="contact-info-row">
+                  <span><Icon name="users" size={18} /></span>
+                  <div>
+                    <strong>WhatsApp CS</strong>
+                    <small>Nomor resmi belum tersedia</small>
+                  </div>
+                </div>
+                <a
+                  className="contact-info-row contact-info-link"
+                  href="https://www.instagram.com/dragon_station66"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram Dragon Station @dragon_station66"
+                >
+                  <span><Icon name="instagram" size={18} /></span>
+                  <div>
+                    <strong>Instagram</strong>
+                    <small>@dragon_station66</small>
+                  </div>
+                  <Icon name="arrow" size={16} />
+                </a>
+                <a
+                  className="contact-info-row contact-info-link"
+                  href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span><Icon name="pin" size={18} /></span>
+                  <div>
+                    <strong>HQ Location</strong>
+                    <small>{stationAddress}</small>
+                  </div>
+                  <Icon name="arrow" size={16} />
+                </a>
               </div>
-              <span className="contact-open-badge"><i /> 24/7</span>
             </div>
-            <div className="contact-bar-actions">
-              <a
-                className="contact-maps-btn"
-                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
-              >
-                Buka di Google Maps <Icon name="arrow" size={16} />
-              </a>
-              <button type="button" className="contact-map-toggle" aria-expanded={mapOpen} onClick={() => setMapOpen(!mapOpen)}>
-                {mapOpen ? "Sembunyikan peta" : "Lihat peta"}
-              </button>
-              <a
-                className="contact-ig-btn"
-                href="https://www.instagram.com/dragon_station66"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram Dragon Station @dragon_station66"
-              >
-                <Icon name="instagram" size={17} /> @dragon_station66
-              </a>
+            <div className="contact-info-map">
+              {mapOpen ? (
+                <iframe
+                  title="Peta lokasi Dragon Station di Payaman, Nganjuk"
+                  src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
+                  loading="lazy"
+                  className="contact-map"
+                />
+              ) : (
+                <button type="button" className="contact-map-placeholder" onClick={() => setMapOpen(true)}>
+                  <Icon name="pin" size={26} />
+                  <strong>Lihat peta lokasi</strong>
+                  <small>{stationAddress}</small>
+                </button>
+              )}
             </div>
-            {mapOpen && (
-              <iframe
-                title="Peta lokasi Dragon Station di Payaman, Nganjuk"
-                src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
-                loading="lazy"
-                className="contact-map"
-              />
-            )}
           </div>
         </section>
 
