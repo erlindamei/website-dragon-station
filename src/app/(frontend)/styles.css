@@ -3482,3 +3482,18 @@ html[data-theme="light"] body::after {
     order: 1;
   }
 }
+
+/* Gambar Dragon Station menonjol di sebelah kanan */
+.facility-panel {
+  background:
+    linear-gradient(90deg, rgba(8,7,11,0.97) 0%, rgba(8,7,11,0.92) 36%, rgba(8,7,11,0.55) 56%, rgba(8,7,11,0.12) 78%, rgba(8,7,11,0.05) 100%),
+    linear-gradient(0deg, rgba(8,7,11,0.45), transparent 42%),
+    url("/dragon-station-front.svg") 82% center / cover no-repeat;
+}
+@media (max-width: 760px) {
+  .facility-panel {
+    background:
+      linear-gradient(180deg, rgba(8,7,11,0.18) 0%, rgba(8,7,11,0.68) 34%, rgba(8,7,11,0.96) 58%, #08070b 100%),
+      url("/dragon-station-front.svg") 78% top / cover no-repeat;
+  }
+}
