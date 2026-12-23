@@ -3662,3 +3662,31 @@ html[data-theme="light"] body::after {
     background: linear-gradient(180deg, transparent 58%, rgba(10,9,13,0.95) 100%);
   }
 }
+
+/* Gambar fasilitas memudar lebih ke kanan sampai tulisan */
+.facility-panel {
+  grid-template-columns: 1.05fr 1.1fr;
+}
+.facility-photo {
+  width: 138%;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 52%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 52%, transparent 100%);
+}
+.facility-photo::after {
+  background: linear-gradient(90deg, transparent 50%, rgba(10,9,13,0.92) 100%);
+}
+.facility-content {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 760px) {
+  .facility-panel {
+    grid-template-columns: 1fr;
+  }
+  .facility-photo {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+  }
+}
