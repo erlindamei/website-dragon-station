@@ -4475,3 +4475,35 @@ a.contact-ref-item:hover { color: #fff; }
   .facility-item strong { font-size: 19px; }
   .facility-item small { font-size: 14px; }
 }
+
+/* Ukuran ikon + tulisan fasilitas kembali seperti semula */
+.facility-item > span {
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
+}
+.facility-item > span svg {
+  width: 20px;
+  height: 20px;
+}
+.facility-item strong {
+  font-size: 11px;
+  line-height: normal;
+}
+.facility-item small {
+  font-size: 9px;
+  line-height: normal;
+}
+@media (max-width: 760px) {
+  .facility-item > span {
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+  }
+  .facility-item > span svg {
+    width: 20px;
+    height: 20px;
+  }
+  .facility-item strong { font-size: 12px; line-height: 1.35; }
+  .facility-item small { font-size: 10px; line-height: 1.45; }
+}
