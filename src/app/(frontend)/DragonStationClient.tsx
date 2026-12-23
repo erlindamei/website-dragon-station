@@ -1017,41 +1017,22 @@ export default function App() {
                 </a>
               </div>
             </div>
-            <form
-              className="contact-ref-form"
-              onSubmit={(event) => {
-                event.preventDefault();
-                setContactSent(true);
-              }}
-            >
-              <h3>Your Details</h3>
-              <p>Let us know how to get back to you.</p>
-              <div className="contact-form-row">
-                <label>
-                  Name *
-                  <input required name="name" placeholder="Nama kamu" autoComplete="name" />
-                </label>
-                <label>
-                  Email Address *
-                  <input required type="email" name="email" placeholder="email@email.com" autoComplete="email" />
-                </label>
-              </div>
-              <label>
-                Subject *
-                <input required name="subject" placeholder="Subjek" />
-              </label>
-              <label>
-                Comments / Questions *
-                <textarea required name="message" placeholder="Pertanyaan kamu" rows={5} />
-              </label>
-              <button type="submit" className="contact-send-btn">Contact Us</button>
-              {contactSent && (
-                <p className="contact-sent-note">
-                  Terima kasih! Untuk respons tercepat, kirim juga pesanmu lewat Instagram{" "}
-                  <a href="https://www.instagram.com/dragon_station66" target="_blank" rel="noreferrer">@dragon_station66</a>.
-                </p>
-              )}
-            </form>
+            <div className="contact-ref-map">
+              <iframe
+                title="Peta lokasi Dragon Station di Payaman, Nganjuk"
+                src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
+                loading="lazy"
+                className="contact-map"
+              />
+              <a
+                className="contact-maps-btn"
+                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Buka di Google Maps <Icon name="arrow" size={16} />
+              </a>
+            </div>
           </div>
         </section>
 
