@@ -3205,3 +3205,34 @@ html[data-theme="light"] body::after {
     height: 295px;
   }
 }
+
+/* Kembali ke desain awal kartu ruangan */
+.tier-card {
+  padding-top: 27px;
+}
+.tier-photo {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  overflow: hidden;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.tier-photo::after {
+  background: linear-gradient(180deg, transparent 55%, rgba(20, 4, 40, 0.45));
+}
+.tier-card h3 {
+  text-shadow: none;
+}
+@media (max-width: 760px) {
+  .tier-card {
+    padding-top: 18px;
+  }
+  .tier-photo {
+    height: auto;
+  }
+}
