@@ -4443,3 +4443,35 @@ a.contact-ref-item:hover { color: #fff; }
     animation: none;
   }
 }
+
+/* Ikon + judul fasilitas jauh lebih besar */
+.facility-item > span {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+}
+.facility-item > span svg {
+  width: 36px;
+  height: 36px;
+}
+.facility-item strong {
+  font-size: 24px;
+  line-height: 1.25;
+}
+.facility-item small {
+  font-size: 16px;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .facility-item > span {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+  }
+  .facility-item > span svg {
+    width: 28px;
+    height: 28px;
+  }
+  .facility-item strong { font-size: 19px; }
+  .facility-item small { font-size: 14px; }
+}
