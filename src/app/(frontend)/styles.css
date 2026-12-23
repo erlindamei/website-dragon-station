@@ -4507,3 +4507,26 @@ a.contact-ref-item:hover { color: #fff; }
   .facility-item strong { font-size: 12px; line-height: 1.35; }
   .facility-item small { font-size: 10px; line-height: 1.45; }
 }
+
+/* Border gradient berjalan CTA */
+@property --cta-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.cta-card {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(520px 260px at 88% 20%, rgba(185,40,255,.20), transparent 65%),
+    radial-gradient(460px 240px at 6% 110%, rgba(17,231,208,.13), transparent 65%),
+    linear-gradient(145deg, #14121a, #0d0c12) padding-box,
+    conic-gradient(from var(--cta-angle), #11e7d0, #ff4ad8, #b928ff, #11e7d0) border-box;
+  animation: cta-border-spin 5s linear infinite;
+}
+@keyframes cta-border-spin {
+  to { --cta-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-card { animation: none; }
+}
