@@ -3965,3 +3965,15 @@ a.contact-ref-item:hover { color: #fff; }
   .cta-card { padding: 26px 22px; }
   .cta-card h2 { font-size: clamp(27px, 8.5vw, 36px); }
 }
+
+/* Judul landing HP lebih kecil, background tetap tampil */
+@media (max-width: 760px) {
+  .hero h1 {
+    font-size: clamp(32px, 9.5vw, 42px);
+    line-height: 1.08;
+  }
+  .hero {
+    background-size: cover;
+    background-position: center;
+  }
+}
