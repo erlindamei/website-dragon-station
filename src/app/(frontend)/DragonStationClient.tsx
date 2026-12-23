@@ -38,6 +38,9 @@ type IconName =
 
 function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
+    play: (
+      <path d="M8 5v14l11-7z" fill="currentColor" stroke="none" />
+    ),
     arrow: (
       <>
         <path d="M5 12h14" />
@@ -628,7 +631,7 @@ export default function App() {
             aria-label="Tonton video promosi Dragon Station di Instagram"
           >
             <span className="hero-reel-play">
-              <Icon name="arrow" size={22} />
+              <Icon name="play" size={26} />
             </span>
             <span className="hero-reel-label">Video Promosi</span>
           </a>
