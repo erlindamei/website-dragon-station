@@ -730,7 +730,7 @@ export default function App() {
                     {packages.filter((item) => item.tier === tier.name).map((item) => `${item.units > 1 ? `${item.units} ` : ""}${item.console.replace("PlayStation ", "PS")}`).join(" · ")}
                   </span>
                   <strong className="tier-price">
-                    {"Start from "}
+                    {"Start "}
                     {Math.min(...packages.filter((item) => item.tier === tier.name).map((item) => item.price)) / 1000}K
                     <small className="ml-0.5 text-sm! text-(--muted)!">/jam</small>
                   </strong>
