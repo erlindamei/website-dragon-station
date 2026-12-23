@@ -3497,3 +3497,45 @@ html[data-theme="light"] body::after {
       url("/dragon-station-front.svg") 78% top / cover no-repeat;
   }
 }
+
+/* Kartu ruangan HP: kotak persegi 2 per baris */
+@media (max-width: 760px) {
+  .tier-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .tier-card {
+    padding: 12px;
+    border-radius: 16px;
+    min-height: 0;
+  }
+  .tier-photo {
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+  }
+  .tier-card h3 {
+    font-size: 15px;
+    margin-top: 10px;
+  }
+  .available-badge {
+    font-size: 9px;
+    padding: 3px 8px;
+  }
+  .tier-card ul {
+    margin-top: 8px;
+    gap: 5px;
+    font-size: 11px;
+  }
+  .tier-meta {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .tier-price {
+    font-size: 17px;
+  }
+  .tier-book {
+    margin-top: 10px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+}
