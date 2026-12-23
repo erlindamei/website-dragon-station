@@ -4345,3 +4345,22 @@ a.contact-ref-item:hover { color: #fff; }
 .facility-content {
   padding-top: 30px;
 }
+
+/* Judul Gaming Experience sama Find Your Gaming Time */
+.facility-content h2 {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(38px, 4.2vw, 62px);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+.facility-content h2 em {
+  background: linear-gradient(90deg, var(--purple), #ef6aff 52%, var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: normal;
+}
+@media (max-width: 760px) {
+  .facility-content h2 { font-size: 38px; }
+}
