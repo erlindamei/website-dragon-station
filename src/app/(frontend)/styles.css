@@ -3386,3 +3386,22 @@ html[data-theme="light"] body::after {
   height: 100%;
 }
 .facility-photo { filter: none; }
+
+/* Foto fasilitas makin ke kanan makin blur */
+.facility-photo {
+  overflow: hidden;
+}
+.facility-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 42%, rgba(0,0,0,.55) 72%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 42%, rgba(0,0,0,.55) 72%, #000 100%);
+  background: linear-gradient(90deg, transparent 55%, rgba(10, 9, 13, 0.92) 100%);
+}
+.facility-photo .photo-label {
+  z-index: 2;
+}
