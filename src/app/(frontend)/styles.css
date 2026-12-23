@@ -4340,3 +4340,8 @@ a.contact-ref-item:hover { color: #fff; }
 .facility-panel {
   min-height: 0;
 }
+
+/* Jarak atas panel fasilitas sedikit saja */
+.facility-content {
+  padding-top: 30px;
+}
