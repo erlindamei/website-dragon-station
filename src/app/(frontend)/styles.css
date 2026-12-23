@@ -4116,3 +4116,53 @@ a.contact-ref-item:hover { color: #fff; }
   letter-spacing: .28em;
   text-transform: uppercase;
 }
+
+/* Gambar reel jadi background landing + ikon play ke IG */
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+}
+.hero-photo {
+  background:
+    linear-gradient(90deg, rgba(8,7,11,.96) 0%, rgba(8,7,11,.82) 38%, rgba(8,7,11,.38) 66%, rgba(8,7,11,.18) 100%),
+    linear-gradient(0deg, rgba(8,7,11,.92) 0%, transparent 42%, rgba(8,7,11,.45) 100%),
+    url("/reel-promo.svg") right center / cover no-repeat;
+}
+.hero-reel {
+  position: absolute;
+  z-index: 4;
+  right: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 92px;
+  height: 92px;
+  aspect-ratio: auto;
+  max-height: none;
+  background: transparent;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.hero-reel-play {
+  width: 92px; height: 92px;
+}
+.hero-reel-label {
+  bottom: -34px;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .hero-photo {
+    background:
+      linear-gradient(180deg, rgba(8,7,11,.88) 0%, rgba(8,7,11,.62) 46%, rgba(8,7,11,.95) 100%),
+      url("/reel-promo.svg") center 18% / cover no-repeat;
+  }
+  .hero-reel {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    justify-self: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 30px;
+  }
+  .hero-reel-play { width: 76px; height: 76px; }
+}
