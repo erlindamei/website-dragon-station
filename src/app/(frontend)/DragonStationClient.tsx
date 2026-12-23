@@ -990,7 +990,8 @@ export default function App() {
         <section className="section scroll-mt-20 contact-compact" id="contact" aria-labelledby="contact-title">
           <div className="contact-info-card">
             <div className="contact-info-main">
-              <h2 id="contact-title">Contact <em>Information</em></h2>
+              <p className="contact-eyebrow">Contact Information</p>
+              <h2 id="contact-title" className="contact-big-title">Contact<br /><em>Information.</em></h2>
               <p className="contact-info-sub">
                 Dragon Station buka 24 jam setiap hari. Hubungi kami atau datang langsung ke arena.
               </p>
