@@ -4386,7 +4386,7 @@ a.contact-ref-item:hover { color: #fff; }
 }
 
 /* FINAL CALL di pojok kiri CTA */
-.cta-card > div:first-of-type {
+.cta-card > div:not(.cta-grid):not(.cta-side) {
   width: 100%;
 }
 .cta-card .section-kicker {
