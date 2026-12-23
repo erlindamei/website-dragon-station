@@ -620,15 +620,18 @@ export default function App() {
               </div>
             </div>
           </div>
-          <div className="hero-reel">
-            <iframe
-              title="Video promosi Dragon Station di Instagram"
-              src="https://www.instagram.com/reel/DE1-mR2zyp-/embed"
-              loading="lazy"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
+          <a
+            className="hero-reel"
+            href="https://www.instagram.com/reel/DE1-mR2zyp-/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Tonton video promosi Dragon Station di Instagram"
+          >
+            <span className="hero-reel-play">
+              <Icon name="arrow" size={22} />
+            </span>
+            <span className="hero-reel-label">Video Promosi</span>
+          </a>
           <div className="hero-console" aria-hidden="true">
             <div className="console-glow" />
             <div className="controller">
