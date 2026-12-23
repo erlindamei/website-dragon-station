@@ -3346,3 +3346,20 @@ html[data-theme="light"] body::after {
 @media (max-width: 760px) {
   .contact-big-title { font-size: clamp(36px, 11vw, 48px); }
 }
+
+/* Label open 24 hours lebih kecil */
+.hero .eyebrow {
+  padding: 6px 14px 6px 8px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  gap: 8px;
+}
+.hero .eyebrow > span {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+}
+.hero .eyebrow svg {
+  width: 14px;
+  height: 14px;
+}
