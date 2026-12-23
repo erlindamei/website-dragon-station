@@ -3908,3 +3908,10 @@ a.contact-ref-item:hover { color: #fff; }
   .contact-follow { grid-column: 1; grid-row: auto; margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); text-align: left; }
   .contact-socials { grid-column: 1; grid-row: auto; justify-content: flex-start; }
 }
+
+/* Contact tanpa border */
+.contact-ref {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
