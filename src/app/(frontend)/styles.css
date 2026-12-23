@@ -4394,10 +4394,10 @@ a.contact-ref-item:hover { color: #fff; }
   text-align: left;
 }
 
-/* Jarak Contact Information ke Final Call */
+/* Jarak Contact Information ke Final Call, sama dengan jarak di atas Contact */
 .cta-section {
-  padding-top: 72px;
+  padding-top: 115px;
 }
 @media (max-width: 760px) {
-  .cta-section { padding-top: 48px; }
+  .cta-section { padding-top: 80px; }
 }
