@@ -398,6 +398,7 @@ export default function App() {
   const [activeTier, setActiveTier] = useState<TierName>("Deluxe");
   const [openPriceTier, setOpenPriceTier] = useState<string>("Deluxe");
   const [mapOpen, setMapOpen] = useState(false);
+  const [contactSent, setContactSent] = useState(false);
   const [availability, setAvailability] = useState<PublicBooking[]>([]);
   const [availabilityLoading, setAvailabilityLoading] = useState(true);
   const [bookingPending, setBookingPending] = useState(false);
@@ -981,74 +982,76 @@ export default function App() {
           </div>
         </section>
         <section className="section scroll-mt-20 contact-compact" id="contact" aria-labelledby="contact-title">
-          <div className="contact-info-card">
-            <div className="contact-info-main">
-              <p className="contact-eyebrow">Contact Information</p>
-              <h2 id="contact-title" className="contact-big-title">Contact<br /><em>Information.</em></h2>
+          <div className="contact-ref">
+            <div className="contact-ref-left">
+              <p className="contact-eyebrow">— Keep Close</p>
+              <h2 id="contact-title" className="contact-big-title">Get In <em>Touch.</em></h2>
               <p className="contact-info-sub">
-                Dragon Station buka 24 jam setiap hari. Hubungi kami atau datang langsung ke arena.
+                Dragon Station buka 24 jam setiap hari. Hubungi kami atau datang langsung ke arena untuk bermain kapan pun kamu mau.
               </p>
-              <div className="contact-info-rows">
-                <div className="contact-info-row">
-                  <span><Icon name="clock" size={18} /></span>
-                  <div>
-                    <strong>Open 24 Hours</strong>
-                    <small>Setiap hari, tanpa libur</small>
-                  </div>
-                  <span className="contact-open-badge"><i /> 24/7</span>
-                </div>
-                <div className="contact-info-row">
-                  <span><Icon name="users" size={18} /></span>
-                  <div>
-                    <strong>WhatsApp CS</strong>
-                    <small>Nomor resmi belum tersedia</small>
-                  </div>
-                </div>
-                <a
-                  className="contact-info-row contact-info-link"
-                  href="https://www.instagram.com/dragon_station66"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Instagram Dragon Station @dragon_station66"
-                >
-                  <span><Icon name="instagram" size={18} /></span>
-                  <div>
-                    <strong>Instagram</strong>
-                    <small>@dragon_station66</small>
-                  </div>
-                  <Icon name="arrow" size={16} />
+              <div className="contact-ref-grid">
+                <a className="contact-ref-item" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer">
+                  <Icon name="pin" size={20} />
+                  <span>{stationAddress}</span>
                 </a>
-                <a
-                  className="contact-info-row contact-info-link"
-                  href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span><Icon name="pin" size={18} /></span>
-                  <div>
-                    <strong>HQ Location</strong>
-                    <small>{stationAddress}</small>
-                  </div>
-                  <Icon name="arrow" size={16} />
+                <div className="contact-ref-item">
+                  <Icon name="users" size={20} />
+                  <span>WhatsApp CS<br />Nomor resmi belum tersedia</span>
+                </div>
+                <a className="contact-ref-item" href="https://www.instagram.com/dragon_station66" target="_blank" rel="noreferrer">
+                  <Icon name="instagram" size={20} />
+                  <span>@dragon_station66</span>
+                </a>
+                <div className="contact-ref-item">
+                  <Icon name="clock" size={20} />
+                  <span>Open 24 Hours<br />Setiap hari, tanpa libur</span>
+                </div>
+              </div>
+              <p className="contact-follow">Follow Us</p>
+              <div className="contact-socials">
+                <a href="https://www.instagram.com/dragon_station66" target="_blank" rel="noreferrer" aria-label="Instagram Dragon Station">
+                  <Icon name="instagram" size={17} />
+                </a>
+                <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer" aria-label="Lokasi Dragon Station di Google Maps">
+                  <Icon name="pin" size={17} />
                 </a>
               </div>
             </div>
-            <div className="contact-info-map">
-              {mapOpen ? (
-                <iframe
-                  title="Peta lokasi Dragon Station di Payaman, Nganjuk"
-                  src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
-                  loading="lazy"
-                  className="contact-map"
-                />
-              ) : (
-                <button type="button" className="contact-map-placeholder" onClick={() => setMapOpen(true)}>
-                  <Icon name="pin" size={26} />
-                  <strong>Lihat peta lokasi</strong>
-                  <small>{stationAddress}</small>
-                </button>
+            <form
+              className="contact-ref-form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                setContactSent(true);
+              }}
+            >
+              <h3>Your Details</h3>
+              <p>Let us know how to get back to you.</p>
+              <div className="contact-form-row">
+                <label>
+                  Name *
+                  <input required name="name" placeholder="Nama kamu" autoComplete="name" />
+                </label>
+                <label>
+                  Email Address *
+                  <input required type="email" name="email" placeholder="email@email.com" autoComplete="email" />
+                </label>
+              </div>
+              <label>
+                Subject *
+                <input required name="subject" placeholder="Subjek" />
+              </label>
+              <label>
+                Comments / Questions *
+                <textarea required name="message" placeholder="Pertanyaan kamu" rows={5} />
+              </label>
+              <button type="submit" className="contact-send-btn">Contact Us</button>
+              {contactSent && (
+                <p className="contact-sent-note">
+                  Terima kasih! Untuk respons tercepat, kirim juga pesanmu lewat Instagram{" "}
+                  <a href="https://www.instagram.com/dragon_station66" target="_blank" rel="noreferrer">@dragon_station66</a>.
+                </p>
               )}
-            </div>
+            </form>
           </div>
         </section>
 
