@@ -4032,3 +4032,14 @@ a.contact-ref-item:hover { color: #fff; }
   border: 0;
   box-shadow: none;
 }
+
+/* Harga kartu satu baris */
+.tier-price {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .tier-price {
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+}
