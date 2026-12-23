@@ -4299,3 +4299,8 @@ a.contact-ref-item:hover { color: #fff; }
   .cta-card { padding: 24px 20px; }
   .cta-logo { width: 150px; }
 }
+
+/* Jarak judul Pricing ke kotak harga */
+.price-accordion {
+  margin-top: 44px;
+}
