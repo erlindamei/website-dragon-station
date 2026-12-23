@@ -3105,3 +3105,33 @@ html[data-theme="light"] body::after {
     line-height: 1.45;
   }
 }
+
+/* Foto ruangan: gradient border + neon glow */
+.tier-photo {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#0a090d, #0a090d) padding-box,
+    linear-gradient(120deg, rgba(17,231,208,.75), rgba(185,40,255,.75), rgba(255,74,156,.6), rgba(17,231,208,.75)) border-box;
+  background-size: auto, 220% 220%;
+  animation: tier-border-flow 6s ease-in-out infinite alternate;
+  box-shadow: 0 0 22px rgba(120, 40, 255, 0.22);
+}
+@keyframes tier-border-flow {
+  0% { background-position: 0 0, 0% 50%; }
+  100% { background-position: 0 0, 100% 50%; }
+}
+.tier-card:hover .tier-photo,
+.tier-card:active .tier-photo {
+  box-shadow:
+    0 0 0 1px rgba(17,231,208,.5),
+    0 0 34px rgba(17,231,208,.4),
+    0 0 60px rgba(185,40,255,.35);
+}
+.tier-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(20, 4, 40, 0.45));
+}
