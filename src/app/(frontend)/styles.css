@@ -3700,3 +3700,8 @@ html[data-theme="light"] body::after {
 .contact-eyebrow {
   font-weight: 800;
 }
+.contact-big-title {
+  font-family: "Syne", sans-serif;
+  letter-spacing: -0.045em;
+  line-height: 1.03;
+}
