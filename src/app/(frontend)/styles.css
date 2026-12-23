@@ -4017,3 +4017,12 @@ a.contact-ref-item:hover { color: #fff; }
   .hero .eyebrow > span { width: 14px; height: 14px; border-radius: 4px; }
   .hero .eyebrow svg { width: 8px; height: 8px; }
 }
+
+/* Label OPEN 24/7 tanpa border */
+.hero .eyebrow {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
