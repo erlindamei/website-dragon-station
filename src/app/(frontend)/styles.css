@@ -4404,10 +4404,10 @@ a.contact-ref-item:hover { color: #fff; }
 
 /* Tulisan fasilitas lebih besar + animasi gerak kanan-kiri */
 .facility-item h3 {
-  font-size: 23px;
+  font-size: 27px;
 }
 .facility-item p {
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.6;
 }
 @keyframes facility-sway {
@@ -4430,8 +4430,8 @@ a.contact-ref-item:hover { color: #fff; }
   animation-play-state: paused;
 }
 @media (max-width: 760px) {
-  .facility-item h3 { font-size: 17px; }
-  .facility-item p { font-size: 14px; }
+  .facility-item h3 { font-size: 19px; }
+  .facility-item p { font-size: 15px; }
   @keyframes facility-sway {
     from { transform: translateX(-4px); }
     to { transform: translateX(4px); }
