@@ -4166,3 +4166,41 @@ a.contact-ref-item:hover { color: #fff; }
   }
   .hero-reel-play { width: 76px; height: 76px; }
 }
+
+/* Kembalikan landing seperti sebelum background reel */
+.hero {
+  grid-template-columns: minmax(0, 1.15fr) auto;
+}
+.hero-photo {
+  background:
+    linear-gradient(90deg, rgba(10,9,13,.94) 0%, rgba(10,9,13,.72) 42%, rgba(10,9,13,.28) 100%),
+    linear-gradient(0deg, #0a090d 0%, transparent 38%),
+    url("https://images.unsplash.com/photo-1542751371-adc38448a05e?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=70&w=1200") center / cover no-repeat;
+}
+.hero-reel {
+  position: relative;
+  right: auto;
+  top: auto;
+  transform: none;
+  width: min(340px, 86vw);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  max-height: 560px;
+  margin-bottom: 0;
+  background:
+    linear-gradient(90deg, rgba(8,7,11,.92) 0%, transparent 26%, transparent 74%, rgba(8,7,11,.92) 100%),
+    linear-gradient(0deg, rgba(8,7,11,.95) 0%, transparent 30%, transparent 78%, rgba(8,7,11,.75) 100%),
+    url("/reel-promo.svg") center / cover no-repeat;
+  -webkit-mask-image: radial-gradient(115% 92% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(115% 92% at 50% 50%, #000 58%, transparent 100%);
+}
+.hero-reel-play { width: 64px; height: 64px; }
+.hero-reel-label { bottom: 26px; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-reel {
+    justify-self: center;
+    width: min(300px, 82vw);
+    max-height: 500px;
+  }
+}
