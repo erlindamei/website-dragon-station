@@ -586,7 +586,7 @@ export default function App() {
               <span>
                 <Icon name="clock" size={15} />
               </span>{" "}
-              OPEN 24 HOURS | EVERYDAY
+              OPEN 24/7
             </div>
             <h1>
               YOUR GAME.
