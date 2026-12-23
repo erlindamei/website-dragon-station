@@ -4304,3 +4304,31 @@ a.contact-ref-item:hover { color: #fff; }
 .price-accordion {
   margin-top: 44px;
 }
+
+/* Kotak fasilitas lebih besar */
+.facility-list {
+  gap: 18px;
+}
+.facility-item {
+  padding: 26px 28px;
+  border-radius: 20px;
+  gap: 20px;
+}
+.facility-item h3 {
+  font-size: 19px;
+}
+.facility-item p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.facility-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+}
+@media (max-width: 760px) {
+  .facility-item { padding: 18px; gap: 14px; }
+  .facility-item h3 { font-size: 15px; }
+  .facility-item p { font-size: 12.5px; }
+  .facility-icon { width: 46px; height: 46px; }
+}
