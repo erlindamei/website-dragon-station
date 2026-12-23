@@ -3833,3 +3833,17 @@ a.contact-ref-item:hover { color: #fff; }
 @media (max-width: 760px) {
   .contact-ref-map .contact-map { min-height: 280px; }
 }
+
+/* Kontak satu kolom tanpa peta */
+.contact-ref {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+}
+.contact-social-disabled {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.18);
+  color: var(--muted);
+  opacity: .65;
+}

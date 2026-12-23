@@ -1009,30 +1009,18 @@ export default function App() {
               </div>
               <p className="contact-follow">Follow Us</p>
               <div className="contact-socials">
-                <a href="https://www.instagram.com/dragon_station66" target="_blank" rel="noreferrer" aria-label="Instagram Dragon Station">
-                  <Icon name="instagram" size={17} />
+                <a href="https://www.instagram.com/dragon_station66" target="_blank" rel="noreferrer" aria-label="Instagram Dragon Station @dragon_station66">
+                  <Icon name="instagram" size={18} />
                 </a>
+                <span className="contact-social-disabled" aria-label="WhatsApp Dragon Station, nomor resmi belum tersedia" title="Nomor WhatsApp resmi belum tersedia">
+                  <Icon name="users" size={18} />
+                </span>
                 <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer" aria-label="Lokasi Dragon Station di Google Maps">
-                  <Icon name="pin" size={17} />
+                  <Icon name="pin" size={18} />
                 </a>
               </div>
             </div>
-            <div className="contact-ref-map">
-              <iframe
-                title="Peta lokasi Dragon Station di Payaman, Nganjuk"
-                src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
-                loading="lazy"
-                className="contact-map"
-              />
-              <a
-                className="contact-maps-btn"
-                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Buka di Google Maps <Icon name="arrow" size={16} />
-              </a>
-            </div>
+
           </div>
         </section>
 
