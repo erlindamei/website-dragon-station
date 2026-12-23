@@ -3567,3 +3567,22 @@ html[data-theme="light"] body::after {
       url("/dragon-station-front.svg") 50% 54% / 300% auto no-repeat;
   }
 }
+
+/* Logo Dragon Station terlihat di HP dan desktop */
+.facility-panel {
+  background:
+    linear-gradient(90deg, rgba(8,7,11,0.97) 0%, rgba(8,7,11,0.92) 36%, rgba(8,7,11,0.55) 56%, rgba(8,7,11,0.12) 78%, rgba(8,7,11,0.05) 100%),
+    linear-gradient(0deg, rgba(8,7,11,0.45), transparent 42%),
+    url("/dragon-station-front.svg") 88% center / cover no-repeat;
+}
+@media (max-width: 760px) {
+  .facility-panel {
+    background:
+      linear-gradient(180deg, rgba(8,7,11,0.05) 0%, rgba(8,7,11,0.35) 26%, rgba(8,7,11,0.94) 46%, #08070b 62%),
+      url("/dragon-logo-neon.svg") center 4% / 72% auto no-repeat,
+      #08070b;
+  }
+  .facility-photo {
+    min-height: 250px;
+  }
+}
