@@ -3539,3 +3539,22 @@ html[data-theme="light"] body::after {
     font-size: 11px;
   }
 }
+
+/* Label open 24 hours lebih kecil di HP */
+@media (max-width: 760px) {
+  .hero .eyebrow {
+    padding: 4px 10px 4px 6px;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    gap: 6px;
+  }
+  .hero .eyebrow > span {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+  }
+  .hero .eyebrow svg {
+    width: 11px;
+    height: 11px;
+  }
+}
