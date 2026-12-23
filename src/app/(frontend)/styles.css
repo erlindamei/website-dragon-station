@@ -3586,3 +3586,19 @@ html[data-theme="light"] body::after {
     min-height: 250px;
   }
 }
+
+/* Logo Dragon Station full frame */
+.facility-panel {
+  background:
+    linear-gradient(90deg, rgba(8,7,11,0.96) 0%, rgba(8,7,11,0.88) 38%, rgba(8,7,11,0.45) 62%, rgba(8,7,11,0.10) 85%, rgba(8,7,11,0.05) 100%),
+    linear-gradient(0deg, rgba(8,7,11,0.5), transparent 45%),
+    url("/dragon-logo-neon.svg") right center / cover no-repeat;
+}
+@media (max-width: 760px) {
+  .facility-panel {
+    background:
+      linear-gradient(180deg, rgba(8,7,11,0.08) 0%, rgba(8,7,11,0.45) 30%, rgba(8,7,11,0.95) 52%, #08070b 68%),
+      url("/dragon-logo-neon.svg") center top / cover no-repeat,
+      #08070b;
+  }
+}
