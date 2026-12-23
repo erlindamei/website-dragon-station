@@ -3189,3 +3189,19 @@ html[data-theme="light"] body::after {
     height: 235px;
   }
 }
+
+/* Tulisan kartu ruangan lebih ke bawah */
+.tier-card {
+  padding-top: 265px;
+}
+.tier-photo {
+  height: 385px;
+}
+@media (max-width: 760px) {
+  .tier-card {
+    padding-top: 200px;
+  }
+  .tier-photo {
+    height: 295px;
+  }
+}
