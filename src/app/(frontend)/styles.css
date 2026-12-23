@@ -3869,3 +3869,42 @@ a.contact-ref-item:hover { color: #fff; }
   .contact-ref { padding: 24px 20px; }
   .contact-big-title { font-size: clamp(27px, 8.5vw, 34px); }
 }
+
+/* Contact & Information persegi panjang gepeng */
+.contact-ref {
+  grid-template-columns: minmax(0, 1080px);
+  padding: 26px 34px;
+}
+.contact-ref-left {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) auto;
+  column-gap: 40px;
+  align-items: center;
+}
+.contact-ref-left .contact-eyebrow { grid-column: 1; margin-bottom: 6px; }
+.contact-ref-left .contact-big-title { grid-column: 1; margin-bottom: 8px; }
+.contact-ref-left .contact-info-sub { grid-column: 1; margin: 0; }
+.contact-ref-grid {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin-top: 0;
+}
+.contact-follow {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0 0 12px;
+  padding-top: 0;
+  border-top: 0;
+  text-align: center;
+}
+.contact-socials {
+  grid-column: 3;
+  grid-row: 2;
+  justify-content: center;
+}
+@media (max-width: 900px) {
+  .contact-ref-left { grid-template-columns: 1fr; }
+  .contact-ref-grid { grid-column: 1; grid-row: auto; margin-top: 22px; }
+  .contact-follow { grid-column: 1; grid-row: auto; margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); text-align: left; }
+  .contact-socials { grid-column: 1; grid-row: auto; justify-content: flex-start; }
+}
