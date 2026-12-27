@@ -4603,3 +4603,17 @@ a.contact-ref-item:hover { color: #fff; }
   .facility-item strong { font-size: 13px; }
   .facility-item small { font-size: 10.5px; }
 }
+
+/* Fasilitas benar-benar diam: kalahkan animasi revealed kanan-kiri */
+.revealed .facility-item,
+.facility-item.revealed,
+.facility-item {
+  animation: none !important;
+  transform: none !important;
+}
+.revealed .facility-item > span svg,
+.facility-item.revealed > span svg,
+.facility-item > span svg {
+  animation: none !important;
+  transform: none !important;
+}
