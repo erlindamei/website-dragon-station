@@ -4561,3 +4561,13 @@ a.contact-ref-item:hover { color: #fff; }
   .facility-item,
   .facility-item > span svg { animation: none; }
 }
+
+/* Fasilitas versi Vercel: kotak diam, animasi berhenti */
+.facility-item {
+  animation: none;
+  transform: none;
+}
+.facility-item > span svg {
+  animation: none;
+  transform: none;
+}
