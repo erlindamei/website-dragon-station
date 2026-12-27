@@ -1212,20 +1212,24 @@ export default function App() {
                   <div className="form-section duration-row">
                     <div className="duration-heading">
                       <span className="form-label">05 · Durasi bermain</span>
-                      <small>Geser untuk melihat pilihan</small>
+                      <small>Ketuk, lalu scroll untuk memilih</small>
                     </div>
-                    <div className="duration-picker">
-                      {Array.from({ length: 12 }, (_, index) => index + 1).map((hour) => (
-                        <button
-                          type="button"
-                          className={duration === hour ? "selected" : ""}
-                          onClick={() => setDuration(hour)}
-                          key={hour}
-                        >
-                          {hour} jam
-                        </button>
-                      ))}
-                    </div>
+                    <label className="duration-select-wrap">
+                      <Icon name="clock" size={18} />
+                      <select
+                        className="duration-select"
+                        value={duration}
+                        onChange={(e) => setDuration(Number(e.target.value))}
+                        aria-label="Durasi bermain"
+                      >
+                        {Array.from({ length: 12 }, (_, index) => index + 1).map((hour) => (
+                          <option value={hour} key={hour}>
+                            {hour} jam
+                          </option>
+                        ))}
+                      </select>
+                      <Icon name="chevron" size={18} />
+                    </label>
                   </div>
                   <div className="form-section form-grid">
                     <label>

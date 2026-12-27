@@ -4617,3 +4617,43 @@ a.contact-ref-item:hover { color: #fff; }
   animation: none !important;
   transform: none !important;
 }
+
+/* Durasi: dropdown scroll, bukan daftar tombol */
+.duration-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  min-height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #141118;
+  color: #8d8796;
+  cursor: pointer;
+}
+.duration-select-wrap:focus-within {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 1px rgba(30,230,210,.25);
+}
+.duration-select-wrap > svg:last-child {
+  transform: rotate(90deg);
+  flex: none;
+}
+.duration-select {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  padding: 16px 0;
+  cursor: pointer;
+}
+.duration-select option {
+  background: #17141d;
+  color: #fff;
+}
