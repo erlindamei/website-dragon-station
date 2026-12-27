@@ -387,7 +387,7 @@ export default function App() {
   }, [theme]);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedId, setSelectedId] = useState("deluxe-ps4");
-  const [duration, setDuration] = useState<number>(2);
+  const [duration, setDuration] = useState<number | null>(null);
   const [date, setDate] = useState(today);
   const [time, setTime] = useState("19:00");
   const [name, setName] = useState("");
@@ -408,7 +408,7 @@ export default function App() {
     () => packages.find((item) => item.id === selectedId) ?? packages[0],
     [selectedId],
   );
-  const total = selected.price * duration;
+  const total = selected.price * (duration ?? 0);
   const packageRooms = useMemo(() => roomsForPackage(selectedId), [selectedId]);
   const visibleRooms = useMemo(
     () => roomOptions.filter((room) => room.tier === activeTier),
@@ -463,6 +463,10 @@ export default function App() {
 
   const submitBooking = async (event: FormEvent) => {
     event.preventDefault();
+    if (!duration) {
+      setBookingError("Pilih durasi bermain dulu ya.");
+      return;
+    }
     setBookingPending(true);
     setBookingError("");
     const result = await createBooking({
@@ -1218,10 +1222,14 @@ export default function App() {
                       <Icon name="clock" size={18} />
                       <select
                         className="duration-select"
-                        value={duration}
+                        value={duration ?? ""}
                         onChange={(e) => setDuration(Number(e.target.value))}
                         aria-label="Durasi bermain"
+                        required
                       >
+                        <option value="" disabled>
+                          Pilih durasi
+                        </option>
                         {Array.from({ length: 12 }, (_, index) => index + 1).map((hour) => (
                           <option value={hour} key={hour}>
                             {hour} jam
@@ -1259,13 +1267,19 @@ export default function App() {
                       <span>Estimasi total</span>
                       <small>
                         {selected.tier} · {selected.console} ·{" "}
-                        {`${duration} jam`}
+                        {duration ? `${duration} jam` : "durasi belum dipilih"}
                       </small>
                     </div>
                     <strong>
                       <>
-                        <small>Rp</small>
-                        {total.toLocaleString("id-ID")}
+                        {duration ? (
+                          <>
+                            <small>Rp</small>
+                            {total.toLocaleString("id-ID")}
+                          </>
+                        ) : (
+                          "—"
+                        )}
                       </>
                     </strong>
                   </div>

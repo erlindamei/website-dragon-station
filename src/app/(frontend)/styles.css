@@ -4657,3 +4657,8 @@ a.contact-ref-item:hover { color: #fff; }
   background: #17141d;
   color: #fff;
 }
+
+/* Placeholder durasi kosong */
+.duration-select:invalid {
+  color: #6f6a78;
+}
