@@ -911,64 +911,39 @@ export default function App() {
             ))}
           </div>
 
-          <div className="schedule-shell" aria-busy={availabilityLoading}>
-            <div className="schedule-scroll">
-              <div className="schedule-axis">
-                <span className="schedule-corner">Bilik</span>
-                <div>
-                  {Array.from({ length: 9 }, (_, index) => index * 3).map((hour) => (
-                    <span style={{ left: `${(hour / 24) * 100}%` }} key={hour}>
-                      {String(hour).padStart(2, "0")}:00
+          <div className="availability-list" aria-busy={availabilityLoading}>
+            {visibleRooms.map((room) => {
+              const roomBookings = availability
+                .filter((booking) => booking.room === room.id)
+                .sort((a, b) => a.startAt.localeCompare(b.startAt));
+              return (
+                <article className="availability-card" key={room.id}>
+                  <div className="availability-room">
+                    <strong>{room.label}</strong>
+                    <span className={roomBookings.length ? "busy" : "free"}>
+                      {roomBookings.length ? `${roomBookings.length} jadwal terisi` : "Kosong seharian"}
                     </span>
-                  ))}
-                </div>
-              </div>
-              {visibleRooms.map((room) => {
-                const roomBookings = availability.filter((booking) => booking.room === room.id);
-                return (
-                  <div className="schedule-row" key={room.id}>
-                    <button
-                      className="schedule-room"
-                      type="button"
-                      onClick={() => selectRoomFromSchedule(room.id, room.packageId)}
-                    >
-                      <strong>{room.label}</strong>
-                      <span>{roomBookings.length ? `${roomBookings.length} jadwal terisi` : "Kosong seharian"}</span>
-                    </button>
-                    <div className="schedule-track">
-                      {roomBookings.map((booking) => {
-                        const startMinute = minutesFromDayStart(booking.startAt);
-                        const endMinute = minutesFromDayStart(booking.endAt);
-                        const durationMinute =
-                          endMinute > startMinute ? endMinute - startMinute : 1440 - startMinute;
-                        return (
-                          <button
-                            type="button"
-                            className={`schedule-block ${booking.status}`}
-                            style={{
-                              left: `${(startMinute / 1440) * 100}%`,
-                              width: `${Math.min(Math.max((durationMinute / 1440) * 100, 3.5), 100 - (startMinute / 1440) * 100)}%`,
-                            }}
-                            onClick={() => selectRoomFromSchedule(room.id, room.packageId)}
-                            title={`Terisi ${formatTime(booking.startAt)}–${formatTime(booking.endAt)}`}
-                            key={booking.id}
-                          >
-                            <strong>Terisi</strong>
-                            <span>
-                              {formatTime(booking.startAt)}–{formatTime(booking.endAt)}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
                   </div>
-                );
-              })}
-              {availabilityLoading && (
-                <div className="schedule-loading">Memperbarui jadwal terbaru…</div>
-              )}
-            </div>
+                  <div className="availability-slots">
+                    {roomBookings.length === 0 ? (
+                      <span className="slot-chip free">00.00–24.00 tersedia</span>
+                    ) : (
+                      roomBookings.map((booking) => (
+                        <span className="slot-chip busy" key={booking.id}>
+                          Terisi {formatTime(booking.startAt)}–{formatTime(booking.endAt)}
+                        </span>
+                      ))
+                    )}
+                  </div>
+                  <button type="button" className="availability-book" onClick={() => selectRoomFromSchedule(room.id, room.packageId)}>
+                    Booking bilik ini
+                  </button>
+                </article>
+              );
+            })}
+            {availabilityLoading && <p className="availability-loading">Memperbarui jadwal terbaru…</p>}
           </div>
+
           <div className="availability-legend">
             <span>
               <i className="available" /> Tersedia

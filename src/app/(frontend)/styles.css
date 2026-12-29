@@ -5305,3 +5305,22 @@ a.contact-ref-item:hover { color: #fff; }
 @media (max-width: 760px) {
   .schedule-scroll { min-width: 860px; }
 }
+
+/* Ketersediaan: daftar bilik ringkas, mudah dibaca */
+.availability-list { display:grid; gap:12px; margin-top:18px; }
+.availability-card { display:grid; grid-template-columns:220px 1fr auto; align-items:center; gap:18px; padding:18px 20px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.03); }
+.availability-room { display:grid; gap:6px; }
+.availability-room strong { font-size:16px; }
+.availability-room span { font-size:13px; }
+.availability-room span.free { color:var(--cyan); }
+.availability-room span.busy { color:#ff9ee7; }
+.availability-slots { display:flex; flex-wrap:wrap; gap:8px; }
+.slot-chip { padding:8px 13px; border-radius:999px; font-size:13px; font-weight:600; }
+.slot-chip.free { color:#06110f; background:var(--cyan); }
+.slot-chip.busy { color:#ffd7f4; border:1px solid rgba(255,74,216,.55); background:rgba(255,74,216,.12); }
+.availability-book { padding:11px 18px; border:0; border-radius:999px; background:linear-gradient(90deg,#7c3aed,#d946ef); color:#fff; font-weight:800; cursor:pointer; white-space:nowrap; }
+.availability-loading { color:var(--cyan); font-size:13px; margin:0; }
+@media (max-width:760px) {
+  .availability-card { grid-template-columns:1fr; gap:12px; padding:16px; }
+  .availability-book { width:100%; }
+}
