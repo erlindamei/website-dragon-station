@@ -222,28 +222,55 @@ function CountUp({ target, pad = 0, suffix = "" }: { target: number; pad?: numbe
 
 function VisualEffects() {
   useEffect(() => {
-
-    const targets = document.querySelectorAll(
-      "main .section, main .marquee, main .cta-section",
-    );
+    const selector = [
+      "main .hero-content > *",
+      "main .hero-reel",
+      "main .hero-stats > *",
+      "main .marquee",
+      "main .section-heading .section-kicker",
+      "main .section-heading h2",
+      "main .section-heading p",
+      "main .tier-card",
+      "main .facility-photo",
+      "main .facility-content > .section-kicker",
+      "main .facility-content > h2",
+      "main .facility-content > p",
+      "main .facility-item",
+      "main .date-strip",
+      "main .tier-tabs",
+      "main .schedule-shell",
+      "main .availability-legend",
+      "main .price-accordion > *",
+      "main .contact-eyebrow",
+      "main .contact-big-title",
+      "main .contact-ref-item",
+      "main .contact-follow",
+      "main .contact-socials",
+      "main .cta-card",
+      "footer .footer-main > *",
+    ].join(", ");
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(selector));
+    const groups = new Map<Element, number>();
+    targets.forEach((el) => {
+      const parent = el.parentElement ?? document.body;
+      const index = groups.get(parent) ?? 0;
+      groups.set(parent, index + 1);
+      el.dataset.reveal = "";
+      el.style.setProperty("--reveal-delay", `${Math.min(index, 6) * 100}ms`);
+    });
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("revealed");
+          entry.target.closest("section")?.classList.add("revealed");
+          observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.08 },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
-    targets.forEach((el) => {
-      el.classList.add("reveal");
-      observer.observe(el);
-    });
-    return () => {
-      observer.disconnect();
-    };
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
   return null;
 }

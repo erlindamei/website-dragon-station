@@ -4886,3 +4886,55 @@ a.contact-ref-item:hover { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .facilities-section .facility-item { animation: none !important; }
 }
+
+/* Global scroll reveal Fade Up */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 700ms ease-out var(--reveal-delay, 0ms),
+    transform 700ms ease-out var(--reveal-delay, 0ms),
+    border-color .35s ease,
+    background .35s ease,
+    box-shadow .35s ease;
+  will-change: opacity, transform;
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal].tier-card:hover {
+  transform: translateY(-4px);
+  transition-delay: 0ms;
+}
+.facilities-section .facility-content > .section-kicker,
+.facilities-section .facility-content > h2,
+.facilities-section .facility-content > p,
+.facilities-section .facility-item {
+  transform: translateY(30px) !important;
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out,
+    border-color .35s ease,
+    background .35s ease,
+    box-shadow .35s ease !important;
+}
+.facilities-section.revealed .facility-content > .section-kicker,
+.facilities-section.revealed .facility-content > h2,
+.facilities-section.revealed .facility-content > p,
+.facilities-section.revealed .facility-item {
+  transform: translateY(0) !important;
+}
+@media (hover: hover) {
+  .facilities-section.revealed .facility-item:hover {
+    transform: translateY(-6px) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal].revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
