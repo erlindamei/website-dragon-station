@@ -5264,3 +5264,15 @@ a.contact-ref-item:hover { color: #fff; }
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* Form reservasi ringkas + paket Netflix/Karaoke */
+.booking-modal { width:min(720px, calc(100vw - 28px)); }
+.compact-booking { display:grid; gap:16px; }
+.compact-select { width:100%; box-sizing:border-box; padding:13px 14px; border-radius:12px; border:1px solid #3a3348; background:#14111c; color:#fff; font:inherit; }
+.service-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:9px; }
+.service-chips button { padding:9px 13px; border-radius:999px; border:1px solid #3a3348; background:rgba(255,255,255,.03); color:#d8d2e6; cursor:pointer; font:inherit; font-size:13px; }
+.service-chips button small { color:var(--cyan); margin-left:5px; }
+.service-chips button.selected { border-color:var(--cyan); color:#fff; background:rgba(17,231,208,.1); box-shadow:0 0 16px rgba(17,231,208,.16); }
+.compact-note { display:block; color:#8d8796; margin-top:8px; }
+.compact-schedule { display:grid; grid-template-columns:1.2fr .8fr .8fr; gap:12px; }
+@media (max-width:640px) { .compact-schedule { grid-template-columns:1fr 1fr; } .compact-schedule label:first-child { grid-column:1 / -1; } }

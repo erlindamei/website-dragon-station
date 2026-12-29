@@ -19,6 +19,7 @@ export type CreateBookingInput = {
   date: string
   time: string
   duration: number
+  service?: string
 }
 
 export type BookingActionResult =
@@ -142,7 +143,7 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingA
     return { success: false, field: 'schedule', message: 'Tanggal atau jam mulai tidak valid.' }
   }
 
-  const result = await callRpc<CreateReservationRow[]>('create_reservation', {
+  const rpcBody = {
     p_customer_name: customerName,
     p_phone: phone,
     p_package_id: selectedPackage.id,
@@ -150,7 +151,14 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingA
     p_start_at: start.toISOString(),
     p_duration_hours: durationHours,
     p_booking_mode: 'fixed',
+  }
+  let result = await callRpc<CreateReservationRow[]>('create_reservation', {
+    ...rpcBody,
+    p_service: typeof input.service === 'string' ? input.service : 'PlayStation',
   })
+  if (!result.ok && /p_service|function.*create_reservation/i.test(result.message)) {
+    result = await callRpc<CreateReservationRow[]>('create_reservation', rpcBody)
+  }
 
   if (!result.ok) {
     return { success: false, message: result.message }

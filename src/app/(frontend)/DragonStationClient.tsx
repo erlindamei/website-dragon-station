@@ -421,6 +421,7 @@ export default function App() {
   const [submitted, setSubmitted] = useState(false);
   const [bookingCode, setBookingCode] = useState("");
   const [selectedRoom, setSelectedRoom] = useState("deluxe-ps4-1");
+  const [service, setService] = useState("PlayStation");
   const [activeTier, setActiveTier] = useState<TierName>("Deluxe");
   const [openPriceTier, setOpenPriceTier] = useState<string>("Deluxe");
   const [mapOpen, setMapOpen] = useState(false);
@@ -434,7 +435,21 @@ export default function App() {
     () => packages.find((item) => item.id === selectedId) ?? packages[0],
     [selectedId],
   );
-  const total = selected.price * (duration ?? 0);
+  const serviceOptions =
+    selected.tier === "Deluxe"
+      ? [
+          { name: "PlayStation", price: selected.price },
+          { name: "Netflix", price: 10000 },
+          { name: "Karaoke", price: 15000 },
+          { name: "Netflix + Karaoke", price: 15000 },
+          { name: "PlayStation + Netflix", price: selected.price },
+          { name: "PlayStation + Netflix + Karaoke", price: 15000 },
+        ]
+      : selected.tier === "Suite"
+        ? [{ name: "PlayStation + Netflix + Karaoke", price: 20000 }]
+        : [{ name: "PlayStation", price: selected.price }];
+  const activeService = serviceOptions.find((item) => item.name === service) ?? serviceOptions[0];
+  const total = activeService.price * (duration ?? 0);
   const packageRooms = useMemo(() => roomsForPackage(selectedId), [selectedId]);
   const visibleRooms = useMemo(
     () => roomOptions.filter((room) => room.tier === activeTier),
@@ -474,6 +489,7 @@ export default function App() {
 
   const choosePackage = (id: string, roomId?: string) => {
     setSelectedId(id);
+    setService("PlayStation");
     const nextRoom = roomId ?? roomsForPackage(id)[0]?.id ?? "";
     setSelectedRoom(nextRoom);
     setBookingError("");
@@ -503,6 +519,7 @@ export default function App() {
       date,
       time,
       duration,
+      service: activeService.name,
     });
     setBookingPending(false);
     if (!result.success) {
@@ -1175,106 +1192,64 @@ export default function App() {
                   </div>
                 </div>
                 <form onSubmit={submitBooking}>
-                  <div className="form-section">
-                    <label className="form-label">01 · Pilih unit</label>
-                    <div className="package-select-grid">
-                      {packages.map((item) => (
-                        <button
-                          type="button"
-                          className={selectedId === item.id ? "selected" : ""}
-                          onClick={() => choosePackage(item.id)}
-                          key={item.id}
-                        >
-                          <span>{item.tier}</span>
-                          <strong>{item.console.replace("PlayStation ", "PS")}</strong>
-                          <small>Rp{item.price.toLocaleString("id-ID")}/jam</small>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="form-section">
-                    <div className="duration-heading">
-                      <span className="form-label">02 · Pilih bilik</span>
-                      <small>{packageRooms.length} bilik untuk paket ini</small>
-                    </div>
-                    <div className="room-select-grid">
-                      {packageRooms.map((room) => {
-                        const occupied = availability.some((booking) => booking.room === room.id);
-                        return (
-                          <button
-                            type="button"
-                            className={selectedRoom === room.id ? "selected" : ""}
-                            onClick={() => {
-                              setSelectedRoom(room.id);
-                              setBookingError("");
-                            }}
-                            key={room.id}
-                          >
-                            <span>{room.label}</span>
-                            <small className={occupied ? "has-booking" : ""}>
-                              {occupied ? "Lihat jam tersedia" : "Kosong seharian"}
-                            </small>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  <div className="form-section form-grid">
+                  <div className="form-section compact-booking">
                     <label>
-                      <span className="form-label">03 · Tanggal</span>
-                      <div className="input-wrap">
-                        <Icon name="calendar" size={18} />
-                        <input
-                          type="date"
-                          min={today}
-                          value={date}
-                          onChange={(e) => setDate(e.target.value)}
-                          required
-                        />
-                      </div>
-                    </label>
-                    <label>
-                      <span className="form-label">04 · Jam mulai</span>
-                      <div className="input-wrap">
-                        <Icon name="clock" size={18} />
-                        <input
-                          type="time"
-                          value={time}
-                          onChange={(e) => setTime(e.target.value)}
-                          required
-                        />
-                      </div>
-                    </label>
-                  </div>
-                  <div className="form-section duration-row">
-                    <div className="duration-heading">
-                      <span className="form-label">05 · Durasi bermain</span>
-                      <small>Ketuk, lalu scroll untuk memilih</small>
-                    </div>
-                    <label className="duration-select-wrap">
-                      <Icon name="clock" size={18} />
-                      <select
-                        className="duration-select"
-                        value={duration ?? ""}
-                        onChange={(e) => setDuration(Number(e.target.value))}
-                        aria-label="Durasi bermain"
-                        required
-                      >
-                        <option value="" disabled>
-                          Pilih durasi
-                        </option>
-                        {Array.from({ length: 12 }, (_, index) => index + 1).map((hour) => (
-                          <option value={hour} key={hour}>
-                            {hour} jam
+                      <span className="form-label">01 · Kelas &amp; unit</span>
+                      <select className="compact-select" value={selectedId} onChange={(e) => choosePackage(e.target.value)} aria-label="Kelas dan unit">
+                        {packages.map((item) => (
+                          <option value={item.id} key={item.id}>
+                            {item.tier} · {item.console.replace("PlayStation ", "PS")} — Rp{item.price.toLocaleString("id-ID")}/jam
                           </option>
                         ))}
                       </select>
-                      <Icon name="chevron" size={18} />
                     </label>
+                    <div>
+                      <span className="form-label">02 · Paket layanan</span>
+                      <div className="service-chips">
+                        {serviceOptions.map((item) => (
+                          <button type="button" key={item.name} className={activeService.name === item.name ? "selected" : ""} onClick={() => setService(item.name)}>
+                            {item.name.replaceAll("PlayStation", "PS")} <small>Rp{item.price.toLocaleString("id-ID")}/jam</small>
+                          </button>
+                        ))}
+                      </div>
+                      {selected.tier !== "Deluxe" && selected.tier !== "Suite" && <small className="compact-note">Netflix &amp; karaoke tersedia di Deluxe dan Suite.</small>}
+                    </div>
+                    <div>
+                      <span className="form-label">03 · Bilik</span>
+                      <div className="service-chips">
+                        {packageRooms.map((room) => {
+                          const occupied = availability.some((booking) => booking.room === room.id);
+                          return (
+                            <button type="button" key={room.id} className={selectedRoom === room.id ? "selected" : ""} onClick={() => { setSelectedRoom(room.id); setBookingError(""); }}>
+                              {room.label} <small>{occupied ? "ada reservasi" : "kosong"}</small>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div className="compact-schedule">
+                      <label>
+                        <span className="form-label">04 · Tanggal</span>
+                        <input className="text-input" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} required />
+                      </label>
+                      <label>
+                        <span className="form-label">Jam mulai</span>
+                        <input className="text-input" type="time" value={time} onChange={(e) => setTime(e.target.value)} required />
+                      </label>
+                      <label>
+                        <span className="form-label">Durasi</span>
+                        <select className="compact-select" value={duration ?? ""} onChange={(e) => setDuration(Number(e.target.value))} aria-label="Durasi bermain" required>
+                          <option value="" disabled>Pilih durasi</option>
+                          {Array.from({ length: 12 }, (_, index) => index + 1).map((hour) => (
+                            <option value={hour} key={hour}>{hour} jam</option>
+                          ))}
+                        </select>
+                      </label>
+                    </div>
                   </div>
                   <div className="form-section form-grid">
                     <label>
-                      <span className="form-label">06 · Nama pemesan</span>
+                      <span className="form-label">05 · Nama pemesan</span>
                       <input
                         className="text-input"
                         placeholder="Nama lengkap"
@@ -1284,7 +1259,7 @@ export default function App() {
                       />
                     </label>
                     <label>
-                      <span className="form-label">07 · Nomor WhatsApp</span>
+                      <span className="form-label">06 · Nomor WhatsApp</span>
                       <input
                         className="text-input"
                         type="tel"
@@ -1299,7 +1274,7 @@ export default function App() {
                     <div>
                       <span>Estimasi total</span>
                       <small>
-                        {selected.tier} · {selected.console} ·{" "}
+                        {selected.tier} · {activeService.name} ·{" "}
                         {duration ? `${duration} jam` : "durasi belum dipilih"}
                       </small>
                     </div>
