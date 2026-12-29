@@ -4991,3 +4991,31 @@ a.contact-ref-item:hover { color: #fff; }
   .contact-ref { grid-template-columns: 1fr; }
   .contact-map, .contact-map iframe { min-height: 340px; }
 }
+
+/* Perbaikan ikon kontak + label jam pertama */
+.contact-ref-item > svg {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  color: #06110f;
+  stroke-width: 2.2;
+}
+.schedule-axis > div span:first-child {
+  transform: translateX(4px);
+}
+.schedule-axis > div span:last-child {
+  transform: translateX(calc(-100% - 2px));
+}
+
+/* Peta contact lebih kecil */
+.contact-map {
+  min-height: 400px;
+  align-self: center;
+}
+.contact-map iframe {
+  min-height: 400px;
+}
+@media (max-width: 900px) {
+  .contact-map, .contact-map iframe { min-height: 300px; }
+}
