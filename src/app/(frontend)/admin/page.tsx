@@ -47,6 +47,8 @@ export default function AdminPage() {
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
   const [filter, setFilter] = useState<"aktif" | "semua">("aktif")
+  const [showPassword, setShowPassword] = useState(false)
+  const [menu, setMenu] = useState<"operasional" | "prediksi" | "promo">("operasional")
 
   useEffect(() => {
     setToken(sessionStorage.getItem("ds-admin-token"))
@@ -150,33 +152,53 @@ export default function AdminPage() {
 
   if (!token) {
     return (
-      <main style={box}>
-        <h1 style={{ fontSize: 28, marginBottom: 8 }}>Panel Admin Dragon Station</h1>
-        <p style={{ color: "#b9b3c9", marginBottom: 24 }}>
-          Masuk dengan akun admin yang dibuat di Supabase Authentication.
-        </p>
-        <form onSubmit={login} style={{ maxWidth: 380 }}>
-          <input
-            style={input}
-            type="email"
-            placeholder="Email admin"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          <input
-            style={input}
-            type="password"
-            placeholder="Kata sandi"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-          {error && <p style={{ color: "#ff8fa3" }}>{error}</p>}
-          <button style={{ ...btn, background: "#7c3aed", border: "none", padding: "12px 22px" }} disabled={loading}>
-            {loading ? "Memproses…" : "Masuk"}
-          </button>
-        </form>
+      <main className="admin-login-page">
+        <div className="admin-login-glow" aria-hidden="true" />
+        <section className="admin-login-card" aria-labelledby="admin-login-title">
+          <img src="/dragon-station-logo.svg" alt="Logo Dragon Station" className="admin-login-logo" />
+          <p className="admin-login-eyebrow">Panel Admin</p>
+          <h1 id="admin-login-title">Dragon Station</h1>
+          <p className="admin-login-sub">
+            Masuk untuk mengelola bilik, reservasi, prediksi okupansi, dan rekomendasi promo.
+          </p>
+          <form onSubmit={login} className="admin-login-form">
+            <label>
+              <span>Username / Email</span>
+              <input
+                type="email"
+                placeholder="Input Username / Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                autoComplete="username"
+                required
+              />
+            </label>
+            <label>
+              <span>Password</span>
+              <div className="admin-password-wrap">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Input Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
+                />
+                <button type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? "Sembunyikan password" : "Lihat password"}>
+                  {showPassword ? "Sembunyi" : "Lihat"}
+                </button>
+              </div>
+            </label>
+            {error && <p className="admin-login-error" role="alert">{error}</p>}
+            <button className="admin-login-button" disabled={loading}>
+              {loading ? "Memproses…" : "Masuk ke Dashboard Admin"}
+            </button>
+          </form>
+          <p className="admin-login-note">
+            Akun admin dibuat di Supabase Authentication dan diberi hak admin.
+          </p>
+          <a className="admin-login-back" href="/">← Kembali ke halaman pelanggan</a>
+        </section>
       </main>
     )
   }
