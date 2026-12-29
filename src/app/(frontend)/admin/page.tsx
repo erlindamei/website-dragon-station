@@ -74,7 +74,14 @@ export default function AdminPage() {
           `${SUPABASE_URL}/rest/v1/reservations?select=*&order=starts_at.asc&limit=200`,
           { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${jwt}` } },
         )
-        if (!res.ok) throw new Error(`Gagal memuat data (${res.status}).`)
+        if (!res.ok) {
+          if (res.status === 401) {
+            sessionStorage.removeItem("ds-admin-token")
+            setToken(null)
+            throw new Error("Sesi login sudah kedaluwarsa. Silakan login lagi.")
+          }
+          throw new Error(`Gagal memuat data (${res.status}).`)
+        }
         setRows(await res.json())
       } catch (e) {
         setError(e instanceof Error ? e.message : "Gagal memuat data.")
