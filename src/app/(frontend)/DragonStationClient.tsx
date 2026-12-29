@@ -947,7 +947,7 @@ export default function App() {
                             className={`schedule-block ${booking.status}`}
                             style={{
                               left: `${(startMinute / 1440) * 100}%`,
-                              width: `${Math.max((durationMinute / 1440) * 100, 3.5)}%`,
+                              width: `${Math.min(Math.max((durationMinute / 1440) * 100, 3.5), 100 - (startMinute / 1440) * 100)}%`,
                             }}
                             onClick={() => selectRoomFromSchedule(room.id, room.packageId)}
                             title={`Terisi ${formatTime(booking.startAt)}–${formatTime(booking.endAt)}`}

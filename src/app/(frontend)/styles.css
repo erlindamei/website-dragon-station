@@ -5285,3 +5285,23 @@ a.contact-ref-item:hover { color: #fff; }
 .success-summary { color:#d8d2e6; line-height:1.75; margin:0 0 12px; }
 .success-summary strong { color:#fff; }
 .success-note { color:#8d8796; font-size:13px; margin:0 0 22px; }
+
+/* Grid ketersediaan bisa scroll samping, tidak terpotong */
+.schedule-shell {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.schedule-scroll {
+  min-width: 1080px;
+}
+.schedule-axis > div {
+  margin-right: 0;
+}
+.schedule-block {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .schedule-scroll { min-width: 860px; }
+}
