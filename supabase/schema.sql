@@ -138,6 +138,10 @@ revoke all on public.reservations from anon, authenticated;
 revoke all on public.whatsapp_logs from anon, authenticated;
 
 grant select on public.rooms to anon, authenticated;
+grant select, insert, update, delete on public.reservations to authenticated;
+grant select, insert, update, delete on public.whatsapp_logs to authenticated;
+grant select, update on public.settings to authenticated;
+grant update on public.rooms to authenticated;
 
 drop policy if exists "rooms_public_read" on public.rooms;
 create policy "rooms_public_read"
