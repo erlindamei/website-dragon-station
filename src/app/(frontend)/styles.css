@@ -4698,3 +4698,20 @@ a.contact-ref-item:hover { color: #fff; }
 .facility-item:active > span svg {
   filter: drop-shadow(0 0 6px rgba(17,231,208,.9));
 }
+
+/* Kotak fasilitas lebih ringkas */
+.facility-list {
+  gap: 12px;
+  grid-auto-rows: auto;
+  align-content: start;
+}
+.facility-item {
+  padding: 16px 20px;
+  border-radius: 16px;
+  gap: 16px;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .facility-list { gap: 10px; }
+  .facility-item { padding: 14px; gap: 10px; }
+}
