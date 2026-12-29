@@ -247,7 +247,6 @@ function VisualEffects() {
       "main .contact-follow",
       "main .contact-socials",
       "main .cta-card",
-      "footer .footer-main > *",
     ].join(", ");
     const targets = Array.from(document.querySelectorAll<HTMLElement>(selector));
     const groups = new Map<Element, number>();
