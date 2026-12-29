@@ -5019,3 +5019,29 @@ a.contact-ref-item:hover { color: #fff; }
 @media (max-width: 900px) {
   .contact-map, .contact-map iframe { min-height: 300px; }
 }
+
+/* Section Contact lebih ringkas lagi */
+.contact-compact {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+.contact-map {
+  min-height: 320px;
+}
+.contact-map iframe {
+  min-height: 320px;
+}
+.contact-ref-grid {
+  gap: 16px;
+  margin-top: 24px;
+}
+.contact-ref-item > svg {
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+}
+.contact-follow { margin-top: 24px; }
+@media (max-width: 900px) {
+  .contact-compact { padding-top: 40px; padding-bottom: 40px; }
+  .contact-map, .contact-map iframe { min-height: 260px; }
+}
