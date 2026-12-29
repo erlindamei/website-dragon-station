@@ -246,6 +246,7 @@ function VisualEffects() {
       "main .contact-ref-item",
       "main .contact-follow",
       "main .contact-socials",
+      "main .contact-map",
       "main .cta-card",
     ].join(", ");
     const targets = Array.from(document.querySelectorAll<HTMLElement>(selector));
@@ -1060,7 +1061,15 @@ export default function App() {
                 </a>
               </div>
             </div>
-
+            <div className="contact-map">
+              <iframe
+                title="Peta lokasi Dragon Station"
+                src={`https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
           </div>
         </section>
 
