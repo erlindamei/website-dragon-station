@@ -4662,3 +4662,39 @@ a.contact-ref-item:hover { color: #fff; }
 .duration-select:invalid {
   color: #6f6a78;
 }
+
+/* Fasilitas: hover konsisten, terangkat + border turquoise + ikon glow */
+.facility-item {
+  transition:
+    transform .35s cubic-bezier(.22,1,.36,1),
+    border-color .35s ease,
+    box-shadow .35s ease !important;
+}
+.revealed .facility-item:hover,
+.facility-item.revealed:hover,
+.facility-item:hover,
+.revealed .facility-item:active,
+.facility-item.revealed:active,
+.facility-item:active {
+  animation: none !important;
+  transform: translateY(-6px) !important;
+  border-color: #11e7d0 !important;
+  box-shadow:
+    0 0 0 1px rgba(17,231,208,.45),
+    0 14px 32px rgba(0,0,0,.45),
+    0 0 28px rgba(17,231,208,.22) !important;
+}
+.facility-item > span {
+  transition: box-shadow .35s ease, background .35s ease !important;
+}
+.facility-item:hover > span,
+.facility-item:active > span {
+  background: rgba(17,231,208,.16) !important;
+  box-shadow:
+    0 0 0 1px rgba(17,231,208,.5),
+    0 0 22px rgba(17,231,208,.55) !important;
+}
+.facility-item:hover > span svg,
+.facility-item:active > span svg {
+  filter: drop-shadow(0 0 6px rgba(17,231,208,.9));
+}
