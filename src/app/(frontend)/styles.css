@@ -5258,3 +5258,9 @@ a.contact-ref-item:hover { color: #fff; }
   .admin-logout { margin-top:0; }
   .admin-kpi-grid { grid-template-columns:1fr; }
 }
+
+/* Pricing tidak ikut reveal agar baris harga tidak hilang */
+.price-acc-item {
+  opacity: 1 !important;
+  transform: none !important;
+}

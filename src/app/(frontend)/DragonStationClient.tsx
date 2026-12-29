@@ -240,7 +240,6 @@ function VisualEffects() {
       "main .tier-tabs",
       "main .schedule-shell",
       "main .availability-legend",
-      "main .price-accordion > *",
       "main .contact-eyebrow",
       "main .contact-big-title",
       "main .contact-ref-item",
