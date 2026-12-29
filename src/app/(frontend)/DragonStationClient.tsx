@@ -795,9 +795,8 @@ export default function App() {
                   ["bath", "Kamar Mandi", "Fasilitas umum untuk kenyamananmu."],
                 ].map(([icon, title, text], index) => (
                   <div
-                    className="facility-item"
+                    className={`facility-item${index === 0 ? " facility-featured" : ""}`}
                     key={title}
-                    style={{ transitionDelay: `${index * 70}ms` }}
                   >
                     <span>
                       <Icon name={icon as IconName} />
