@@ -5045,3 +5045,26 @@ a.contact-ref-item:hover { color: #fff; }
   .contact-compact { padding-top: 40px; padding-bottom: 40px; }
   .contact-map, .contact-map iframe { min-height: 260px; }
 }
+
+/* Contact mepet, tanpa space atas-bawah berlebih */
+.contact-compact {
+  padding-top: 18px;
+  padding-bottom: 18px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.contact-map {
+  min-height: 280px;
+}
+.contact-map iframe {
+  min-height: 280px;
+}
+.contact-ref-grid {
+  gap: 12px;
+  margin-top: 18px;
+}
+.contact-follow { margin-top: 18px; }
+@media (max-width: 900px) {
+  .contact-compact { padding-top: 14px; padding-bottom: 14px; }
+  .contact-map, .contact-map iframe { min-height: 230px; }
+}
