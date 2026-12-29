@@ -1,6 +1,7 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { packageOptions, roomOptions } from "@/lib/booking-config"
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || ""
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || ""
@@ -49,6 +50,16 @@ export default function AdminPage() {
   const [filter, setFilter] = useState<"aktif" | "semua">("aktif")
   const [showPassword, setShowPassword] = useState(false)
   const [menu, setMenu] = useState<"operasional" | "prediksi" | "promo">("operasional")
+  const [walkInOpen, setWalkInOpen] = useState(false)
+  const [waOpen, setWaOpen] = useState(false)
+  const [waLogs, setWaLogs] = useState<any[]>([])
+  const [promoTab, setPromoTab] = useState<"menunggu" | "aktif" | "riwayat">("menunggu")
+  const [promoDecision, setPromoDecision] = useState<Record<string, string>>({})
+  const [period, setPeriod] = useState<"hari" | "semua">("hari")
+  const [wiRoom, setWiRoom] = useState<string>(roomOptions[0].id)
+  const [wiName, setWiName] = useState("")
+  const [wiPhone, setWiPhone] = useState("")
+  const [wiDuration, setWiDuration] = useState(1)
 
   useEffect(() => {
     setToken(sessionStorage.getItem("ds-admin-token"))
@@ -117,6 +128,84 @@ export default function AdminPage() {
       setError(`Gagal mengubah status (${res.status}). Pastikan akunmu berhak admin.`)
       return
     }
+    load(token)
+  }
+
+  const now = Date.now()
+  const roomStatus = (roomId: string) => {
+    const active = rows.find(
+      (r) => r.room_id === roomId && ["terkonfirmasi", "checked_in"].includes(r.status) &&
+        new Date(r.starts_at).getTime() <= now && new Date(r.ends_at).getTime() > now,
+    )
+    if (active) return active.status === "checked_in" ? "Terisi · Walk-in/Main" : "Terkonfirmasi"
+    const upcoming = rows.find(
+      (r) => r.room_id === roomId && r.status === "terkonfirmasi" && new Date(r.starts_at).getTime() > now,
+    )
+    return upcoming ? `Reservasi ${fmt(upcoming.starts_at)}` : "Kosong"
+  }
+  const periodRows = useMemo(() => {
+    if (period === "semua") return rows
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" })
+    return rows.filter((r) => new Date(r.starts_at).toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" }) === today)
+  }, [rows, period])
+  const hourCounts = useMemo(() => {
+    const counts = Array.from({ length: 24 }, () => 0)
+    periodRows.forEach((r) => {
+      const h = Number(new Date(r.starts_at).toLocaleString("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", hour12: false }))
+      if (!Number.isNaN(h)) counts[h % 24] += 1
+    })
+    return counts
+  }, [periodRows])
+  const maxHour = Math.max(...hourCounts, 0)
+  const busyHour = hourCounts.indexOf(maxHour)
+  const quietHour = hourCounts.indexOf(Math.min(...hourCounts))
+  const occupancy = Math.min(100, Math.round((periodRows.reduce((a, r) => a + r.duration_hours, 0) / (13 * 24)) * 1000) / 10)
+  const wiPackage = packageOptions.find((item) => item.id === roomOptions.find((r) => r.id === wiRoom)?.packageId)
+  const wiTotal = (wiPackage?.price ?? 0) * wiDuration
+
+  async function loadWaLogs() {
+    if (!token) return
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/whatsapp_logs?select=*&order=created_at.desc&limit=50`, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}` },
+    })
+    if (res.ok) setWaLogs(await res.json())
+    setWaOpen(true)
+  }
+
+  async function submitWalkIn(e: React.FormEvent) {
+    e.preventDefault()
+    if (!token || !wiPackage) return
+    const starts = new Date()
+    const ends = new Date(starts.getTime() + wiDuration * 3600000)
+    const code = `DS-${starts.toISOString().slice(0, 10).replaceAll("-", "")}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/reservations`, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        code,
+        room_id: wiRoom,
+        package_id: wiPackage.id,
+        customer_name: wiName || "Walk-in",
+        phone: wiPhone,
+        starts_at: starts.toISOString(),
+        ends_at: ends.toISOString(),
+        duration_hours: wiDuration,
+        estimated_total: wiTotal,
+        status: "checked_in",
+        source: "walk_in",
+      }),
+    })
+    if (!res.ok) {
+      setError("Gagal mencatat walk-in. Pastikan nomor WhatsApp format 08… dan bilik tidak bentrok.")
+      return
+    }
+    setWalkInOpen(false)
+    setWiName(""); setWiPhone("")
     load(token)
   }
 
@@ -203,72 +292,187 @@ export default function AdminPage() {
     )
   }
 
+  const promos = [
+    { id: "promo-1", title: `Rekomendasi Promo 1 (Dari Prediksi Jam Sepi)`, desc: `Target kelas & periode waktu sekitar jam ${String(quietHour).padStart(2, "0")}.00 · Usulan besaran promo maks. 25%` },
+    { id: "promo-2", title: "Rekomendasi Promo 2", desc: "Target kelas & periode waktu jam sepi berikutnya · Usulan besaran promo maks. 25%" },
+  ]
+
   return (
-    <main style={box}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-        <h1 style={{ fontSize: 28 }}>Reservasi Dragon Station</h1>
-        <div style={{ display: "flex", gap: 8 }}>
-          <button style={btn} onClick={() => setFilter("aktif")}>Aktif</button>
-          <button style={btn} onClick={() => setFilter("semua")}>Semua</button>
-          <button style={btn} onClick={() => token && load(token)}>Muat ulang</button>
-          <button
-            style={btn}
-            onClick={() => {
-              sessionStorage.removeItem("ds-admin-token")
-              setToken(null)
-            }}
-          >
-            Keluar
-          </button>
+    <main className="admin-shell">
+      <aside className="admin-sidebar">
+        <div className="admin-brand">
+          <img src="/dragon-station-logo.svg" alt="" />
+          <div><strong>DRAGON</strong><span>STATION</span></div>
         </div>
-      </div>
-      {error && <p style={{ color: "#ff8fa3" }}>{error}</p>}
-      {loading && <p style={{ color: "#b9b3c9" }}>Memuat…</p>}
-      {!loading && visible.length === 0 && (
-        <p style={{ color: "#b9b3c9", marginTop: 24 }}>
-          Belum ada reservasi{filter === "aktif" ? " aktif" : ""}. Kalau kamu yakin sudah ada,
-          pastikan akun login ini sudah diberi hak admin (app_metadata role = admin).
-        </p>
+        <nav>
+          <button className={menu === "operasional" ? "active" : ""} onClick={() => setMenu("operasional")}>1. Operasional &amp; Walk-in</button>
+          <button className={menu === "prediksi" ? "active" : ""} onClick={() => setMenu("prediksi")}>2. Prediksi Okupansi</button>
+          <button className={menu === "promo" ? "active" : ""} onClick={() => setMenu("promo")}>3. Rekomendasi Promo</button>
+        </nav>
+        <button className="admin-logout" onClick={() => { sessionStorage.removeItem("ds-admin-token"); setToken(null) }}>
+          Keluar / Logout
+        </button>
+      </aside>
+
+      <section className="admin-main">
+        {error && <p className="admin-login-error" role="alert">{error}</p>}
+        {loading && <p className="admin-muted">Memuat…</p>}
+
+        {menu === "operasional" && (
+          <>
+            <div className="admin-head">
+              <h1>1. Manajemen Bilik, Reservasi &amp; Walk-in</h1>
+              <div>
+                <button style={btn} onClick={loadWaLogs}>Log Pesan WA</button>{" "}
+                <button className="admin-primary" onClick={() => setWalkInOpen(true)}>+ Catat Walk-in</button>
+              </div>
+            </div>
+            <div className="admin-room-grid">
+              {roomOptions.map((room) => (
+                <article key={room.id} className={roomStatus(room.id) === "Kosong" ? "free" : "busy"}>
+                  <strong>{room.label}</strong>
+                  <span>{roomStatus(room.id)}</span>
+                  <small>Status Real-Time</small>
+                </article>
+              ))}
+            </div>
+            <div className="admin-head">
+              <h2>Pemesanan | Sumber | Bilik &amp; Jadwal | Status | Aksi Admin</h2>
+              <div>
+                <button style={btn} onClick={() => setFilter("aktif")}>Aktif</button>{" "}
+                <button style={btn} onClick={() => setFilter("semua")}>Semua</button>{" "}
+                <button style={btn} onClick={() => token && load(token)}>Muat ulang</button>
+              </div>
+            </div>
+            {visible.length === 0 && !loading && <p className="admin-muted">Belum ada reservasi{filter === "aktif" ? " aktif" : ""}.</p>}
+            <div className="admin-list">
+              {visible.map((r) => (
+                <article key={r.id}>
+                  <div>
+                    <strong>{r.customer_name}</strong>
+                    <span>{r.source === "walk_in" ? "Walk-in" : "Online"} · {roomOptions.find((x) => x.id === r.room_id)?.label ?? r.room_id} · {fmt(r.starts_at)}–{fmt(r.ends_at)} WIB</span>
+                    <small>{r.code} · {STATUS_LABEL[r.status] || r.status}{r.estimated_total != null && ` · Rp${r.estimated_total.toLocaleString("id-ID")}`} · <a href={`https://wa.me/62${r.phone.replace(/^0/, "")}`} target="_blank" rel="noreferrer">{r.phone}</a></small>
+                  </div>
+                  <div className="admin-actions">
+                    {r.status === "terkonfirmasi" && <>
+                      <button style={btn} onClick={() => setStatus(r.id, "checked_in")}>Check-in</button>
+                      <button style={btn} onClick={() => setStatus(r.id, "cancelled")}>Batalkan</button>
+                    </>}
+                    {r.status === "checked_in" && <button style={btn} onClick={() => setStatus(r.id, "completed")}>Bayar &amp; Selesai</button>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+
+        {menu === "prediksi" && (
+          <>
+            <div className="admin-head">
+              <h1>2. Dashboard Prediksi Kepadatan &amp; Okupansi</h1>
+              <select value={period} onChange={(e) => setPeriod(e.target.value as "hari" | "semua")} className="admin-select">
+                <option value="hari">Filter Periode: Hari ini</option>
+                <option value="semua">Filter Periode: Semua data</option>
+              </select>
+            </div>
+            <div className="admin-kpi-grid">
+              <article><span>KPI 1</span><strong>{occupancy}%</strong><small>Tingkat Okupansi (%)</small></article>
+              <article><span>KPI 2</span><strong>{maxHour ? `${String(busyHour).padStart(2, "0")}.00` : "—"}</strong><small>Prediksi Jam Ramai</small></article>
+              <article><span>KPI 3</span><strong>{`${String(quietHour).padStart(2, "0")}.00`}</strong><small>Prediksi Jam Sepi</small></article>
+            </div>
+            <div className="admin-chart">
+              <h2>Tren Okupansi &amp; Prediksi Kepadatan per Jam</h2>
+              <div className="admin-bars">
+                {hourCounts.map((count, hour) => (
+                  <div key={hour} title={`${String(hour).padStart(2, "0")}.00 — ${count} reservasi`}>
+                    <i style={{ height: `${maxHour ? Math.max(4, (count / maxHour) * 100) : 4}%` }} />
+                    <span>{hour % 3 === 0 ? String(hour).padStart(2, "0") : ""}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="admin-muted">Perbandingan data historis reservasi per jam. Model Decision Tree (Weka J48) belum terhubung langsung ke dashboard ini.</p>
+            </div>
+          </>
+        )}
+
+        {menu === "promo" && (
+          <>
+            <div className="admin-head">
+              <h1>3. Kelola Rekomendasi Promosi</h1>
+              <div className="admin-tabs">
+                {(["menunggu", "aktif", "riwayat"] as const).map((tab) => (
+                  <button key={tab} className={promoTab === tab ? "active" : ""} onClick={() => setPromoTab(tab)}>
+                    {tab === "menunggu" ? "Menunggu" : tab === "aktif" ? "Aktif" : "Riwayat"}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="admin-list">
+              {promos
+                .filter((promo) => promoTab === "menunggu" ? !promoDecision[promo.id] : promoTab === "aktif" ? promoDecision[promo.id] === "setuju" : !!promoDecision[promo.id])
+                .map((promo) => (
+                  <article key={promo.id}>
+                    <div><strong>{promo.title}</strong><span>{promo.desc}</span></div>
+                    {!promoDecision[promo.id] && (
+                      <div className="admin-actions">
+                        <button style={btn} onClick={() => setPromoDecision((d) => ({ ...d, [promo.id]: "setuju" }))}>✓ Setujui</button>
+                        <button style={btn} onClick={() => setPromoDecision((d) => ({ ...d, [promo.id]: "tolak" }))}>× Tolak</button>
+                      </div>
+                    )}
+                    {promoDecision[promo.id] && <span className="admin-badge">{promoDecision[promo.id] === "setuju" ? "Disetujui" : "Ditolak"}</span>}
+                  </article>
+                ))}
+              {promos.filter((promo) => promoTab === "menunggu" ? !promoDecision[promo.id] : promoTab === "aktif" ? promoDecision[promo.id] === "setuju" : !!promoDecision[promo.id]).length === 0 && (
+                <p className="admin-muted">Tidak ada rekomendasi pada tab ini.</p>
+              )}
+            </div>
+            <p className="admin-muted">Promo yang disetujui belum otomatis tampil di halaman pelanggan — keputusan di sini masih tersimpan selama sesi admin ini.</p>
+          </>
+        )}
+      </section>
+
+      {walkInOpen && (
+        <div className="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Catat Walk-in">
+          <form className="admin-modal" onSubmit={submitWalkIn}>
+            <div className="admin-head"><h2>Catat Walk-in</h2><button type="button" style={btn} onClick={() => setWalkInOpen(false)}>×</button></div>
+            <label><span>Pilihan Unit &amp; Bilik Tersedia</span>
+              <select value={wiRoom} onChange={(e) => setWiRoom(e.target.value)} required>
+                {roomOptions.map((room) => <option key={room.id} value={room.id}>{room.label} — {roomStatus(room.id)}</option>)}
+              </select>
+            </label>
+            <label><span>Jam Mulai | Durasi</span>
+              <select value={wiDuration} onChange={(e) => setWiDuration(Number(e.target.value))}>
+                {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => <option key={h} value={h}>Mulai sekarang · {h} jam</option>)}
+              </select>
+            </label>
+            <label><span>Nama Pelanggan</span>
+              <input value={wiName} onChange={(e) => setWiName(e.target.value)} placeholder="Input Nama Pelanggan" />
+            </label>
+            <label><span>Nomor WhatsApp</span>
+              <input value={wiPhone} onChange={(e) => setWiPhone(e.target.value)} placeholder="08xx xxxx xxxx" required />
+            </label>
+            <div className="admin-summary">Ringkasan Total Biaya (Bayar di Lokasi)<strong>Rp{wiTotal.toLocaleString("id-ID")}</strong></div>
+            <button className="admin-primary">Simpan &amp; Mulai Sesi Walk-in</button>
+            <small className="admin-muted">* Slot bilik otomatis terkunci di jadwal real-time.</small>
+          </form>
+        </div>
       )}
-      <div style={{ display: "grid", gap: 12, marginTop: 20 }}>
-        {visible.map((r) => (
-          <article
-            key={r.id}
-            style={{ border: "1px solid #2c2638", borderRadius: 14, padding: 16, background: "#100d17" }}
-          >
-            <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
-              <strong>
-                {r.customer_name} · {r.room_id}
-              </strong>
-              <span style={{ color: "#2ee6c8" }}>{STATUS_LABEL[r.status] || r.status}</span>
-            </div>
-            <p style={{ color: "#b9b3c9", margin: "6px 0" }}>
-              {r.code} · {fmt(r.starts_at)} – {fmt(r.ends_at)} WIB · {r.duration_hours} jam
-              {r.estimated_total != null && ` · Rp${r.estimated_total.toLocaleString("id-ID")}`}
-              {" · "}
-              <a
-                href={`https://wa.me/62${r.phone.replace(/^0/, "")}`}
-                target="_blank"
-                rel="noreferrer"
-                style={{ color: "#2ee6c8" }}
-              >
-                {r.phone}
-              </a>
-            </p>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {r.status === "terkonfirmasi" && (
-                <>
-                  <button style={btn} onClick={() => setStatus(r.id, "checked_in")}>Pelanggan datang</button>
-                  <button style={btn} onClick={() => setStatus(r.id, "cancelled")}>Batalkan</button>
-                </>
-              )}
-              {r.status === "checked_in" && (
-                <button style={btn} onClick={() => setStatus(r.id, "completed")}>Selesai main</button>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
+
+      {waOpen && (
+        <div className="admin-modal-backdrop" role="dialog" aria-modal="true" aria-label="Log Pesan WA">
+          <div className="admin-modal">
+            <div className="admin-head"><h2>Log Pesan WA</h2><button style={btn} onClick={() => setWaOpen(false)}>×</button></div>
+            {waLogs.length === 0 && <p className="admin-muted">Belum ada log pesan WhatsApp.</p>}
+            {waLogs.map((log) => (
+              <article key={log.id} className="admin-wa-log">
+                <strong>{log.phone} · {log.status}</strong>
+                <span>{log.message_type} · {fmt(log.created_at)}</span>
+                <p>{log.message}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
     </main>
   )
 }
