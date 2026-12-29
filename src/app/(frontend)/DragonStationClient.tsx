@@ -1311,53 +1311,18 @@ export default function App() {
                 </form>
               </>
             ) : (
-              <div className="success-state">
+              <div className="success-state success-simple">
                 <span className="success-icon">
-                  <Icon name="check" size={38} />
+                  <Icon name="check" size={30} />
                 </span>
-                <span className="section-kicker">Reservasi terkonfirmasi</span>
-                <h2>Slot kamu sudah terkunci.</h2>
-                <p>
-                  Reservasi atas nomor <strong>{phone}</strong> sudah terkonfirmasi. Tunjukkan
-                  kode reservasi ini saat tiba, pembayaran dilakukan di tempat.
+                <h2>Reservasi terkonfirmasi</h2>
+                <p className="success-code">{bookingCode}</p>
+                <p className="success-summary">
+                  {name} · {roomOptions.find((room) => room.id === selectedRoom)?.label} · {activeService.name.replaceAll("PlayStation", "PS")}
+                  <br />
+                  {new Date(`${date}T00:00:00`).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" })} · {time} WIB · {duration} jam · <strong>Rp{total.toLocaleString("id-ID")}</strong>
                 </p>
-                <div className="success-ticket">
-                  <div>
-                    <span>Kode reservasi</span>
-                    <strong>{bookingCode}</strong>
-                  </div>
-                  <div>
-                    <span>Pemesan</span>
-                    <strong>{name}</strong>
-                  </div>
-                  <div>
-                    <span>Unit</span>
-                    <strong>
-                      {selected.tier} · {selected.console}
-                    </strong>
-                  </div>
-                  <div>
-                    <span>Bilik</span>
-                    <strong>{roomOptions.find((room) => room.id === selectedRoom)?.label}</strong>
-                  </div>
-                  <div>
-                    <span>Jadwal</span>
-                    <strong>
-                      {new Date(`${date}T00:00:00`).toLocaleDateString("id-ID", {
-                        day: "2-digit",
-                        month: "long",
-                        year: "numeric",
-                      })}{" "}
-                      · {time} · {`${duration} jam`}
-                    </strong>
-                  </div>
-                  <div>
-                    <span>Estimasi</span>
-                    <strong>
-                      {`Rp${total.toLocaleString("id-ID")}`}
-                    </strong>
-                  </div>
-                </div>
+                <p className="success-note">Tunjukkan kode ini saat tiba. Bayar di tempat, tanpa DP.</p>
                 <button
                   className="button button-primary submit-button"
                   onClick={() => setBookingOpen(false)}

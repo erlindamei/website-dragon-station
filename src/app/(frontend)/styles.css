@@ -5276,3 +5276,12 @@ a.contact-ref-item:hover { color: #fff; }
 .compact-note { display:block; color:#8d8796; margin-top:8px; }
 .compact-schedule { display:grid; grid-template-columns:1.2fr .8fr .8fr; gap:12px; }
 @media (max-width:640px) { .compact-schedule { grid-template-columns:1fr 1fr; } .compact-schedule label:first-child { grid-column:1 / -1; } }
+
+/* Konfirmasi reservasi simpel */
+.success-simple { padding: 18px 8px 4px; text-align:center; }
+.success-simple .success-icon { width:64px; height:64px; margin:0 auto 16px; }
+.success-simple h2 { font-family:"Syne",sans-serif; font-size:28px; margin:0 0 14px; }
+.success-code { display:inline-block; margin:0 0 16px; padding:10px 18px; border-radius:999px; border:1px dashed rgba(17,231,208,.55); color:var(--cyan); font-weight:800; letter-spacing:.06em; }
+.success-summary { color:#d8d2e6; line-height:1.75; margin:0 0 12px; }
+.success-summary strong { color:#fff; }
+.success-note { color:#8d8796; font-size:13px; margin:0 0 22px; }
