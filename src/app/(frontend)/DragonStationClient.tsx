@@ -756,11 +756,11 @@ export default function App() {
         <section className="section rooms-section" id="rooms">
           <div className="section-heading split-heading">
             <div>
-              <span className="section-kicker">Pilih Arenamu</span>
+              <span className="section-kicker">Pilih Ruang Mainmu</span>
               <h2>
-                Pilih
+                Pilih Ruang
                 <br />
-                <em>Arenamu.</em>
+                <em>Mainmu.</em>
               </h2>
             </div>
             <p>
@@ -820,9 +820,9 @@ export default function App() {
               </div>
             </div>
             <div className="facility-content">
-              <span className="section-kicker">Pengalaman Bermain</span>
+              <span className="section-kicker">Fasilitas untuk Main Maksimal</span>
               <h2>
-                Pengalaman <em>Bermain.</em>
+                Fasilitas untuk <em>Main Maksimal.</em>
               </h2>
               <p>
                 Main fokus, istirahat nyaman. Kami menyiapkan ruang bersih dan fasilitas lengkap
@@ -858,11 +858,11 @@ export default function App() {
         <section className="section availability-section" id="availability">
           <div className="section-heading split-heading availability-heading">
             <div>
-              <span className="section-kicker">Temukan Waktu Bermainmu</span>
+              <span className="section-kicker">Lihat Slot yang Tersedia</span>
               <h2>
-                Temukan Waktu
+                Lihat Slot yang
                 <br />
-                <em>Bermainmu.</em>
+                <em>Tersedia.</em>
               </h2>
             </div>
             <div className="live-copy">
@@ -1046,7 +1046,7 @@ export default function App() {
           <div className="contact-ref">
             <div className="contact-ref-left">
               <p className="contact-eyebrow">— Tetap Dekat</p>
-              <h2 id="contact-title" className="contact-big-title">Kontak &amp; <em>Informasi.</em></h2>
+              <h2 id="contact-title" className="contact-big-title">Lokasi &amp; <em>Kontak.</em></h2>
               <div className="contact-ref-grid">
                 <a className="contact-ref-item" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer">
                   <Icon name="pin" size={20} />
