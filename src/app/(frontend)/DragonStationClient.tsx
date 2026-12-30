@@ -1094,7 +1094,6 @@ export default function App() {
           <div className="cta-card">
             <div className="cta-grid" />
             <div>
-              <span className="section-kicker">Panggilan Terakhir</span>
               <h2>
                 Siap Bermain?
                 <br />
