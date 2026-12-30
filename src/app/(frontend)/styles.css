@@ -5333,3 +5333,12 @@ a.contact-ref-item:hover { color: #fff; }
   background: linear-gradient(135deg, rgba(198, 40, 255, 0.5), rgba(124, 58, 237, 0.42));
   box-shadow: 0 0 18px rgba(198, 40, 255, 0.4), inset 0 0 14px rgba(216, 84, 255, 0.22);
 }
+
+/* Blok terisi ungu neon penuh */
+.schedule-block.terkonfirmasi,
+.schedule-block.checked_in {
+  border-color: #e879f9;
+  color: #ffffff;
+  background: linear-gradient(135deg, #d946ef, #a21caf 55%, #7c3aed);
+  box-shadow: 0 0 22px rgba(217, 70, 239, 0.55);
+}
