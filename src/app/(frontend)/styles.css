@@ -5324,3 +5324,12 @@ a.contact-ref-item:hover { color: #fff; }
   .availability-card { grid-template-columns:1fr; gap:12px; padding:16px; }
   .availability-book { width:100%; }
 }
+
+/* Blok terisi ungu neon sesuai legenda */
+.schedule-block.terkonfirmasi,
+.schedule-block.checked_in {
+  border-color: rgba(216, 84, 255, 0.85);
+  color: #fbe9ff;
+  background: linear-gradient(135deg, rgba(198, 40, 255, 0.5), rgba(124, 58, 237, 0.42));
+  box-shadow: 0 0 18px rgba(198, 40, 255, 0.4), inset 0 0 14px rgba(216, 84, 255, 0.22);
+}
