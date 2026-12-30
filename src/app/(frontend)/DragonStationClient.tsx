@@ -573,30 +573,30 @@ export default function App() {
         </a>
         <nav className={mobileOpen ? "nav-links is-open" : "nav-links"} aria-label="Navigasi utama">
           <a href="#home" onClick={() => setMobileOpen(false)}>
-            Home
+            Beranda
           </a>
           <a href="#rooms" onClick={() => setMobileOpen(false)}>
-            Rooms
+            Ruangan
           </a>
           <a href="#facilities" onClick={() => setMobileOpen(false)}>
-            Facilities
+            Fasilitas
           </a>
           <a href="#availability" onClick={() => setMobileOpen(false)}>
-            Availability
+            Ketersediaan
           </a>
           <a href="#pricing" onClick={() => setMobileOpen(false)}>
-            Pricing
+            Harga
           </a>
           <a href="#contact" onClick={() => setMobileOpen(false)}>
-            Contact
+            Kontak
           </a>
           <button className="button button-primary nav-mobile-cta" onClick={() => openBooking()}>
-            Booking
+            Reservasi
           </button>
         </nav>
         <div className="nav-actions">
           <button className="button button-primary nav-cta gap-y-[9px]! gap-x-[20px]!" onClick={() => openBooking()}>
-            <Icon name="calendar" size={17} /> Booking
+            <Icon name="calendar" size={17} /> Reservasi
           </button>
           <button
             type="button"
