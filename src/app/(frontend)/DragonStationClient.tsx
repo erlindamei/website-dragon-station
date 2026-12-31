@@ -648,10 +648,10 @@ export default function App() {
             </p>
             <div className="hero-actions">
               <button className="button button-primary button-large" onClick={() => openBooking()}>
-                BOOK YOUR ROOM <Icon name="arrow" size={19} />
+                PESAN RUANGANMU <Icon name="arrow" size={19} />
               </button>
               <a className="button button-ghost button-large" href="#rooms">
-                EXPLORE ARENA
+                JELAJAHI ARENA
               </a>
             </div>
             <div className="hero-proof">
@@ -1105,7 +1105,7 @@ export default function App() {
             </div>
             <div className="cta-side">
               <button className="button button-primary button-large" onClick={() => openBooking()}>
-                Book Your Arena <Icon name="arrow" />
+                Pesan Arenamu <Icon name="arrow" />
               </button>
             </div>
           </div>
