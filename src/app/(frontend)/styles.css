@@ -5350,3 +5350,6 @@ a.contact-ref-item:hover { color: #fff; }
 
 /* Select samakan font/ukuran dengan text-input (31 Des 2026) */
 .compact-select { height: 44px; padding: 0 13px; border-radius: 9px; font-size: 11px; }
+
+/* Nama kelas terpilih lebih besar (31 Des 2026) */
+.tier-select { height: 50px; font-size: 16px; font-weight: 600; }

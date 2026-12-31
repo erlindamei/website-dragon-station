@@ -1223,7 +1223,7 @@ export default function App() {
                     <div>
                       <label>
                         <span className="form-label">01 · Kelas ruangan</span>
-                        <select className="compact-select" value={selected.tier} onChange={(e) => chooseTier(e.target.value)} aria-label="Kelas ruangan">
+                        <select className="compact-select tier-select" value={selected.tier} onChange={(e) => chooseTier(e.target.value)} aria-label="Kelas ruangan">
                           {["Reguler", "Extra", "Deluxe", "Suite"].map((tier) => (
                             <option value={tier} key={tier}>
                               {tier}
