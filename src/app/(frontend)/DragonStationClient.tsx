@@ -416,8 +416,8 @@ export default function App() {
   const [duration, setDuration] = useState<number | null>(null);
   const [date, setDate] = useState(today);
   const [time, setTime] = useState("19:00");
-  const [bookingDate, setBookingDate] = useState("");
-  const [bookingTime, setBookingTime] = useState("");
+  const [bookingDate, setBookingDate] = useState(today);
+  const [bookingTime, setBookingTime] = useState("19:00");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -1316,11 +1316,11 @@ export default function App() {
                     <div className="compact-schedule">
                       <label>
                         <span className="form-label">04 · Tanggal</span>
-                        <input className="text-input" type="text" placeholder="Pilih tanggal" min={today} value={bookingDate} onFocus={(e) => { e.currentTarget.type = "date"; }} onBlur={(e) => { if (!e.currentTarget.value) e.currentTarget.type = "text"; }} onChange={(e) => setBookingDate(e.target.value)} required />
+                        <input className="text-input" type="date" min={today} value={bookingDate} onChange={(e) => setBookingDate(e.target.value)} required />
                       </label>
                       <label>
                         <span className="form-label">Jam mulai</span>
-                        <input className="text-input" type="text" placeholder="Pilih jam mulai" value={bookingTime} onFocus={(e) => { e.currentTarget.type = "time"; }} onBlur={(e) => { if (!e.currentTarget.value) e.currentTarget.type = "text"; }} onChange={(e) => setBookingTime(e.target.value)} required />
+                        <input className="text-input" type="time" value={bookingTime} onChange={(e) => setBookingTime(e.target.value)} required />
                       </label>
                       <label>
                         <span className="form-label">Durasi</span>
