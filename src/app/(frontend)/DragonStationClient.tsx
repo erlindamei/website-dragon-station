@@ -416,6 +416,8 @@ export default function App() {
   const [duration, setDuration] = useState<number | null>(null);
   const [date, setDate] = useState(today);
   const [time, setTime] = useState("19:00");
+  const [bookingDate, setBookingDate] = useState("");
+  const [bookingTime, setBookingTime] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -458,7 +460,7 @@ export default function App() {
     [selectedId, selected.tier],
   );
   const karaokeSelected = selected.tier === "Deluxe" && activeService.name.includes("Karaoke");
-  const selectedStart = new Date(`${date}T${time}:00+07:00`).getTime();
+  const selectedStart = bookingDate && bookingTime ? new Date(`${bookingDate}T${bookingTime}:00+07:00`).getTime() : Number.NaN;
   const selectedEnd = selectedStart + (duration ?? 1) * 60 * 60 * 1000;
   const roomOccupiedAtSelection = (roomId: string) =>
     availability.some(
@@ -538,6 +540,14 @@ export default function App() {
 
   const submitBooking = async (event: FormEvent) => {
     event.preventDefault();
+    if (!bookingDate) {
+      setBookingError("Pilih tanggal bermain dulu ya.");
+      return;
+    }
+    if (!bookingTime) {
+      setBookingError("Pilih jam mulai dulu ya.");
+      return;
+    }
     if (!duration) {
       setBookingError("Pilih durasi bermain dulu ya.");
       return;
@@ -553,8 +563,8 @@ export default function App() {
       phone,
       packageId: selectedId,
       room: selectedRoom,
-      date,
-      time,
+      date: bookingDate,
+      time: bookingTime,
       duration,
       service: activeService.name,
     });
@@ -1286,15 +1296,15 @@ export default function App() {
                     <div className="compact-schedule">
                       <label>
                         <span className="form-label">04 · Tanggal</span>
-                        <input className="text-input" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} required />
+                        <input className="text-input" type="text" placeholder="Pilih tanggal" min={today} value={bookingDate} onFocus={(e) => { e.currentTarget.type = "date"; }} onBlur={(e) => { if (!e.currentTarget.value) e.currentTarget.type = "text"; }} onChange={(e) => setBookingDate(e.target.value)} required />
                       </label>
                       <label>
                         <span className="form-label">Jam mulai</span>
-                        <input className="text-input" type="time" value={time} onChange={(e) => setTime(e.target.value)} required />
+                        <input className="text-input" type="text" placeholder="Pilih jam mulai" value={bookingTime} onFocus={(e) => { e.currentTarget.type = "time"; }} onBlur={(e) => { if (!e.currentTarget.value) e.currentTarget.type = "text"; }} onChange={(e) => setBookingTime(e.target.value)} required />
                       </label>
                       <label>
                         <span className="form-label">Durasi</span>
-                        <select className="compact-select" value={duration ?? ""} onChange={(e) => setDuration(Number(e.target.value))} aria-label="Durasi bermain" required>
+                        <select className={`compact-select${duration ? "" : " is-placeholder"}`} value={duration ?? ""} onChange={(e) => setDuration(Number(e.target.value))} aria-label="Durasi bermain" required>
                           <option value="" disabled>Pilih durasi</option>
                           {Array.from({ length: 12 }, (_, index) => index + 1).map((hour) => (
                             <option value={hour} key={hour}>{hour} jam</option>
@@ -1376,7 +1386,7 @@ export default function App() {
                 <p className="success-summary">
                   {name} · {roomOptions.find((room) => room.id === selectedRoom)?.label} · {activeService.name.replaceAll("PlayStation", "PS")}
                   <br />
-                  {new Date(`${date}T00:00:00`).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" })} · {time} WIB · {duration} jam · <strong>Rp{total.toLocaleString("id-ID")}</strong>
+                  {new Date(`${bookingDate}T00:00:00`).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" })} · {bookingTime} WIB · {duration} jam · <strong>Rp{total.toLocaleString("id-ID")}</strong>
                 </p>
                 <p className="success-note">Tunjukkan kode ini saat tiba. Bayar di tempat, tanpa DP.</p>
                 <button

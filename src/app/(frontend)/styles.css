@@ -5353,3 +5353,7 @@ a.contact-ref-item:hover { color: #fff; }
 
 /* Nama kelas terpilih lebih besar (31 Des 2026) */
 .tier-select { height: 50px; font-size: 16px; font-weight: 600; }
+
+/* Placeholder form seragam (31 Des 2026) */
+.text-input::placeholder { color: #8d8796; font: inherit; }
+.compact-select.is-placeholder { color: #8d8796; }
