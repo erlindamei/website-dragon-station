@@ -458,6 +458,15 @@ export default function App() {
     [selectedId, selected.tier],
   );
   const karaokeSelected = selected.tier === "Deluxe" && activeService.name.includes("Karaoke");
+  const selectedStart = new Date(`${date}T${time}:00+07:00`).getTime();
+  const selectedEnd = selectedStart + (duration ?? 1) * 60 * 60 * 1000;
+  const roomOccupiedAtSelection = (roomId: string) =>
+    availability.some(
+      (booking) =>
+        booking.room === roomId &&
+        new Date(booking.startAt).getTime() < selectedEnd &&
+        new Date(booking.endAt).getTime() > selectedStart,
+    );
   const visibleRooms = useMemo(
     () => roomOptions.filter((room) => room.tier === activeTier),
     [activeTier],
@@ -531,6 +540,10 @@ export default function App() {
     event.preventDefault();
     if (!duration) {
       setBookingError("Pilih durasi bermain dulu ya.");
+      return;
+    }
+    if (roomOccupiedAtSelection(selectedRoom)) {
+      setBookingError("Bilik itu sudah terisi di jam tersebut. Pilih bilik lain yang masih kosong ya.");
       return;
     }
     setBookingPending(true);
@@ -1260,10 +1273,11 @@ export default function App() {
                       <span className="form-label">03 · Bilik</span>
                       <div className="service-chips">
                         {packageRooms.map((room) => {
-                          const occupied = availability.some((booking) => booking.room === room.id);
+                          const occupied = roomOccupiedAtSelection(room.id);
+                          const noKaraoke = karaokeSelected && room.id !== "deluxe-ps3-1";
                           return (
-                            <button type="button" key={room.id} disabled={karaokeSelected && room.id !== "deluxe-ps3-1"} className={selectedRoom === room.id ? "selected" : ""} onClick={() => { setSelectedRoom(room.id); setBookingError(""); }}>
-                              {room.label}{room.id === "deluxe-ps3-1" ? " · Karaoke" : ""} <small>{karaokeSelected && room.id !== "deluxe-ps3-1" ? "tanpa karaoke" : occupied ? "ada reservasi" : "kosong"}</small>
+                            <button type="button" key={room.id} disabled={occupied || noKaraoke} className={selectedRoom === room.id && !occupied ? "selected" : ""} onClick={() => { setSelectedRoom(room.id); setBookingError(""); }}>
+                              {room.label}{room.id === "deluxe-ps3-1" ? " · Karaoke" : ""} <small>{noKaraoke ? "tanpa karaoke" : occupied ? "terisi di jam ini" : "kosong"}</small>
                             </button>
                           );
                         })}
