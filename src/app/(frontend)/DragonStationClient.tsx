@@ -1221,14 +1221,11 @@ export default function App() {
                       <label>
                         <span className="form-label">01 · Kelas ruangan</span>
                         <select className="compact-select" value={selected.tier} onChange={(e) => chooseTier(e.target.value)} aria-label="Kelas ruangan">
-                          {["Reguler", "Extra", "Deluxe", "Suite"].map((tier) => {
-                            const cheapest = Math.min(...packages.filter((item) => item.tier === tier).map((item) => item.price));
-                            return (
-                              <option value={tier} key={tier}>
-                                {tier} — mulai Rp{cheapest.toLocaleString("id-ID")}/jam
-                              </option>
-                            );
-                          })}
+                          {["Reguler", "Extra", "Deluxe", "Suite"].map((tier) => (
+                            <option value={tier} key={tier}>
+                              {tier}
+                            </option>
+                          ))}
                         </select>
                       </label>
                       <div className="service-chips console-chips">
