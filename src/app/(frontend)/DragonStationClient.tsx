@@ -1093,7 +1093,7 @@ export default function App() {
                   <span>{stationAddress}</span>
                 </a>
                 <a className="contact-ref-item" href="https://wa.me/6282231119965?text=Halo%20Dragon%20Station%2C%20saya%20ingin%20bertanya%20tentang%20reservasi." target="_blank" rel="noreferrer">
-                  <Icon name="users" size=20 />
+                  <Icon name="users" size={20} />
                   <span>WhatsApp Admin<br />+62 822-3111-9965</span>
                 </a>
                 <a className="contact-ref-item" href="https://www.instagram.com/dragon_station66" target="_blank" rel="noreferrer">
@@ -1111,7 +1111,7 @@ export default function App() {
                   <Icon name="instagram" size={18} />
                 </a>
                 <a href="https://wa.me/6282231119965?text=Halo%20Dragon%20Station%2C%20saya%20ingin%20bertanya%20tentang%20reservasi." target="_blank" rel="noreferrer" aria-label="WhatsApp Admin Dragon Station +62 822-3111-9965">
-                  <Icon name="users" size=18 />
+                  <Icon name="users" size={18} />
                 </a>
                 <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer" aria-label="Lokasi Dragon Station di Google Maps">
                   <Icon name="pin" size={18} />
