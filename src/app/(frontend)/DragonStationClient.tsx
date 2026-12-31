@@ -435,20 +435,23 @@ export default function App() {
     () => packages.find((item) => item.id === selectedId) ?? packages[0],
     [selectedId],
   );
-  const serviceOptions =
+  const tierPackages = packages.filter((item) => item.tier === selected.tier);
+  const serviceOptions: { name: string; label: string; price: number; packageId?: string }[] =
     selected.tier === "Deluxe"
       ? [
-          { name: "PlayStation", price: selected.price },
-          { name: "Netflix", price: 10000 },
-          { name: "Karaoke", price: 15000 },
-          { name: "Netflix + Karaoke", price: 15000 },
-          { name: "PlayStation + Netflix", price: selected.price },
-          { name: "PlayStation + Netflix + Karaoke", price: 15000 },
+          ...tierPackages.map((item) => ({ name: "PlayStation", label: item.console.replace("PlayStation ", "PS"), price: item.price, packageId: item.id })),
+          { name: "Netflix", label: "Netflix", price: 10000 },
+          { name: "Karaoke", label: "Karaoke", price: 15000 },
+          { name: "Netflix + Karaoke", label: "Netflix + Karaoke", price: 15000 },
+          ...tierPackages.map((item) => ({ name: "PlayStation + Netflix", label: `${item.console.replace("PlayStation ", "PS")} + Netflix`, price: item.price, packageId: item.id })),
+          { name: "PlayStation + Netflix + Karaoke", label: "PS + Netflix + Karaoke", price: 15000 },
         ]
       : selected.tier === "Suite"
-        ? [{ name: "PlayStation + Netflix + Karaoke", price: 20000 }]
-        : [{ name: "PlayStation", price: selected.price }];
-  const activeService = serviceOptions.find((item) => item.name === service) ?? serviceOptions[0];
+        ? [{ name: "PlayStation + Netflix + Karaoke", label: "PS5 + Netflix + Karaoke", price: 20000 }]
+        : tierPackages.map((item) => ({ name: "PlayStation", label: item.console.replace("PlayStation ", "PS"), price: item.price, packageId: item.id }));
+  const activeService =
+    serviceOptions.find((item) => item.name === service && (!item.packageId || item.packageId === selectedId)) ??
+    serviceOptions[0];
   const total = activeService.price * (duration ?? 0);
   const packageRooms = useMemo(
     () => (selected.tier === "Deluxe" ? roomOptions.filter((room) => room.tier === "Deluxe") : roomsForPackage(selectedId)),
@@ -1228,22 +1231,25 @@ export default function App() {
                           ))}
                         </select>
                       </label>
-                      <div className="service-chips console-chips">
-                        {packages
-                          .filter((item) => item.tier === selected.tier)
-                          .map((item) => (
-                            <button type="button" key={item.id} className={selectedId === item.id ? "selected" : ""} onClick={() => chooseConsole(item.console)}>
-                              {item.console.replace("PlayStation ", "PS")} <small>Rp{item.price.toLocaleString("id-ID")}/jam</small>
-                            </button>
-                          ))}
-                      </div>
                     </div>
                     <div>
                       <span className="form-label">02 · Paket layanan</span>
                       <div className="service-chips">
                         {serviceOptions.map((item) => (
-                          <button type="button" key={item.name} className={activeService.name === item.name ? "selected" : ""} onClick={() => { setService(item.name); if (selected.tier === "Deluxe" && item.name.includes("Karaoke")) setSelectedRoom("deluxe-ps3-1"); }}>
-                            {item.name.replaceAll("PlayStation", "PS")} <small>Rp{item.price.toLocaleString("id-ID")}/jam</small>
+                          <button
+                            type="button"
+                            key={item.label}
+                            className={activeService.label === item.label ? "selected" : ""}
+                            onClick={() => {
+                              setService(item.name);
+                              if (item.packageId && item.packageId !== selectedId) {
+                                setSelectedId(item.packageId);
+                                if (selected.tier !== "Deluxe") setSelectedRoom(roomsForPackage(item.packageId)[0]?.id ?? "");
+                              }
+                              if (selected.tier === "Deluxe" && item.name.includes("Karaoke")) setSelectedRoom("deluxe-ps3-1");
+                            }}
+                          >
+                            {item.label} <small>Rp{item.price.toLocaleString("id-ID")}/jam</small>
                           </button>
                         ))}
                       </div>
