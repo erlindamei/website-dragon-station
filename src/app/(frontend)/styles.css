@@ -5342,3 +5342,7 @@ a.contact-ref-item:hover { color: #fff; }
   background: linear-gradient(135deg, #d946ef, #a21caf 55%, #7c3aed);
   box-shadow: 0 0 22px rgba(217, 70, 239, 0.55);
 }
+
+/* Karaoke hanya Ruang Deluxe 1 (31 Des 2026) */
+.price-acc-body .price-note { grid-column: 1 / -1; margin-top: 4px; font-size: 12px; text-align: center; }
+.service-chips button:disabled { opacity: .38; cursor: not-allowed; }

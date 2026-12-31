@@ -20,10 +20,10 @@ export const roomOptions = [
   { id: 'regular-ps4-3', label: 'Reguler PS4 · 3', packageId: 'regular-ps4', tier: 'Reguler' },
   { id: 'extra-ps3-1', label: 'Extra PS3 · 1', packageId: 'extra-ps3', tier: 'Extra' },
   { id: 'extra-ps4-1', label: 'Extra PS4 · 1', packageId: 'extra-ps4', tier: 'Extra' },
-  { id: 'deluxe-ps3-1', label: 'Deluxe PS3 · 1', packageId: 'deluxe-ps3', tier: 'Deluxe' },
-  { id: 'deluxe-ps3-2', label: 'Deluxe PS3 · 2', packageId: 'deluxe-ps3', tier: 'Deluxe' },
-  { id: 'deluxe-ps4-1', label: 'Deluxe PS4 · 1', packageId: 'deluxe-ps4', tier: 'Deluxe' },
-  { id: 'deluxe-ps4-2', label: 'Deluxe PS4 · 2', packageId: 'deluxe-ps4', tier: 'Deluxe' },
+  { id: 'deluxe-ps3-1', label: 'Ruang Deluxe 1', packageId: 'deluxe-ps3', tier: 'Deluxe' },
+  { id: 'deluxe-ps3-2', label: 'Ruang Deluxe 2', packageId: 'deluxe-ps3', tier: 'Deluxe' },
+  { id: 'deluxe-ps4-1', label: 'Ruang Deluxe 3', packageId: 'deluxe-ps4', tier: 'Deluxe' },
+  { id: 'deluxe-ps4-2', label: 'Ruang Deluxe 4', packageId: 'deluxe-ps4', tier: 'Deluxe' },
   { id: 'suite-ps5-1', label: 'Suite PS5 · 1', packageId: 'suite-ps5', tier: 'Suite' },
 ] as const satisfies ReadonlyArray<{
   id: string
