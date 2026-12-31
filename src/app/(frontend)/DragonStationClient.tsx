@@ -1316,11 +1316,11 @@ export default function App() {
                     <div className="compact-schedule">
                       <label>
                         <span className="form-label">04 · Tanggal</span>
-                        <input className="text-input" type="text" placeholder="hh/bb/tttt" min={today} value={bookingDate} onFocus={(e) => { e.currentTarget.type = "date"; }} onBlur={(e) => { if (!e.currentTarget.value) e.currentTarget.type = "text"; }} onChange={(e) => setBookingDate(e.target.value)} required />
+                        <input className="text-input" type="text" placeholder="Pilih tanggal" min={today} value={bookingDate} onFocus={(e) => { e.currentTarget.type = "date"; }} onBlur={(e) => { if (!e.currentTarget.value) e.currentTarget.type = "text"; }} onChange={(e) => setBookingDate(e.target.value)} required />
                       </label>
                       <label>
                         <span className="form-label">Jam mulai</span>
-                        <input className="text-input" type="text" placeholder="jj:mm" value={bookingTime} onFocus={(e) => { e.currentTarget.type = "time"; }} onBlur={(e) => { if (!e.currentTarget.value) e.currentTarget.type = "text"; }} onChange={(e) => setBookingTime(e.target.value)} required />
+                        <input className="text-input" type="text" placeholder="Pilih jam mulai" value={bookingTime} onFocus={(e) => { e.currentTarget.type = "time"; }} onBlur={(e) => { if (!e.currentTarget.value) e.currentTarget.type = "text"; }} onChange={(e) => setBookingTime(e.target.value)} required />
                       </label>
                       <label>
                         <span className="form-label">Durasi</span>
