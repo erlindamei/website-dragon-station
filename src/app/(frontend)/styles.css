@@ -5357,3 +5357,6 @@ a.contact-ref-item:hover { color: #fff; }
 /* Placeholder form seragam (31 Des 2026) */
 .text-input::placeholder { color: #8d8796; font: inherit; }
 .compact-select.is-placeholder { color: #8d8796; }
+
+/* Blok menunggu verifikasi sama-sama menahan slot */
+.schedule-block.menunggu_verifikasi { border-color:#e879f9; color:#fff; background:linear-gradient(135deg,#d946ef,#a21caf 55%,#7c3aed); box-shadow:0 0 14px rgba(217,70,239,.45); }

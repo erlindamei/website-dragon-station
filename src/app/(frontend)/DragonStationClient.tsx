@@ -422,6 +422,7 @@ export default function App() {
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [bookingCode, setBookingCode] = useState("");
+  const [bookingStatus, setBookingStatus] = useState("");
   const [selectedRoom, setSelectedRoom] = useState("deluxe-ps4-1");
   const [service, setService] = useState("PlayStation");
   const [activeTier, setActiveTier] = useState<TierName>("Deluxe");
@@ -593,6 +594,7 @@ export default function App() {
       return;
     }
     setBookingCode(result.code);
+    setBookingStatus(result.status);
     setSubmitted(true);
     await refreshAvailability();
   };
@@ -1040,7 +1042,7 @@ export default function App() {
               <i className="available" /> Tersedia
             </span>
             <span>
-              <i className="occupied" /> Terisi / terkonfirmasi
+              <i className="occupied" /> Terisi / ditahan
             </span>
             <button type="button" onClick={() => openBooking()}>
               Pilih jadwal <Icon name="arrow" size={17} />
@@ -1389,8 +1391,10 @@ export default function App() {
                     {!bookingPending && <Icon name="arrow" />}
                   </button>
                   <p className="form-note">
-                    <Icon name="check" size={15} /> Slot langsung terkunci dan terkonfirmasi
-                    begitu reservasi terkirim. Tanpa DP, bayar di tempat.
+                    <Icon name="check" size={15} /> Setelah terkirim, reservasi berstatus
+                    Menunggu Verifikasi. Admin akan mengirim chat WhatsApp ke nomor yang kamu
+                    cantumkan; reservasi menjadi Terkonfirmasi setelah chat tersebut kamu terima.
+                    Tanpa DP, bayar di tempat.
                   </p>
                 </form>
               </>
@@ -1399,14 +1403,18 @@ export default function App() {
                 <span className="success-icon">
                   <Icon name="check" size={30} />
                 </span>
-                <h2>Reservasi terkonfirmasi</h2>
+                <h2>{bookingStatus === "menunggu_verifikasi" ? "Menunggu Verifikasi" : "Reservasi terkonfirmasi"}</h2>
                 <p className="success-code">{bookingCode}</p>
                 <p className="success-summary">
                   {name} · {roomOptions.find((room) => room.id === selectedRoom)?.label} · {activeService.name.replaceAll("PlayStation", "PS")}
                   <br />
                   {new Date(`${bookingDate}T00:00:00`).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" })} · {bookingTime} WIB · {duration} jam · <strong>Rp{total.toLocaleString("id-ID")}</strong>
                 </p>
-                <p className="success-note">Tunjukkan kode ini saat tiba. Bayar di tempat, tanpa DP.</p>
+                <p className="success-note">
+                  {bookingStatus === "menunggu_verifikasi"
+                    ? "Admin akan mengirim chat WhatsApp ke nomor yang kamu cantumkan. Reservasi menjadi Terkonfirmasi setelah chat tersebut kamu terima. Tunjukkan kode ini saat tiba. Bayar di tempat, tanpa DP."
+                    : "Tunjukkan kode ini saat tiba. Bayar di tempat, tanpa DP."}
+                </p>
                 <button
                   className="button button-primary submit-button"
                   onClick={() => setBookingOpen(false)}

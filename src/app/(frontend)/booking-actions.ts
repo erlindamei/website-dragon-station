@@ -8,7 +8,7 @@ export type PublicBooking = {
   room: string
   startAt: string
   endAt: string
-  status: 'terkonfirmasi' | 'checked_in'
+  status: 'menunggu_verifikasi' | 'terkonfirmasi' | 'checked_in'
 }
 
 export type CreateBookingInput = {
@@ -23,7 +23,7 @@ export type CreateBookingInput = {
 }
 
 export type BookingActionResult =
-  | { success: true; bookingId: string; code: string; estimatedTotal: number | null }
+  | { success: true; bookingId: string; code: string; estimatedTotal: number | null; status: string }
   | { success: false; field?: string; message: string }
 
 const datePattern = /^\d{4}-\d{2}-\d{2}$/
@@ -102,7 +102,7 @@ export async function getAvailability(date: string): Promise<PublicBooking[]> {
     room: row.room_id,
     startAt: row.starts_at,
     endAt: row.ends_at,
-    status: row.status === 'checked_in' ? 'checked_in' : 'terkonfirmasi',
+    status: row.status === 'checked_in' ? 'checked_in' : row.status === 'menunggu_verifikasi' ? 'menunggu_verifikasi' : 'terkonfirmasi',
   }))
 }
 
@@ -191,5 +191,6 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingA
     bookingId: String(row.id),
     code: String(row.code),
     estimatedTotal: row.estimated_total,
+    status: row.status,
   }
 }

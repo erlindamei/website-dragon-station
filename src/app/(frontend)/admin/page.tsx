@@ -23,6 +23,8 @@ type Reservation = {
 }
 
 const STATUS_LABEL: Record<string, string> = {
+  menunggu_verifikasi: "Menunggu Verifikasi",
+  gagal_verifikasi: "Gagal Verifikasi",
   terkonfirmasi: "Terkonfirmasi",
   checked_in: "Sedang main",
   completed: "Selesai",
@@ -141,12 +143,12 @@ export default function AdminPage() {
   const now = Date.now()
   const roomStatus = (roomId: string) => {
     const active = rows.find(
-      (r) => r.room_id === roomId && ["terkonfirmasi", "checked_in"].includes(r.status) &&
+      (r) => r.room_id === roomId && ["menunggu_verifikasi", "terkonfirmasi", "checked_in"].includes(r.status) &&
         new Date(r.starts_at).getTime() <= now && new Date(r.ends_at).getTime() > now,
     )
-    if (active) return active.status === "checked_in" ? "Terisi · Walk-in/Main" : "Terkonfirmasi"
+    if (active) return active.status === "checked_in" ? "Terisi · Walk-in/Main" : active.status === "menunggu_verifikasi" ? "Menunggu Verifikasi" : "Terkonfirmasi"
     const upcoming = rows.find(
-      (r) => r.room_id === roomId && r.status === "terkonfirmasi" && new Date(r.starts_at).getTime() > now,
+      (r) => r.room_id === roomId && ["menunggu_verifikasi", "terkonfirmasi"].includes(r.status) && new Date(r.starts_at).getTime() > now,
     )
     return upcoming ? `Reservasi ${fmt(upcoming.starts_at)}` : "Kosong"
   }
@@ -218,7 +220,7 @@ export default function AdminPage() {
 
   const visible =
     filter === "aktif"
-      ? rows.filter((r) => ["terkonfirmasi", "checked_in"].includes(r.status))
+      ? rows.filter((r) => ["menunggu_verifikasi", "terkonfirmasi", "checked_in"].includes(r.status))
       : rows
 
   const box: React.CSSProperties = {
@@ -361,6 +363,11 @@ export default function AdminPage() {
                     <small>{r.code} · {STATUS_LABEL[r.status] || r.status}{r.estimated_total != null && ` · Rp${r.estimated_total.toLocaleString("id-ID")}`} · <a href={`https://wa.me/62${r.phone.replace(/^0/, "")}`} target="_blank" rel="noreferrer">{r.phone}</a></small>
                   </div>
                   <div className="admin-actions">
+                    {r.status === "menunggu_verifikasi" && <>
+                      <a style={{ ...btn, textDecoration: "none", display: "inline-block" }} href={`https://wa.me/62${r.phone.replace(/^0/, "")}?text=${encodeURIComponent(`Halo ${r.customer_name}, terima kasih sudah reservasi di Dragon Station. Kode reservasi: ${r.code}. Bilik: ${roomOptions.find((x) => x.id === r.room_id)?.label ?? r.room_id}. Jadwal: ${fmt(r.starts_at)}–${fmt(r.ends_at)} WIB.${r.estimated_total != null ? ` Estimasi total Rp${r.estimated_total.toLocaleString("id-ID")}, bayar di lokasi tanpa DP.` : ""} Mohon tiba sebelum jadwal bermain dan tunjukkan kode reservasi saat tiba. Reservasi Anda menjadi Terkonfirmasi setelah chat ini Anda terima.`)}`} target="_blank" rel="noreferrer">Kirim WA Verifikasi</a>
+                      <button style={btn} onClick={() => setStatus(r.id, "terkonfirmasi")}>Chat Diterima · Konfirmasi</button>
+                      <button style={btn} onClick={() => setStatus(r.id, "gagal_verifikasi")}>Gagal Verifikasi</button>
+                    </>}
                     {r.status === "terkonfirmasi" && <>
                       <button style={btn} onClick={() => setStatus(r.id, "checked_in")}>Check-in</button>
                       <button style={btn} onClick={() => setStatus(r.id, "cancelled")}>Batalkan</button>
