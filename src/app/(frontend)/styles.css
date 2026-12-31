@@ -5347,3 +5347,6 @@ a.contact-ref-item:hover { color: #fff; }
 .price-acc-body .price-note { grid-column: 1 / -1; margin-top: 4px; font-size: 12px; text-align: center; }
 .service-chips button:disabled { opacity: .38; cursor: not-allowed; }
 .console-chips { margin-top: 10px; }
+
+/* Select samakan font/ukuran dengan text-input (31 Des 2026) */
+.compact-select { height: 44px; padding: 0 13px; border-radius: 9px; font-size: 11px; }
