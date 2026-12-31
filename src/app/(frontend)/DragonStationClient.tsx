@@ -429,6 +429,7 @@ export default function App() {
   const [mapOpen, setMapOpen] = useState(false);
   const [contactSent, setContactSent] = useState(false);
   const [availability, setAvailability] = useState<PublicBooking[]>([]);
+  const [bookingAvailability, setBookingAvailability] = useState<PublicBooking[]>([]);
   const [availabilityLoading, setAvailabilityLoading] = useState(true);
   const [bookingPending, setBookingPending] = useState(false);
   const [bookingError, setBookingError] = useState("");
@@ -463,7 +464,7 @@ export default function App() {
   const selectedStart = bookingDate && bookingTime ? new Date(`${bookingDate}T${bookingTime}:00+07:00`).getTime() : Number.NaN;
   const selectedEnd = selectedStart + (duration ?? 1) * 60 * 60 * 1000;
   const roomOccupiedAtSelection = (roomId: string) =>
-    availability.some(
+    bookingAvailability.some(
       (booking) =>
         booking.room === roomId &&
         new Date(booking.startAt).getTime() < selectedEnd &&
@@ -504,6 +505,23 @@ export default function App() {
       document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [refreshAvailability]);
+  useEffect(() => {
+    if (!bookingDate) {
+      setBookingAvailability([]);
+      return;
+    }
+    let cancelled = false;
+    const load = async () => {
+      const rows = await getAvailability(bookingDate);
+      if (!cancelled) setBookingAvailability(rows);
+    };
+    void load();
+    const interval = window.setInterval(() => void load(), 15000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+    };
+  }, [bookingDate]);
 
   const choosePackage = (id: string, roomId?: string) => {
     setSelectedId(id);
