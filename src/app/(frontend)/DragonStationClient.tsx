@@ -499,6 +499,23 @@ export default function App() {
     setBookingError("");
   };
 
+  const chooseTier = (tier: string) => {
+    const sameConsole = packages.find((item) => item.tier === tier && item.console === selected.console);
+    const first = packages.find((item) => item.tier === tier);
+    if (sameConsole ?? first) choosePackage((sameConsole ?? first)!.id);
+  };
+
+  const chooseConsole = (consoleName: string) => {
+    const next = packages.find((item) => item.tier === selected.tier && item.console === consoleName);
+    if (!next || next.id === selectedId) return;
+    setSelectedId(next.id);
+    if (selected.tier !== "Deluxe") {
+      setService("PlayStation");
+      setSelectedRoom(roomsForPackage(next.id)[0]?.id ?? "");
+    }
+    setBookingError("");
+  };
+
   const openBooking = (id?: string) => {
     if (id) choosePackage(id);
     setBookingOpen(true);
@@ -1200,16 +1217,30 @@ export default function App() {
                 </div>
                 <form onSubmit={submitBooking}>
                   <div className="form-section compact-booking">
-                    <label>
-                      <span className="form-label">01 · Kelas &amp; unit</span>
-                      <select className="compact-select" value={selectedId} onChange={(e) => choosePackage(e.target.value)} aria-label="Kelas dan unit">
-                        {packages.map((item) => (
-                          <option value={item.id} key={item.id}>
-                            {item.tier} · {item.console.replace("PlayStation ", "PS")} — Rp{item.price.toLocaleString("id-ID")}/jam
-                          </option>
-                        ))}
-                      </select>
-                    </label>
+                    <div>
+                      <label>
+                        <span className="form-label">01 · Kelas ruangan</span>
+                        <select className="compact-select" value={selected.tier} onChange={(e) => chooseTier(e.target.value)} aria-label="Kelas ruangan">
+                          {["Reguler", "Extra", "Deluxe", "Suite"].map((tier) => {
+                            const cheapest = Math.min(...packages.filter((item) => item.tier === tier).map((item) => item.price));
+                            return (
+                              <option value={tier} key={tier}>
+                                {tier} — mulai Rp{cheapest.toLocaleString("id-ID")}/jam
+                              </option>
+                            );
+                          })}
+                        </select>
+                      </label>
+                      <div className="service-chips console-chips">
+                        {packages
+                          .filter((item) => item.tier === selected.tier)
+                          .map((item) => (
+                            <button type="button" key={item.id} className={selectedId === item.id ? "selected" : ""} onClick={() => chooseConsole(item.console)}>
+                              {item.console.replace("PlayStation ", "PS")} <small>Rp{item.price.toLocaleString("id-ID")}/jam</small>
+                            </button>
+                          ))}
+                      </div>
+                    </div>
                     <div>
                       <span className="form-label">02 · Paket layanan</span>
                       <div className="service-chips">
