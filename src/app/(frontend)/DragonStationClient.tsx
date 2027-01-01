@@ -891,10 +891,6 @@ export default function App() {
                 <em>Mainmu.</em>
               </h2>
             </div>
-            <p>
-              Dari sesi santai yang hemat sampai Suite serba lengkap, setiap bilik dirancang agar
-              kamu betah lebih lama.
-            </p>
           </div>
           <div className="tier-grid">
             {tierDescriptions.map((tier, index) => (
@@ -952,10 +948,6 @@ export default function App() {
               <h2>
                 Fasilitas untuk <em>Main Maksimal.</em>
               </h2>
-              <p>
-                Main fokus, istirahat nyaman. Kami menyiapkan ruang bersih dan fasilitas lengkap
-                untuk sesi singkat maupun maraton.
-              </p>
               <div className="facility-list">
                 {[
                   ["gamepad", "Pilihan Game Beragam", "Berbagai game untuk menemani keseruanmu."],
@@ -997,10 +989,6 @@ export default function App() {
               <span className="live-badge">
                 <i /> Live
               </span>
-              <p>
-                Jadwal diperbarui otomatis setiap 15 detik. Blok berwarna menandakan bilik sudah
-                terisi.
-              </p>
             </div>
           </div>
 
@@ -1273,9 +1261,6 @@ export default function App() {
                 <br />
                 <em>Pesan Arenamu!</em>
               </h2>
-              <p>
-                Pilih waktu, tentukan ruangan, dan amankan sesi bermainmu dalam beberapa langkah.
-              </p>
             </div>
             <div className="cta-side">
               <button className="button button-primary button-large" onClick={() => openBooking()}>
