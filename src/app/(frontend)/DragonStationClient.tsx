@@ -771,7 +771,7 @@ export default function App() {
               <span className="h1-cyan">YOUR ARENA.</span>
             </h1>
             <p>
-              Main PlayStation, nonton Netflix, dan karaoke — semua hiburan favoritmu ada di Dragon Station.
+              Main PlayStation, nonton Netflix, dan Karaoke — semua hiburan favoritmu ada di Dragon Station.
             </p>
             <div className="hero-actions">
               <button className="button button-primary button-large" onClick={() => openBooking()}>
