@@ -424,6 +424,7 @@ export default function App() {
   const [time, setTime] = useState("19:00");
   const [bookingDate, setBookingDate] = useState(today);
   const [bookingTime, setBookingTime] = useState("");
+  const [timePickerOpen, setTimePickerOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -1520,15 +1521,36 @@ export default function App() {
                       </label>
                       <label>
                         <span className="form-label">Jam mulai</span>
-                        <select className={`compact-select${bookingTime ? "" : " is-placeholder"}`} value={bookingTime} onChange={(e) => setBookingTime(e.target.value)} aria-label="Jam mulai" required>
-                          <option value="" disabled>Pilih jam</option>
-                          {Array.from({ length: 96 }, (_, index) => {
-                            const hour = String(Math.floor(index / 4)).padStart(2, "0");
-                            const minute = String((index % 4) * 15).padStart(2, "0");
-                            const value = `${hour}:${minute}`;
-                            return <option value={value} key={value}>{hour}.{minute}</option>;
-                          })}
-                        </select>
+<div className="time-picker">
+                          <button type="button" className={`compact-select time-picker-button${bookingTime ? "" : " is-placeholder"}`} onClick={() => setTimePickerOpen((open) => !open)} aria-label="Jam mulai">
+                            {bookingTime ? bookingTime.replace(":", ".") : "Pilih jam"}
+                          </button>
+                          {timePickerOpen && (
+                            <div className="time-picker-panel">
+                              <div className="time-picker-column" aria-label="Jam">
+                                {Array.from({ length: 24 }, (_, hour) => {
+                                  const value = String(hour).padStart(2, "0");
+                                  const active = bookingTime.startsWith(`${value}:`);
+                                  return (
+                                    <button type="button" key={value} className={active ? "active" : ""} onClick={() => setBookingTime(`${value}:${bookingTime.slice(3) || "00"}`)}>
+                                      {value}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                              <div className="time-picker-column" aria-label="Menit">
+                                {["00", "15", "30", "45"].map((minute) => {
+                                  const active = bookingTime.endsWith(`:${minute}`);
+                                  return (
+                                    <button type="button" key={minute} className={active ? "active" : ""} onClick={() => { setBookingTime(`${bookingTime.slice(0, 2) || "19"}:${minute}`); setTimePickerOpen(false); }}>
+                                      {minute}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       </label>
                       <label>
                         <span className="form-label">Durasi</span>
