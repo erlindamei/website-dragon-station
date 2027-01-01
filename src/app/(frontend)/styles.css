@@ -5487,3 +5487,4 @@ a.contact-ref-item:hover { color: #fff; }
 
 /* Nama bilik di jadwal sedikit lebih besar */
 .schedule-room strong { font-size: 15.5px; }
+.schedule-room strong { font-size: 14px; }
