@@ -416,6 +416,7 @@ export default function App() {
     window.localStorage.setItem("ds-theme", theme);
   }, [theme]);
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [bookingInfoOpen, setBookingInfoOpen] = useState(false);
   const [selectedId, setSelectedId] = useState("deluxe-ps4");
   const [duration, setDuration] = useState<number | null>(null);
   const [date, setDate] = useState(today);
@@ -607,7 +608,7 @@ export default function App() {
 
   const openBooking = (id?: string) => {
     if (id) choosePackage(id);
-    setBookingOpen(true);
+    setBookingInfoOpen(true);
     setSubmitted(false);
     setBookingError("");
     setMobileOpen(false);
@@ -670,7 +671,7 @@ export default function App() {
   const selectRoomFromSchedule = (roomId: string, packageId: string) => {
     choosePackage(packageId, roomId);
     setActiveTier((roomOptions.find((room) => room.id === roomId)?.tier ?? "Reguler") as TierName);
-    setBookingOpen(true);
+    setBookingInfoOpen(true);
     setSubmitted(false);
   };
 
@@ -1328,6 +1329,30 @@ export default function App() {
           <span>Play. Chill. Repeat.</span>
         </div>
       </footer>
+
+      {bookingInfoOpen && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setBookingInfoOpen(false)}>
+          <div className="booking-modal booking-info-modal" role="dialog" aria-modal="true" aria-labelledby="booking-info-title">
+            <button className="modal-close" onClick={() => setBookingInfoOpen(false)} aria-label="Tutup informasi booking">
+              <Icon name="x" />
+            </button>
+            <h2 id="booking-info-title"><span className="booking-info-icon">i</span> INFORMASI BOOKING</h2>
+            <ul className="booking-info-list">
+              <li>✓ Pastikan <strong>tanggal dan unit</strong> telah sesuai.</li>
+              <li>✓ Masukkan <strong>nomor WhatsApp aktif</strong>. Admin akan mengirim chat verifikasi via WA.</li>
+              <li>✓ Pesanan berstatus <strong>Menunggu Verifikasi</strong> hingga chat WhatsApp dari admin kamu terima.</li>
+              <li>💳 <strong>Pembayaran:</strong> Bayar di tempat (Pay on Arrival), tanpa DP.</li>
+              <li>
+                <strong>Bantuan operasional:</strong>
+                <span>Butuh bantuan? Hubungi <a href="https://wa.me/6282231119965?text=Halo%20Dragon%20Station%2C%20saya%20butuh%20bantuan%20reservasi." target="_blank" rel="noreferrer">WhatsApp Admin</a> — admin juga akan menghubungimu melalui WhatsApp.</span>
+              </li>
+            </ul>
+            <button className="button button-primary submit-button" onClick={() => { setBookingInfoOpen(false); setBookingOpen(true); setSubmitted(false); setBookingError(""); setMobileOpen(false); }}>
+              SAYA MENGERTI
+            </button>
+          </div>
+        </div>
+      )}
 
       {orderOpen && (
         <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setOrderOpen(false)}>

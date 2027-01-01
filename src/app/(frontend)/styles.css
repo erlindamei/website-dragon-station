@@ -5388,3 +5388,13 @@ a.contact-ref-item:hover { color: #fff; }
   background-size: 180% 100%;
   background-position: 0% 50%;
 }
+
+/* Informasi booking sebelum form reservasi */
+.booking-info-modal { max-width: 520px; }
+.booking-info-modal h2 { display: flex; align-items: center; gap: 12px; letter-spacing: .04em; }
+.booking-info-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: #2f7bff; color: #fff; font-size: 17px; font-weight: 800; font-style: italic; }
+.booking-info-list { list-style: none; margin: 20px 0 24px; padding: 0; display: flex; flex-direction: column; gap: 16px; color: #d8d3e3; line-height: 1.55; }
+.booking-info-list strong { color: #fff; }
+.booking-info-list li:last-child { display: flex; flex-direction: column; gap: 4px; }
+.booking-info-list li:last-child span { color: var(--muted); }
+.booking-info-list a { color: var(--cyan); }
