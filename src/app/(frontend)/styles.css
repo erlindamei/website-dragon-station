@@ -5440,3 +5440,6 @@ a.contact-ref-item:hover { color: #fff; }
   .hero-reel-play { width: 48px; height: 48px; }
   .hero-reel-label { font-size: 10px; bottom: 16px; }
 }
+
+/* Judul Fasilitas Main Maksimal lebih kecil */
+.facility-title-small { font-size: clamp(28px, 3.2vw, 44px) !important; }

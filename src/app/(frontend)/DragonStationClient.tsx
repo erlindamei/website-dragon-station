@@ -945,8 +945,8 @@ export default function App() {
             </div>
             <div className="facility-content">
               <span className="section-kicker">Gaming Facilities</span>
-              <h2>
-                Fasilitas untuk <em>Main Maksimal.</em>
+              <h2 className="facility-title-small">
+                Fasilitas <em>Main Maksimal.</em>
               </h2>
               <div className="facility-list">
                 {[
