@@ -5409,3 +5409,6 @@ a.contact-ref-item:hover { color: #fff; }
 }
 .availability-legend i.pending { background: linear-gradient(115deg, #b45309, #f59e0b 55%, #facc15); }
 .availability-legend i.occupied { background: linear-gradient(115deg, #8f18d8, #c027f2 48%, #0fb9c9); }
+
+/* Tulisan Reservasi di tombol navbar lebih besar */
+.nav-cta { font-size: 17px; font-weight: 700; }
