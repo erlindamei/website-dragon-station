@@ -1476,7 +1476,9 @@ export default function App() {
                                 setSelectedId(item.packageId);
                                 if (selected.tier !== "Deluxe") setSelectedRoom(roomsForPackage(item.packageId)[0]?.id ?? "");
                               }
+                              if (selected.tier === "Deluxe" && !item.packageId) setSelectedId("deluxe-ps3");
                               if (selected.tier === "Deluxe" && item.name.includes("Karaoke")) setSelectedRoom("deluxe-ps3-1");
+                              setBookingError("");
                             }}
                           >
                             {item.label} <small>Rp{item.price.toLocaleString("id-ID")}/jam</small>
