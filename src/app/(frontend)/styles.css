@@ -5511,3 +5511,7 @@ a.contact-ref-item:hover { color: #fff; }
 .time-picker-column button.active { background: #8ec5ff; color: #111; font-weight: 700; }
 .booking-summary strong { font-size: 18px; }
 .schedule-axis > div span { font-size: 10px; }
+
+/* Jadwal lebih lebar agar jarak antar jam lega, scroll ke samping */
+.schedule-scroll { min-width: 1800px; }
+@media (max-width: 760px) { .schedule-scroll { min-width: 1500px; } }
