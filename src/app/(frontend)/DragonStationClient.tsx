@@ -771,8 +771,7 @@ export default function App() {
               <span className="h1-cyan">YOUR ARENA.</span>
             </h1>
             <p>
-              Bukan sekadar bermain. Rasakan pengalaman gaming tanpa batas bersama Dragon
-              Station.
+              Dragon Station bukan hanya tempat main PlayStation — nikmati juga hiburan Netflix dan karaoke dalam satu arena.
             </p>
             <div className="hero-actions">
               <button className="button button-primary button-large" onClick={() => openBooking()}>
