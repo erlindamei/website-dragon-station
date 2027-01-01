@@ -5379,3 +5379,12 @@ a.contact-ref-item:hover { color: #fff; }
 @media (max-width: 640px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
 .qris-box { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px dashed #3a3348; border-radius: 12px; text-align: center; color: var(--muted); }
 .qris-box strong { color: #fff; }
+
+/* Kotak terisi sama persis gradien tombol Reservasi */
+.schedule-block.terkonfirmasi,
+.schedule-block.checked_in,
+.schedule-block.menunggu_verifikasi {
+  background: linear-gradient(115deg, #8f18d8, #c027f2 48%, #0fb9c9);
+  background-size: 180% 100%;
+  background-position: 0% 50%;
+}
