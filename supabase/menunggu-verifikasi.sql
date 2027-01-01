@@ -28,10 +28,10 @@ $$;
 revoke all on function public.get_availability(date) from public;
 grant execute on function public.get_availability(date) to anon, authenticated;
 
-update public.rooms set label = 'Ruang Deluxe 1' where id = 'deluxe-ps3-1';
-update public.rooms set label = 'Ruang Deluxe 2' where id = 'deluxe-ps3-2';
-update public.rooms set label = 'Ruang Deluxe 3' where id = 'deluxe-ps4-1';
-update public.rooms set label = 'Ruang Deluxe 4' where id = 'deluxe-ps4-2';
+update public.rooms set label = 'Deluxe 1' where id = 'deluxe-ps3-1';
+update public.rooms set label = 'Deluxe 2' where id = 'deluxe-ps3-2';
+update public.rooms set label = 'Deluxe 3' where id = 'deluxe-ps4-1';
+update public.rooms set label = 'Deluxe 4' where id = 'deluxe-ps4-2';
 
 create or replace function public.create_reservation(
   p_customer_name text,
@@ -156,3 +156,14 @@ grant execute on function public.create_reservation(text, text, text, text, time
 -- Batas booking 7 hari ke depan (keputusan Erlinda, 2 Jan 2027).
 insert into public.settings (key, value) values ('max_advance_days', '7')
 on conflict (key) do update set value = '7';
+
+-- Nama bilik: Reguler 1-6, Extra 1-2, Deluxe 1-4, Suite (2 Jan 2027).
+update public.rooms set label = 'Reguler 1' where id = 'regular-ps3-1';
+update public.rooms set label = 'Reguler 2' where id = 'regular-ps3-2';
+update public.rooms set label = 'Reguler 3' where id = 'regular-ps3-3';
+update public.rooms set label = 'Reguler 4' where id = 'regular-ps4-1';
+update public.rooms set label = 'Reguler 5' where id = 'regular-ps4-2';
+update public.rooms set label = 'Reguler 6' where id = 'regular-ps4-3';
+update public.rooms set label = 'Extra 1' where id = 'extra-ps3-1';
+update public.rooms set label = 'Extra 2' where id = 'extra-ps4-1';
+update public.rooms set label = 'Suite' where id = 'suite-ps5-1';

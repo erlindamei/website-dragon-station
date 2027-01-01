@@ -128,9 +128,8 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingA
   if (!/^(?:\+62|62|0)8\d{7,12}$/.test(phone)) {
     return { success: false, field: 'phone', message: 'Masukkan nomor WhatsApp Indonesia yang valid.' }
   }
-  const deluxeCrossPackage =
-    selectedPackage?.tier === 'Deluxe' && room?.tier === 'Deluxe'
-  if (!selectedPackage || !room || (room.packageId !== packageId && !deluxeCrossPackage)) {
+  const sameTier = selectedPackage?.tier === room?.tier
+  if (!selectedPackage || !room || !sameTier) {
     return { success: false, field: 'room', message: 'Pilih bilik yang sesuai dengan paket.' }
   }
   if (
@@ -142,7 +141,7 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingA
     return {
       success: false,
       field: 'room',
-      message: 'Karaoke hanya tersedia di Ruang Deluxe 1. Pilih ruang tersebut ya.',
+      message: 'Karaoke hanya tersedia di Deluxe 1. Pilih bilik tersebut ya.',
     }
   }
   if (!datePattern.test(input.date) || !timePattern.test(input.time)) {

@@ -465,10 +465,16 @@ export default function App() {
       ? [
           ...tierPackages.map((item) => ({ name: "PlayStation", label: item.console.replace("PlayStation ", "PS"), price: item.price, packageId: item.id })),
           { name: "Netflix", label: "Netflix", price: 10000 },
-          { name: "Karaoke", label: "Karaoke", price: 15000 },
-          { name: "Netflix + Karaoke", label: "Netflix + Karaoke", price: 15000 },
+          ...(selectedRoom === "deluxe-ps3-1"
+            ? [
+                { name: "Karaoke", label: "Karaoke", price: 15000 },
+                { name: "Netflix + Karaoke", label: "Netflix + Karaoke", price: 15000 },
+              ]
+            : []),
           ...tierPackages.map((item) => ({ name: "PlayStation + Netflix", label: `${item.console.replace("PlayStation ", "PS")} + Netflix`, price: item.price, packageId: item.id })),
-          { name: "PlayStation + Netflix + Karaoke", label: "PS + Netflix + Karaoke", price: 15000 },
+          ...(selectedRoom === "deluxe-ps3-1"
+            ? [{ name: "PlayStation + Netflix + Karaoke", label: "PS + Netflix + Karaoke", price: 15000 }]
+            : []),
         ]
       : selected.tier === "Suite"
         ? [{ name: "PlayStation + Netflix + Karaoke", label: "PS5 + Netflix + Karaoke", price: 20000 }]
@@ -478,8 +484,8 @@ export default function App() {
     serviceOptions[0];
   const total = activeService.price * (duration ?? 0);
   const packageRooms = useMemo(
-    () => (selected.tier === "Deluxe" ? roomOptions.filter((room) => room.tier === "Deluxe") : roomsForPackage(selectedId)),
-    [selectedId, selected.tier],
+    () => roomOptions.filter((room) => room.tier === selected.tier),
+    [selected.tier],
   );
   const karaokeSelected = selected.tier === "Deluxe" && activeService.name.includes("Karaoke");
   const selectedStart = bookingDate && bookingTime ? new Date(`${bookingDate}T${bookingTime}:00+07:00`).getTime() : Number.NaN;
@@ -1154,7 +1160,7 @@ export default function App() {
                           </div>
                         ))}
                       {tier.name === "Deluxe" && (
-                        <p className="price-note">Semua ruang Deluxe bisa PS3, PS4 &amp; Netflix. Karaoke hanya tersedia di Ruang Deluxe 1.</p>
+                        <p className="price-note">Semua ruang Deluxe bisa PS3, PS4 &amp; Netflix. Karaoke hanya tersedia di Deluxe 1.</p>
                       )}
                     </div>
                   )}
@@ -1468,7 +1474,21 @@ export default function App() {
                       </label>
                     </div>
                     <div>
-                      <span className="form-label">02 · Paket layanan</span>
+                      <span className="form-label">02 · Bilik</span>
+                      <div className="service-chips">
+                        {packageRooms.map((room) => {
+                          const occupied = roomOccupiedAtSelection(room.id);
+                          const noKaraoke = false;
+                          return (
+                            <button type="button" key={room.id} disabled={occupied || noKaraoke} className={selectedRoom === room.id && !occupied ? "selected" : ""} onClick={() => { setSelectedRoom(room.id); if (room.id !== "deluxe-ps3-1" && service.includes("Karaoke")) setService("PlayStation"); setBookingError(""); }}>
+                              {room.label}{room.id === "deluxe-ps3-1" ? " · Karaoke" : ""} <small>{noKaraoke ? "tanpa karaoke" : occupied ? "terisi di jam ini" : "kosong"}</small>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div>
+                      <span className="form-label">03 · Paket layanan</span>
                       <div className="service-chips">
                         {serviceOptions.map((item) => (
                           <button
@@ -1490,22 +1510,8 @@ export default function App() {
                           </button>
                         ))}
                       </div>
-                      {selected.tier === "Deluxe" && <small className="compact-note">Semua ruang Deluxe bisa PS3, PS4 &amp; Netflix. Karaoke hanya tersedia di Ruang Deluxe 1.</small>}
-                      {selected.tier !== "Deluxe" && selected.tier !== "Suite" && <small className="compact-note">Netflix tersedia di Deluxe dan Suite. Karaoke hanya di Ruang Deluxe 1 dan Suite.</small>}
-                    </div>
-                    <div>
-                      <span className="form-label">03 · Bilik</span>
-                      <div className="service-chips">
-                        {packageRooms.map((room) => {
-                          const occupied = roomOccupiedAtSelection(room.id);
-                          const noKaraoke = karaokeSelected && room.id !== "deluxe-ps3-1";
-                          return (
-                            <button type="button" key={room.id} disabled={occupied || noKaraoke} className={selectedRoom === room.id && !occupied ? "selected" : ""} onClick={() => { setSelectedRoom(room.id); setBookingError(""); }}>
-                              {room.label}{room.id === "deluxe-ps3-1" ? " · Karaoke" : ""} <small>{noKaraoke ? "tanpa karaoke" : occupied ? "terisi di jam ini" : "kosong"}</small>
-                            </button>
-                          );
-                        })}
-                      </div>
+                      {selected.tier === "Deluxe" && <small className="compact-note">Semua ruang Deluxe bisa PS3, PS4 &amp; Netflix. Karaoke hanya tersedia di Deluxe 1.</small>}
+                      {selected.tier !== "Deluxe" && selected.tier !== "Suite" && <small className="compact-note">Netflix tersedia di Deluxe dan Suite. Karaoke hanya di Deluxe 1 dan Suite.</small>}
                     </div>
                     <div className="compact-schedule">
                       <label>
