@@ -5477,3 +5477,10 @@ a.contact-ref-item:hover { color: #fff; }
   .marquee { padding: 16px 0; }
   .marquee-track { font-size: 15px; gap: 34px; }
 }
+
+/* HP: kotak statistik tidak kepanjangan */
+@media (max-width: 760px) {
+  .hero-stats { height: 84px; }
+  .hero-stats strong { font-size: 21px; }
+  .hero-stats span { font-size: 8.5px; }
+}
