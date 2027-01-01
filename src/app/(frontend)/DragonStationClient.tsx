@@ -1520,7 +1520,15 @@ export default function App() {
                       </label>
                       <label>
                         <span className="form-label">Jam mulai</span>
-                        <input className="text-input" type="time" step={900} value={bookingTime} onChange={(e) => setBookingTime(e.target.value)} required />
+                        <select className={`compact-select${bookingTime ? "" : " is-placeholder"}`} value={bookingTime} onChange={(e) => setBookingTime(e.target.value)} aria-label="Jam mulai" required>
+                          <option value="" disabled>Pilih jam</option>
+                          {Array.from({ length: 96 }, (_, index) => {
+                            const hour = String(Math.floor(index / 4)).padStart(2, "0");
+                            const minute = String((index % 4) * 15).padStart(2, "0");
+                            const value = `${hour}:${minute}`;
+                            return <option value={value} key={value}>{hour}.{minute}</option>;
+                          })}
+                        </select>
                       </label>
                       <label>
                         <span className="form-label">Durasi</span>
