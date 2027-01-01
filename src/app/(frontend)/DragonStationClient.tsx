@@ -1532,7 +1532,7 @@ export default function App() {
                                   const value = String(hour).padStart(2, "0");
                                   const active = bookingTime.startsWith(`${value}:`);
                                   return (
-                                    <button type="button" key={value} className={active ? "active" : ""} onClick={() => setBookingTime(`${value}:${bookingTime.slice(3) || "00"}`)}>
+                                    <button type="button" key={value} className={active ? "active" : ""} onClick={() => { setBookingTime(`${value}:${bookingTime.slice(3) || "00"}`); if (bookingTime.slice(3)) setTimePickerOpen(false); }}>
                                       {value}
                                     </button>
                                   );
