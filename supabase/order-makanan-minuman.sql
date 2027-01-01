@@ -29,11 +29,17 @@ create table if not exists public.food_orders (
   items jsonb not null,
   note text,
   total integer not null check (total >= 0),
+  payment_method text not null default 'cash' check (payment_method in ('qris', 'cash')),
+  payment_status text not null default 'belum_bayar'
+    check (payment_status in ('belum_bayar', 'menunggu_konfirmasi', 'lunas')),
   status text not null default 'menunggu'
     check (status in ('menunggu', 'disiapkan', 'diantar', 'selesai', 'dibatalkan')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.food_orders add column if not exists payment_method text not null default 'cash';
+alter table public.food_orders add column if not exists payment_status text not null default 'belum_bayar';
 
 alter table public.menu_items enable row level security;
 alter table public.food_orders enable row level security;
@@ -58,7 +64,8 @@ create or replace function public.create_food_order(
   p_customer_name text,
   p_phone text,
   p_items jsonb,
-  p_note text default null
+  p_note text default null,
+  p_payment_method text default 'cash'
 )
 returns table (id uuid, code text, total integer, status text)
 language plpgsql security definer set search_path = public as $$
@@ -104,15 +111,21 @@ begin
 
   v_code := 'ORD-' || to_char(now() at time zone 'Asia/Jakarta', 'YYYYMMDD')
             || '-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 6));
-  insert into public.food_orders (code, room_id, customer_name, phone, items, note, total)
+  if coalesce(p_payment_method, 'cash') not in ('qris', 'cash') then
+    raise exception 'Metode pembayaran tidak valid.';
+  end if;
+  insert into public.food_orders (code, room_id, customer_name, phone, items, note, total, payment_method, payment_status)
   values (v_code, p_room_id, v_name, v_phone, v_items,
-          nullif(btrim(coalesce(p_note, '')), ''), v_total)
+          nullif(btrim(coalesce(p_note, '')), ''), v_total,
+          coalesce(p_payment_method, 'cash'),
+          case when p_payment_method = 'qris' then 'menunggu_konfirmasi' else 'belum_bayar' end)
   returning food_orders.id into v_id;
   return query select v_id, v_code, v_total, 'menunggu'::text;
 end;
 $$;
-revoke all on function public.create_food_order(text, text, text, jsonb, text) from public;
-grant execute on function public.create_food_order(text, text, text, jsonb, text) to anon, authenticated;
+drop function if exists public.create_food_order(text, text, text, jsonb, text);
+revoke all on function public.create_food_order(text, text, text, jsonb, text, text) from public;
+grant execute on function public.create_food_order(text, text, text, jsonb, text, text) to anon, authenticated;
 
 create or replace function public.get_food_order_status(p_code text)
 returns table (code text, status text, total integer)

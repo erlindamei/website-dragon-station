@@ -197,6 +197,17 @@ export default function AdminPage() {
     loadOrders()
   }
 
+  async function setPaymentStatus(id: string) {
+    if (!token) return
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/food_orders?id=eq.${id}`, {
+      method: "PATCH",
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ payment_status: "lunas", updated_at: new Date().toISOString() }),
+    })
+    if (!res.ok) { setError(`Gagal mengubah status pembayaran (${res.status}).`); return }
+    loadOrders()
+  }
+
   async function toggleMenuItem(item: any) {
     if (!token) return
     const res = await fetch(`${SUPABASE_URL}/rest/v1/menu_items?id=eq.${item.id}`, {
@@ -493,13 +504,14 @@ export default function AdminPage() {
                   <div>
                     <strong>{roomOptions.find((x) => x.id === o.room_id)?.label ?? o.room_id} · {o.customer_name}</strong>
                     <span>{(o.items as any[]).map((i) => `${i.name} × ${i.qty}`).join(", ")}{o.note ? ` · Catatan: ${o.note}` : ""}</span>
-                    <small>{o.code} · {fmt(o.created_at)} WIB · Rp{Number(o.total).toLocaleString("id-ID")} · {{ menunggu: "Menunggu", disiapkan: "Disiapkan", diantar: "Diantar", selesai: "Selesai", dibatalkan: "Dibatalkan" }[o.status as string] ?? o.status}</small>
+                    <small>{o.code} · {fmt(o.created_at)} WIB · Rp{Number(o.total).toLocaleString("id-ID")} · {{ menunggu: "Menunggu", disiapkan: "Disiapkan", diantar: "Diantar", selesai: "Selesai", dibatalkan: "Dibatalkan" }[o.status as string] ?? o.status} · {o.payment_method === "qris" ? "QRIS" : "Cash"} · {{ belum_bayar: "Belum bayar", menunggu_konfirmasi: "Menunggu konfirmasi pembayaran", lunas: "Lunas" }[o.payment_status as string] ?? o.payment_status}</small>
                   </div>
                   <div className="admin-actions">
                     {o.status === "menunggu" && <button style={btn} onClick={() => setOrderStatus(o.id, "disiapkan")}>Terima &amp; Siapkan</button>}
                     {o.status === "disiapkan" && <button style={btn} onClick={() => setOrderStatus(o.id, "diantar")}>Antar ke Bilik</button>}
                     {o.status === "diantar" && <button style={btn} onClick={() => setOrderStatus(o.id, "selesai")}>Selesai</button>}
                     {["menunggu", "disiapkan"].includes(o.status) && <button style={btn} onClick={() => setOrderStatus(o.id, "dibatalkan")}>Batalkan</button>}
+                    {o.payment_status !== "lunas" && o.status !== "dibatalkan" && <button style={btn} onClick={() => setPaymentStatus(o.id)}>Pembayaran Diterima</button>}
                   </div>
                 </article>
               ))}
@@ -518,7 +530,7 @@ export default function AdminPage() {
                 </article>
               ))}
             </div>
-            <p className="admin-muted">Total pesanan dibayar customer sekalian dengan tagihan bilik di akhir.</p>
+            <p className="admin-muted">Pembayaran QRIS diperiksa admin lalu ditandai Pembayaran Diterima; cash dibayar customer saat pesanan diterima.</p>
           </>
         )}
       </section>

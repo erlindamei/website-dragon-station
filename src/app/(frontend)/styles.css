@@ -5377,3 +5377,5 @@ a.contact-ref-item:hover { color: #fff; }
 .order-summary p { display: flex; justify-content: space-between; margin: 6px 0; color: var(--muted); }
 .order-summary .order-total { border-top: 1px solid #3a3348; padding-top: 8px; color: #fff; }
 @media (max-width: 640px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+.qris-box { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px dashed #3a3348; border-radius: 12px; text-align: center; color: var(--muted); }
+.qris-box strong { color: #fff; }

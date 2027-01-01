@@ -434,6 +434,7 @@ export default function App() {
   const [orderName, setOrderName] = useState("");
   const [orderPhone, setOrderPhone] = useState("");
   const [orderNote, setOrderNote] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<"qris" | "cash">("qris");
   const [orderPending, setOrderPending] = useState(false);
   const [orderError, setOrderError] = useState("");
   const [orderCode, setOrderCode] = useState("");
@@ -529,6 +530,7 @@ export default function App() {
         .filter(([, qty]) => qty > 0)
         .map(([id, qty]) => ({ id, qty })),
       note: orderNote,
+      paymentMethod,
     });
     setOrderPending(false);
     if (!result.success) {
@@ -1177,7 +1179,7 @@ export default function App() {
             </h2>
             <p className="menu-intro">
               Lagi asyik main dan lapar? Pesan langsung dari bilikmu, kami antar ke ruangan.
-              Bayar sekalian dengan tagihan bilik di akhir.
+              Bayar lewat QRIS atau cash saat pesanan diterima.
             </p>
           </div>
           {menuItems.length === 0 ? (
@@ -1340,7 +1342,7 @@ export default function App() {
                   <div>
                     <span>Order makanan &amp; minuman</span>
                     <h2 id="order-title">Diantar ke bilikmu.</h2>
-                    <p>Bayar sekalian dengan tagihan bilik di akhir.</p>
+                    <p>Bayar lewat QRIS sekarang, atau cash saat pesanan diterima.</p>
                   </div>
                 </div>
                 <form onSubmit={submitFoodOrder}>
@@ -1374,9 +1376,24 @@ export default function App() {
                       <input className="text-input" placeholder="Mis. tidak pedas, es sedikit" value={orderNote} onChange={(e) => setOrderNote(e.target.value)} />
                     </label>
                   </div>
+                  <div className="form-section compact-booking">
+                    <span className="form-label">Pembayaran</span>
+                    <div className="service-chips">
+                      <button type="button" className={paymentMethod === "qris" ? "selected" : ""} onClick={() => setPaymentMethod("qris")}>QRIS <small>bayar sekarang</small></button>
+                      <button type="button" className={paymentMethod === "cash" ? "selected" : ""} onClick={() => setPaymentMethod("cash")}>Cash <small>saat pesanan diterima</small></button>
+                    </div>
+                    {paymentMethod === "qris" ? (
+                      <div className="qris-box">
+                        <strong>Scan QRIS Dragon Station</strong>
+                        <span>Gambar QRIS resmi menyusul dari pemilik. Setelah membayar sebesar Rp{cartTotal.toLocaleString("id-ID")}, tekan Konfirmasi pesanan — admin akan memeriksa pembayaranmu.</span>
+                      </div>
+                    ) : (
+                      <p className="compact-note">Siapkan uang tunai Rp{cartTotal.toLocaleString("id-ID")}, dibayar saat pesananmu diterima di bilik.</p>
+                    )}
+                  </div>
                   {orderError && <p className="booking-error" role="alert">{orderError}</p>}
                   <button className="button button-primary submit-button" type="submit" disabled={orderPending || cartCount === 0}>
-                    {orderPending ? "Mengirim pesanan…" : "Kirim pesanan"} {!orderPending && <Icon name="arrow" />}
+                    {orderPending ? "Mengirim pesanan…" : "Konfirmasi pesanan"} {!orderPending && <Icon name="arrow" />}
                   </button>
                 </form>
               </>
@@ -1390,7 +1407,7 @@ export default function App() {
                   <br />
                   Status: <strong>{{ menunggu: "Menunggu", disiapkan: "Disiapkan", diantar: "Diantar ke bilik", selesai: "Selesai", dibatalkan: "Dibatalkan" }[orderStatus] ?? orderStatus}</strong>
                 </p>
-                <p className="success-note">Pesananmu kami antar ke bilik. Bayar sekalian dengan tagihan bilik di akhir.</p>
+                <p className="success-note">{paymentMethod === "qris" ? "Pembayaran QRIS-mu menunggu konfirmasi admin. Pesananmu kami antar ke bilik." : "Pesananmu kami antar ke bilik. Siapkan uang tunai, dibayar saat pesanan diterima."}</p>
                 <button className="button button-primary submit-button" onClick={() => { setOrderOpen(false); setOrderCode(""); setCart({}); }}>
                   Selesai
                 </button>

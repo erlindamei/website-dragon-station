@@ -239,6 +239,7 @@ export async function createFoodOrder(input: {
   phone: string
   items: { id: string; qty: number }[]
   note?: string
+  paymentMethod?: 'qris' | 'cash'
 }): Promise<FoodOrderResult> {
   const room = getRoom(typeof input.room === 'string' ? input.room : '')
   if (!room) return { success: false, message: 'Pilih bilikmu dulu ya.' }
@@ -253,6 +254,7 @@ export async function createFoodOrder(input: {
       p_phone: typeof input.phone === 'string' ? input.phone : '',
       p_items: input.items,
       p_note: typeof input.note === 'string' ? input.note : null,
+      p_payment_method: input.paymentMethod === 'qris' ? 'qris' : 'cash',
     },
   )
   if (!result.ok) {
