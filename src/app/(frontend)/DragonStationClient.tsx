@@ -1481,7 +1481,7 @@ export default function App() {
                           const noKaraoke = false;
                           return (
                             <button type="button" key={room.id} disabled={occupied || noKaraoke} className={selectedRoom === room.id && !occupied ? "selected" : ""} onClick={() => { setSelectedRoom(room.id); if (room.id !== "deluxe-ps3-1" && service.includes("Karaoke")) setService("PlayStation"); setBookingError(""); }}>
-                              {room.label}{room.id === "deluxe-ps3-1" ? " · Karaoke" : ""} <small>{noKaraoke ? "tanpa karaoke" : occupied ? "terisi di jam ini" : "kosong"}</small>
+                              {room.label} <small>{noKaraoke ? "tanpa karaoke" : occupied ? "terisi di jam ini" : "kosong"}</small>
                             </button>
                           );
                         })}
