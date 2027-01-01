@@ -5488,3 +5488,10 @@ a.contact-ref-item:hover { color: #fff; }
 /* Nama bilik di jadwal sedikit lebih besar */
 .schedule-room strong { font-size: 15.5px; }
 .schedule-room strong { font-size: 14px; }
+
+/* Isian form sama besar dengan nama kelas di 01 */
+.compact-booking .text-input,
+.compact-schedule .text-input,
+.compact-schedule .compact-select,
+.form-section .text-input { font-size: 16px; }
+.booking-summary strong { font-size: 16px; }
