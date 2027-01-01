@@ -5465,3 +5465,6 @@ a.contact-ref-item:hover { color: #fff; }
   .hero-reel-play { width: 64px; height: 64px; }
   .hero-reel-label { font-size: inherit; bottom: 26px; }
 }
+
+/* Ukuran judul Fasilitas sama dengan judul section lain */
+.facility-title-small { font-size: clamp(38px, 4.2vw, 62px) !important; }
