@@ -1341,7 +1341,7 @@ export default function App() {
               <li>✓ Pastikan <strong>tanggal dan unit</strong> telah sesuai.</li>
               <li>✓ Masukkan <strong>nomor WhatsApp aktif</strong>. Admin akan mengirim chat verifikasi via WA.</li>
               <li>✓ Pesanan berstatus <strong>Menunggu Verifikasi</strong> hingga chat WhatsApp dari admin kamu terima.</li>
-              <li>✓ <strong>Pembayaran:</strong> Bayar di tempat (Pay on Arrival), tanpa DP.</li>
+              <li><strong>Pembayaran:</strong> Bayar di tempat (Pay on Arrival), tanpa DP.</li>
             </ul>
             <button className="button button-primary submit-button" onClick={() => { setBookingInfoOpen(false); setBookingOpen(true); setSubmitted(false); setBookingError(""); setMobileOpen(false); }}>
               SAYA MENGERTI
