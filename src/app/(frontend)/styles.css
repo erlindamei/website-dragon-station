@@ -5518,3 +5518,5 @@ a.contact-ref-item:hover { color: #fff; }
 .booking-summary strong { font-size: 26px; }
 .schedule-scroll { min-width: 2600px; }
 @media (max-width: 760px) { .schedule-scroll { min-width: 2200px; } }
+footer .contact-follow { margin-top: 18px; }
+footer .contact-socials { justify-content: flex-start; }

@@ -1229,18 +1229,6 @@ export default function App() {
                   <span>Open 24 Hours<br />Setiap hari, tanpa libur</span>
                 </div>
               </div>
-              <p className="contact-follow">Follow Us</p>
-              <div className="contact-socials">
-                <a href="https://www.instagram.com/dragon_station66" target="_blank" rel="noreferrer" aria-label="Instagram Dragon Station @dragon_station66">
-                  <Icon name="instagram" size={18} />
-                </a>
-                <a href="https://wa.me/6282231119965?text=Halo%20Dragon%20Station%2C%20saya%20ingin%20bertanya%20tentang%20reservasi." target="_blank" rel="noreferrer" aria-label="WhatsApp Admin Dragon Station">
-                  <Icon name="users" size={18} />
-                </a>
-                <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer" aria-label="Lokasi Dragon Station di Google Maps">
-                  <Icon name="pin" size={18} />
-                </a>
-              </div>
             </div>
             <div className="contact-map">
               <iframe
@@ -1300,6 +1288,18 @@ export default function App() {
             <a href="#availability">Ketersediaan live</a>
             <a href="#pricing">Daftar harga</a>
             <a href="#contact" className="inline-flex min-h-11 items-center text-sm! text-(--muted)! focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--cyan)">Lokasi &amp; Kontak</a>
+              <p className="contact-follow">Follow Us</p>
+              <div className="contact-socials">
+                <a href="https://www.instagram.com/dragon_station66" target="_blank" rel="noreferrer" aria-label="Instagram Dragon Station @dragon_station66">
+                  <Icon name="instagram" size={18} />
+                </a>
+                <a href="https://wa.me/6282231119965?text=Halo%20Dragon%20Station%2C%20saya%20ingin%20bertanya%20tentang%20reservasi." target="_blank" rel="noreferrer" aria-label="WhatsApp Admin Dragon Station">
+                  <Icon name="users" size={18} />
+                </a>
+                <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noreferrer" aria-label="Lokasi Dragon Station di Google Maps">
+                  <Icon name="pin" size={18} />
+                </a>
+              </div>
           </div>
           <div>
             <h4>Informasi</h4>
