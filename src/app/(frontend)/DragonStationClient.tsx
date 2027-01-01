@@ -719,12 +719,12 @@ export default function App() {
             Kontak
           </a>
           <button className="button button-primary nav-mobile-cta" onClick={() => openBooking()}>
-            Reservasi
+            Booking
           </button>
         </nav>
         <div className="nav-actions">
           <button className="button button-primary nav-cta gap-y-[9px]! gap-x-[20px]!" onClick={() => openBooking()}>
-            <Icon name="calendar" size={17} /> Reservasi
+            <Icon name="calendar" size={17} /> Booking
           </button>
           <button
             type="button"
@@ -776,7 +776,7 @@ export default function App() {
             </p>
             <div className="hero-actions">
               <button className="button button-primary button-large" onClick={() => openBooking()}>
-                PESAN RUANGANMU <Icon name="arrow" size={19} />
+                BOOKING <Icon name="arrow" size={19} />
               </button>
               <a className="button button-ghost button-large" href="#rooms">
                 JELAJAHI ARENA
