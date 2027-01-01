@@ -395,6 +395,7 @@ const toDateInput = (value: Date) => {
 };
 
 const today = toDateInput(new Date());
+const maxBookingDate = toDateInput(new Date(Date.now() + 7 * 24 * 60 * 60 * 1000));
 
 const formatTime = (value: string) =>
   new Date(value).toLocaleTimeString("id-ID", {
@@ -1526,7 +1527,7 @@ export default function App() {
                     <div className="compact-schedule">
                       <label>
                         <span className="form-label">04 · Tanggal</span>
-                        <input className="text-input" type="date" min={today} value={bookingDate} onChange={(e) => setBookingDate(e.target.value)} required />
+                        <input className="text-input" type="date" min={today} max={maxBookingDate} value={bookingDate} onChange={(e) => setBookingDate(e.target.value)} required />
                       </label>
                       <label>
                         <span className="form-label">Jam mulai</span>

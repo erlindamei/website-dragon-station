@@ -153,6 +153,9 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingA
   }
 
   const start = new Date(`${input.date}T${input.time}:00+07:00`)
+  if (start.getTime() > Date.now() + 7 * 24 * 60 * 60 * 1000) {
+    return { success: false, field: 'schedule', message: 'Reservasi hanya bisa untuk 7 hari ke depan.' }
+  }
   if (Number.isNaN(start.getTime())) {
     return { success: false, field: 'schedule', message: 'Tanggal atau jam mulai tidak valid.' }
   }
