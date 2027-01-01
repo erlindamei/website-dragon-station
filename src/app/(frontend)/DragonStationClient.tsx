@@ -1131,7 +1131,7 @@ export default function App() {
                   >
                     <span className="price-acc-name">{tier.name}</span>
                     <span className="price-acc-from">
-                      mulai Rp{cheapest.toLocaleString("id-ID")}/jam
+                      mulai {cheapest / 1000}K/jam
                     </span>
                     <span className="price-acc-chevron">
                       <Icon name="chevron" size={18} />
@@ -1144,7 +1144,7 @@ export default function App() {
                         .map((item) => (
                           <button key={item.id} onClick={() => openBooking(item.id)}>
                             <span>{item.tier === "Suite" ? "PS5, Netflix, Karaoke" : item.console.replace("PlayStation ", "PS")}</span>
-                            <strong>Rp{item.price.toLocaleString("id-ID")}/jam</strong>
+                            <strong>{item.price / 1000}K/jam</strong>
                             <small>{item.tier === "Deluxe" ? "4 ruang · ketuk untuk booking" : `${item.units} unit · ketuk untuk booking`}</small>
                           </button>
                         ))}
