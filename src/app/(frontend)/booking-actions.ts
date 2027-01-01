@@ -194,3 +194,85 @@ export async function createBooking(input: CreateBookingInput): Promise<BookingA
     status: row.status,
   }
 }
+
+// --- Order makanan & minuman ---
+export type MenuItem = {
+  id: string
+  name: string
+  category: string
+  price: number
+  isAvailable: boolean
+}
+
+export async function getMenuItems(): Promise<MenuItem[]> {
+  const config = supabaseConfig()
+  if (!config) return []
+  try {
+    const response = await fetch(
+      `${config.url}/rest/v1/menu_items?select=id,name,category,price,is_available&order=sort_order.asc`,
+      {
+        headers: { apikey: config.key, Authorization: `Bearer ${config.key}` },
+        cache: 'no-store',
+      },
+    )
+    if (!response.ok) return []
+    const rows = (await response.json()) as Array<Record<string, unknown>>
+    return rows.map((row) => ({
+      id: String(row.id),
+      name: String(row.name),
+      category: String(row.category),
+      price: Number(row.price),
+      isAvailable: Boolean(row.is_available),
+    }))
+  } catch {
+    return []
+  }
+}
+
+export type FoodOrderResult =
+  | { success: true; code: string; total: number; status: string }
+  | { success: false; message: string }
+
+export async function createFoodOrder(input: {
+  room: string
+  customerName: string
+  phone: string
+  items: { id: string; qty: number }[]
+  note?: string
+}): Promise<FoodOrderResult> {
+  const room = getRoom(typeof input.room === 'string' ? input.room : '')
+  if (!room) return { success: false, message: 'Pilih bilikmu dulu ya.' }
+  if (!Array.isArray(input.items) || input.items.length === 0) {
+    return { success: false, message: 'Pilih minimal satu menu.' }
+  }
+  const result = await callRpc<{ id: string; code: string; total: number; status: string }[]>(
+    'create_food_order',
+    {
+      p_room_id: room.id,
+      p_customer_name: typeof input.customerName === 'string' ? input.customerName.trim() : '',
+      p_phone: typeof input.phone === 'string' ? input.phone : '',
+      p_items: input.items,
+      p_note: typeof input.note === 'string' ? input.note : null,
+    },
+  )
+  if (!result.ok) {
+    return {
+      success: false,
+      message: /function|schema cache/i.test(result.message)
+        ? 'Fitur order belum aktif di database. Silakan pesan lewat WhatsApp Admin dulu ya.'
+        : result.message,
+    }
+  }
+  const row = Array.isArray(result.data) ? result.data[0] : undefined
+  if (!row) return { success: false, message: 'Pesanan belum dapat disimpan. Coba lagi ya.' }
+  return { success: true, code: String(row.code), total: Number(row.total), status: String(row.status) }
+}
+
+export async function getFoodOrderStatus(code: string): Promise<string | null> {
+  const result = await callRpc<{ code: string; status: string; total: number }[]>(
+    'get_food_order_status',
+    { p_code: code },
+  )
+  if (!result.ok || !Array.isArray(result.data) || !result.data[0]) return null
+  return String(result.data[0].status)
+}

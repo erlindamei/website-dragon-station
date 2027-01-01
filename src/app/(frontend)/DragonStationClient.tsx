@@ -4,7 +4,11 @@ import React, { FormEvent, useCallback, useEffect, useMemo, useState } from "rea
 import Image from "next/image";
 import {
   createBooking,
+  createFoodOrder,
   getAvailability,
+  getFoodOrderStatus,
+  getMenuItems,
+  type MenuItem,
   type PublicBooking,
 } from "./booking-actions";
 import { roomOptions, roomsForPackage, type TierName } from "@/lib/booking-config";
@@ -423,6 +427,19 @@ export default function App() {
   const [submitted, setSubmitted] = useState(false);
   const [bookingCode, setBookingCode] = useState("");
   const [bookingStatus, setBookingStatus] = useState("");
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  const [orderOpen, setOrderOpen] = useState(false);
+  const [cart, setCart] = useState<Record<string, number>>({});
+  const [orderRoom, setOrderRoom] = useState<string>(roomOptions[0].id);
+  const [orderName, setOrderName] = useState("");
+  const [orderPhone, setOrderPhone] = useState("");
+  const [orderNote, setOrderNote] = useState("");
+  const [orderPending, setOrderPending] = useState(false);
+  const [orderError, setOrderError] = useState("");
+  const [orderCode, setOrderCode] = useState("");
+  const [orderStatus, setOrderStatus] = useState("");
+  const cartTotal = menuItems.reduce((sum, item) => sum + item.price * (cart[item.id] ?? 0), 0);
+  const cartCount = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
   const [selectedRoom, setSelectedRoom] = useState("deluxe-ps4-1");
   const [service, setService] = useState("PlayStation");
   const [activeTier, setActiveTier] = useState<TierName>("Deluxe");
@@ -484,6 +501,43 @@ export default function App() {
       }),
     [],
   );
+
+  useEffect(() => {
+    void getMenuItems().then(setMenuItems);
+  }, []);
+
+  useEffect(() => {
+    if (!orderCode) return;
+    const load = async () => {
+      const status = await getFoodOrderStatus(orderCode);
+      if (status) setOrderStatus(status);
+    };
+    void load();
+    const interval = window.setInterval(() => void load(), 10000);
+    return () => window.clearInterval(interval);
+  }, [orderCode]);
+
+  const submitFoodOrder = async (event: FormEvent) => {
+    event.preventDefault();
+    setOrderError("");
+    setOrderPending(true);
+    const result = await createFoodOrder({
+      room: orderRoom,
+      customerName: orderName,
+      phone: orderPhone,
+      items: Object.entries(cart)
+        .filter(([, qty]) => qty > 0)
+        .map(([id, qty]) => ({ id, qty })),
+      note: orderNote,
+    });
+    setOrderPending(false);
+    if (!result.success) {
+      setOrderError(result.message);
+      return;
+    }
+    setOrderCode(result.code);
+    setOrderStatus(result.status);
+  };
 
   const refreshAvailability = useCallback(async () => {
     setAvailabilityLoading(true);
@@ -653,6 +707,9 @@ export default function App() {
           </a>
           <a href="#pricing" onClick={() => setMobileOpen(false)}>
             Harga
+          </a>
+          <a href="#menu" onClick={() => setMobileOpen(false)}>
+            Menu
           </a>
           <a href="#contact" onClick={() => setMobileOpen(false)}>
             Kontak
@@ -1112,6 +1169,46 @@ export default function App() {
             })}
           </div>
         </section>
+        <section className="section menu-section" id="menu">
+          <div className="section-heading centered">
+            <span className="section-kicker">Food &amp; Drinks</span>
+            <h2>
+              Pesan Makanan &amp; <em>Minuman.</em>
+            </h2>
+            <p className="menu-intro">
+              Lagi asyik main dan lapar? Pesan langsung dari bilikmu, kami antar ke ruangan.
+              Bayar sekalian dengan tagihan bilik di akhir.
+            </p>
+          </div>
+          {menuItems.length === 0 ? (
+            <p className="menu-empty">Menu sedang disiapkan. Silakan tanya admin lewat WhatsApp ya.</p>
+          ) : (
+            <div className="menu-grid">
+              {menuItems.map((item) => (
+                <article className="menu-card" key={item.id}>
+                  <span className="menu-category">{item.category}</span>
+                  <strong>{item.name}</strong>
+                  <span className="menu-price">Rp{item.price.toLocaleString("id-ID")}</span>
+                  {item.isAvailable ? (
+                    <div className="menu-qty">
+                      <button type="button" aria-label={`Kurangi ${item.name}`} onClick={() => setCart((c) => ({ ...c, [item.id]: Math.max(0, (c[item.id] ?? 0) - 1) }))}>−</button>
+                      <span>{cart[item.id] ?? 0}</span>
+                      <button type="button" aria-label={`Tambah ${item.name}`} onClick={() => setCart((c) => ({ ...c, [item.id]: Math.min(20, (c[item.id] ?? 0) + 1) }))}>+</button>
+                    </div>
+                  ) : (
+                    <span className="menu-soldout">Habis</span>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+          <div className="menu-cta">
+            <button className="button button-primary button-large" disabled={cartCount === 0} onClick={() => { setOrderOpen(true); setOrderError(""); }}>
+              Pesan Sekarang{cartCount > 0 ? ` · ${cartCount} item · Rp${cartTotal.toLocaleString("id-ID")}` : ""}
+            </button>
+          </div>
+        </section>
+
         <section className="section scroll-mt-20 contact-compact" id="contact" aria-labelledby="contact-title">
           <div className="contact-ref">
             <div className="contact-ref-left">
@@ -1229,6 +1326,79 @@ export default function App() {
           <span>Play. Chill. Repeat.</span>
         </div>
       </footer>
+
+      {orderOpen && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && setOrderOpen(false)}>
+          <div className="booking-modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
+            <button className="modal-close" onClick={() => setOrderOpen(false)} aria-label="Tutup pesanan">
+              <Icon name="x" />
+            </button>
+            {!orderCode ? (
+              <>
+                <div className="modal-heading">
+                  <span className="modal-icon"><Icon name="utensils" /></span>
+                  <div>
+                    <span>Order makanan &amp; minuman</span>
+                    <h2 id="order-title">Diantar ke bilikmu.</h2>
+                    <p>Bayar sekalian dengan tagihan bilik di akhir.</p>
+                  </div>
+                </div>
+                <form onSubmit={submitFoodOrder}>
+                  <div className="form-section compact-booking">
+                    <div className="order-summary">
+                      {menuItems.filter((item) => (cart[item.id] ?? 0) > 0).map((item) => (
+                        <p key={item.id}><span>{item.name} × {cart[item.id]}</span><strong>Rp{(item.price * cart[item.id]).toLocaleString("id-ID")}</strong></p>
+                      ))}
+                      <p className="order-total"><span>Total</span><strong>Rp{cartTotal.toLocaleString("id-ID")}</strong></p>
+                    </div>
+                    <label>
+                      <span className="form-label">Bilikmu</span>
+                      <select className="compact-select tier-select" value={orderRoom} onChange={(e) => setOrderRoom(e.target.value)} aria-label="Bilik">
+                        {roomOptions.map((room) => (
+                          <option value={room.id} key={room.id}>{room.label}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <div className="form-grid">
+                      <label>
+                        <span className="form-label">Nama pemesan</span>
+                        <input className="text-input" placeholder="Nama lengkap" value={orderName} onChange={(e) => setOrderName(e.target.value)} required />
+                      </label>
+                      <label>
+                        <span className="form-label">Nomor WhatsApp</span>
+                        <input className="text-input" placeholder="08xx xxxx xxxx" value={orderPhone} onChange={(e) => setOrderPhone(e.target.value)} required />
+                      </label>
+                    </div>
+                    <label>
+                      <span className="form-label">Catatan (boleh kosong)</span>
+                      <input className="text-input" placeholder="Mis. tidak pedas, es sedikit" value={orderNote} onChange={(e) => setOrderNote(e.target.value)} />
+                    </label>
+                  </div>
+                  {orderError && <p className="booking-error" role="alert">{orderError}</p>}
+                  <button className="button button-primary submit-button" type="submit" disabled={orderPending || cartCount === 0}>
+                    {orderPending ? "Mengirim pesanan…" : "Kirim pesanan"} {!orderPending && <Icon name="arrow" />}
+                  </button>
+                </form>
+              </>
+            ) : (
+              <div className="success-state success-simple">
+                <span className="success-icon"><Icon name="check" size={30} /></span>
+                <h2>Pesanan diterima</h2>
+                <p className="success-code">{orderCode}</p>
+                <p className="success-summary">
+                  {roomOptions.find((room) => room.id === orderRoom)?.label} · <strong>Rp{cartTotal.toLocaleString("id-ID")}</strong>
+                  <br />
+                  Status: <strong>{{ menunggu: "Menunggu", disiapkan: "Disiapkan", diantar: "Diantar ke bilik", selesai: "Selesai", dibatalkan: "Dibatalkan" }[orderStatus] ?? orderStatus}</strong>
+                </p>
+                <p className="success-note">Pesananmu kami antar ke bilik. Bayar sekalian dengan tagihan bilik di akhir.</p>
+                <button className="button button-primary submit-button" onClick={() => { setOrderOpen(false); setOrderCode(""); setCart({}); }}>
+                  Selesai
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {bookingOpen && (
         <div

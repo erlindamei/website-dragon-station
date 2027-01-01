@@ -51,10 +51,12 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false)
   const [filter, setFilter] = useState<"aktif" | "semua">("aktif")
   const [showPassword, setShowPassword] = useState(false)
-  const [menu, setMenu] = useState<"operasional" | "prediksi" | "promo">("operasional")
+  const [menu, setMenu] = useState<"operasional" | "prediksi" | "promo" | "order">("operasional")
   const [walkInOpen, setWalkInOpen] = useState(false)
   const [waOpen, setWaOpen] = useState(false)
   const [waLogs, setWaLogs] = useState<any[]>([])
+  const [orders, setOrders] = useState<any[]>([])
+  const [menuItems, setMenuItems] = useState<any[]>([])
   const [promoTab, setPromoTab] = useState<"menunggu" | "aktif" | "riwayat">("menunggu")
   const [promoDecision, setPromoDecision] = useState<Record<string, string>>({})
   const [period, setPeriod] = useState<"hari" | "semua">("hari")
@@ -171,6 +173,40 @@ export default function AdminPage() {
   const occupancy = Math.min(100, Math.round((periodRows.reduce((a, r) => a + r.duration_hours, 0) / (13 * 24)) * 1000) / 10)
   const wiPackage = packageOptions.find((item) => item.id === roomOptions.find((r) => r.id === wiRoom)?.packageId)
   const wiTotal = (wiPackage?.price ?? 0) * wiDuration
+
+  async function loadOrders() {
+    if (!token) return
+    const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}` }
+    const [ordersRes, menuRes] = await Promise.all([
+      fetch(`${SUPABASE_URL}/rest/v1/food_orders?select=*&order=created_at.desc&limit=100`, { headers }),
+      fetch(`${SUPABASE_URL}/rest/v1/menu_items?select=*&order=sort_order.asc`, { headers }),
+    ])
+    if (ordersRes.ok) setOrders(await ordersRes.json())
+    else setError("Gagal memuat pesanan. Pastikan SQL order-makanan-minuman.sql sudah dijalankan dan akunmu berhak admin.")
+    if (menuRes.ok) setMenuItems(await menuRes.json())
+  }
+
+  async function setOrderStatus(id: string, status: string) {
+    if (!token) return
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/food_orders?id=eq.${id}`, {
+      method: "PATCH",
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ status, updated_at: new Date().toISOString() }),
+    })
+    if (!res.ok) { setError(`Gagal mengubah status pesanan (${res.status}).`); return }
+    loadOrders()
+  }
+
+  async function toggleMenuItem(item: any) {
+    if (!token) return
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/menu_items?id=eq.${item.id}`, {
+      method: "PATCH",
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${token}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ is_available: !item.is_available }),
+    })
+    if (!res.ok) { setError(`Gagal mengubah menu (${res.status}).`); return }
+    loadOrders()
+  }
 
   async function loadWaLogs() {
     if (!token) return
@@ -317,6 +353,7 @@ export default function AdminPage() {
           <button className={menu === "operasional" ? "active" : ""} onClick={() => setMenu("operasional")}>1. Operasional &amp; Walk-in</button>
           <button className={menu === "prediksi" ? "active" : ""} onClick={() => setMenu("prediksi")}>2. Prediksi Okupansi</button>
           <button className={menu === "promo" ? "active" : ""} onClick={() => setMenu("promo")}>3. Rekomendasi Promo</button>
+          <button className={menu === "order" ? "active" : ""} onClick={() => { setMenu("order"); loadOrders() }}>4. Pesanan Makanan &amp; Minuman</button>
         </nav>
         <button className="admin-logout" onClick={() => { sessionStorage.removeItem("ds-admin-token"); setToken(null) }}>
           Keluar / Logout
@@ -441,6 +478,47 @@ export default function AdminPage() {
               )}
             </div>
             <p className="admin-muted">Promo yang disetujui belum otomatis tampil di halaman pelanggan — keputusan di sini masih tersimpan selama sesi admin ini.</p>
+          </>
+        )}
+        {menu === "order" && (
+          <>
+            <div className="admin-head">
+              <h1>4. Pesanan Makanan &amp; Minuman</h1>
+              <button style={btn} onClick={loadOrders}>Muat ulang</button>
+            </div>
+            {orders.length === 0 && <p className="admin-muted">Belum ada pesanan makanan/minuman.</p>}
+            <div className="admin-list">
+              {orders.map((o) => (
+                <article key={o.id}>
+                  <div>
+                    <strong>{roomOptions.find((x) => x.id === o.room_id)?.label ?? o.room_id} · {o.customer_name}</strong>
+                    <span>{(o.items as any[]).map((i) => `${i.name} × ${i.qty}`).join(", ")}{o.note ? ` · Catatan: ${o.note}` : ""}</span>
+                    <small>{o.code} · {fmt(o.created_at)} WIB · Rp{Number(o.total).toLocaleString("id-ID")} · {{ menunggu: "Menunggu", disiapkan: "Disiapkan", diantar: "Diantar", selesai: "Selesai", dibatalkan: "Dibatalkan" }[o.status as string] ?? o.status}</small>
+                  </div>
+                  <div className="admin-actions">
+                    {o.status === "menunggu" && <button style={btn} onClick={() => setOrderStatus(o.id, "disiapkan")}>Terima &amp; Siapkan</button>}
+                    {o.status === "disiapkan" && <button style={btn} onClick={() => setOrderStatus(o.id, "diantar")}>Antar ke Bilik</button>}
+                    {o.status === "diantar" && <button style={btn} onClick={() => setOrderStatus(o.id, "selesai")}>Selesai</button>}
+                    {["menunggu", "disiapkan"].includes(o.status) && <button style={btn} onClick={() => setOrderStatus(o.id, "dibatalkan")}>Batalkan</button>}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="admin-head"><h2>Kelola Menu</h2></div>
+            <div className="admin-list">
+              {menuItems.map((item) => (
+                <article key={item.id}>
+                  <div>
+                    <strong>{item.name}</strong>
+                    <span>{item.category} · Rp{Number(item.price).toLocaleString("id-ID")} · {item.is_available ? "Tersedia" : "Habis"}</span>
+                  </div>
+                  <div className="admin-actions">
+                    <button style={btn} onClick={() => toggleMenuItem(item)}>{item.is_available ? "Tandai Habis" : "Tandai Tersedia"}</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="admin-muted">Total pesanan dibayar customer sekalian dengan tagihan bilik di akhir.</p>
           </>
         )}
       </section>
