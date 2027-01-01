@@ -5495,3 +5495,8 @@ a.contact-ref-item:hover { color: #fff; }
 .compact-schedule .compact-select,
 .form-section .text-input { font-size: 16px; }
 .booking-summary strong { font-size: 16px; }
+
+/* Placeholder kecil seperti semula, isian customer besar */
+.text-input::placeholder { font-size: 11px; }
+.compact-schedule .compact-select.is-placeholder { font-size: 11px; }
+.booking-summary > div > span { font-size: 18px; font-weight: 700; }
