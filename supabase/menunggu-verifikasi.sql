@@ -20,8 +20,7 @@ returns table (room_id text, package_id text, starts_at timestamptz, ends_at tim
 language sql security definer set search_path = public as $$
   select r.room_id, r.package_id, r.starts_at, r.ends_at, r.status
   from public.reservations r
-  where (r.status in ('terkonfirmasi', 'checked_in')
-         or (r.status = 'menunggu_verifikasi' and r.created_at > now() - interval '30 seconds'))
+  where r.status in ('menunggu_verifikasi', 'terkonfirmasi', 'checked_in')
     and r.starts_at < ((p_date + 1)::timestamp at time zone 'Asia/Jakarta')
     and r.ends_at > (p_date::timestamp at time zone 'Asia/Jakarta')
   order by r.starts_at;
@@ -97,8 +96,6 @@ begin
     raise exception 'Karaoke hanya tersedia di Ruang Deluxe 1.';
   end if;
 
-  update public.reservations set status = 'gagal_verifikasi'
-    where status = 'menunggu_verifikasi' and created_at <= now() - interval '30 seconds';
   select coalesce((select value::integer from public.settings where key = 'max_advance_days'), 7)
     into v_max_advance;
 

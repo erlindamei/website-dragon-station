@@ -1078,10 +1078,10 @@ export default function App() {
                               width: `${Math.min(Math.max((durationMinute / 1440) * 100, 3.5), 100 - (startMinute / 1440) * 100)}%`,
                             }}
                             onClick={() => selectRoomFromSchedule(room.id, room.packageId)}
-                            title={`Terisi ${formatTime(booking.startAt)}–${formatTime(booking.endAt)}`}
+                            title={`${booking.status === "menunggu_verifikasi" ? "Pending" : "Terisi"} ${formatTime(booking.startAt)}–${formatTime(booking.endAt)}`}
                             key={booking.id}
                           >
-                            <strong>Terisi</strong>
+                            <strong>{booking.status === "menunggu_verifikasi" ? "Pending" : "Terisi"}</strong>
                             <span>
                               {formatTime(booking.startAt)}–{formatTime(booking.endAt)}
                             </span>
@@ -1103,7 +1103,10 @@ export default function App() {
               <i className="available" /> Tersedia
             </span>
             <span>
-              <i className="occupied" /> Terisi / ditahan
+              <i className="pending" /> Pending
+            </span>
+            <span>
+              <i className="occupied" /> Terisi
             </span>
             <button type="button" onClick={() => openBooking()}>
               Pilih jadwal <Icon name="arrow" size={17} />

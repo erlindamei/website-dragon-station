@@ -5398,3 +5398,14 @@ a.contact-ref-item:hover { color: #fff; }
 .booking-info-list li:last-child { display: flex; flex-direction: column; gap: 4px; }
 .booking-info-list li:last-child span { color: var(--muted); }
 .booking-info-list a { color: var(--cyan); }
+
+/* Tiga tanda ketersediaan: Tersedia, Pending, Terisi */
+.schedule-block.menunggu_verifikasi {
+  background: linear-gradient(115deg, #b45309, #f59e0b 55%, #facc15);
+  background-size: 180% 100%;
+  background-position: 0% 50%;
+  border-color: #fbbf24;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+}
+.availability-legend i.pending { background: linear-gradient(115deg, #b45309, #f59e0b 55%, #facc15); }
+.availability-legend i.occupied { background: linear-gradient(115deg, #8f18d8, #c027f2 48%, #0fb9c9); }
