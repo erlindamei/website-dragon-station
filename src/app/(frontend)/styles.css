@@ -5468,3 +5468,12 @@ a.contact-ref-item:hover { color: #fff; }
 
 /* Ukuran judul Fasilitas sama dengan judul section lain */
 .facility-title-small { font-size: clamp(38px, 4.2vw, 62px) !important; }
+
+/* HP: kotak statistik dan marquee berjalan lebih besar */
+@media (max-width: 760px) {
+  .hero-stats { height: 104px; padding: 0 8px; }
+  .hero-stats strong { font-size: 24px; }
+  .hero-stats span { font-size: 9px; }
+  .marquee { padding: 16px 0; }
+  .marquee-track { font-size: 15px; gap: 34px; }
+}
