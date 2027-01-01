@@ -423,7 +423,7 @@ export default function App() {
   const [date, setDate] = useState(today);
   const [time, setTime] = useState("19:00");
   const [bookingDate, setBookingDate] = useState(today);
-  const [bookingTime, setBookingTime] = useState("19:00");
+  const [bookingTime, setBookingTime] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
