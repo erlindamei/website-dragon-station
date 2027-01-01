@@ -5415,3 +5415,6 @@ a.contact-ref-item:hover { color: #fff; }
 
 /* Kotak tombol Reservasi tetap ukuran semula, hanya tulisan yang besar */
 .nav-cta { padding: 9px 20px !important; line-height: 1.15; }
+
+/* Tombol Reservasi: kotak lebih pendek, tulisan sedikit lebih kecil */
+.nav-cta { font-size: 15.5px; padding: 9px 14px !important; }
