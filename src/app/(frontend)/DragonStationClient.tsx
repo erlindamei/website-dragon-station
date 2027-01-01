@@ -1342,10 +1342,6 @@ export default function App() {
               <li>✓ Masukkan <strong>nomor WhatsApp aktif</strong>. Admin akan mengirim chat verifikasi via WA.</li>
               <li>✓ Pesanan berstatus <strong>Menunggu Verifikasi</strong> hingga chat WhatsApp dari admin kamu terima.</li>
               <li>💳 <strong>Pembayaran:</strong> Bayar di tempat (Pay on Arrival), tanpa DP.</li>
-              <li>
-                <strong>Bantuan operasional:</strong>
-                <span>Butuh bantuan? Hubungi <a href="https://wa.me/6282231119965?text=Halo%20Dragon%20Station%2C%20saya%20butuh%20bantuan%20reservasi." target="_blank" rel="noreferrer">WhatsApp Admin</a> — admin juga akan menghubungimu melalui WhatsApp.</span>
-              </li>
             </ul>
             <button className="button button-primary submit-button" onClick={() => { setBookingInfoOpen(false); setBookingOpen(true); setSubmitted(false); setBookingError(""); setMobileOpen(false); }}>
               SAYA MENGERTI
