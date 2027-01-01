@@ -5484,3 +5484,6 @@ a.contact-ref-item:hover { color: #fff; }
   .hero-stats strong { font-size: 21px; }
   .hero-stats span { font-size: 8.5px; }
 }
+
+/* Nama bilik di jadwal sedikit lebih besar */
+.schedule-room strong { font-size: 15.5px; }

@@ -1047,7 +1047,7 @@ export default function App() {
                       type="button"
                       onClick={() => selectRoomFromSchedule(room.id, room.packageId)}
                     >
-                      <strong>{room.label}</strong>
+                      <strong>{room.label.replace("Ruang ", "")}</strong>
                       <span>{roomBookings.length ? `${roomBookings.length} jadwal terisi` : "Kosong seharian"}</span>
                     </button>
                     <div className="schedule-track">
