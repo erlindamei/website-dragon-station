@@ -5510,3 +5510,4 @@ a.contact-ref-item:hover { color: #fff; }
 .time-picker-column button:hover { background: rgba(255,255,255,.08); }
 .time-picker-column button.active { background: #8ec5ff; color: #111; font-weight: 700; }
 .booking-summary strong { font-size: 18px; }
+.schedule-axis > div span { font-size: 10px; }

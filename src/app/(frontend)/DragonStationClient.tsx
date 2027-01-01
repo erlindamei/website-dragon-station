@@ -1038,9 +1038,9 @@ export default function App() {
               <div className="schedule-axis">
                 <span className="schedule-corner">Bilik</span>
                 <div>
-                  {Array.from({ length: 9 }, (_, index) => index * 3).map((hour) => (
+                  {Array.from({ length: 25 }, (_, index) => index).map((hour) => (
                     <span style={{ left: `${(hour / 24) * 100}%` }} key={hour}>
-                      {String(hour).padStart(2, "0")}:00
+                      {String(hour).padStart(2, "0")}.00
                     </span>
                   ))}
                 </div>
