@@ -1176,7 +1176,7 @@ export default function App() {
             </p>
           </div>
           {menuItems.length === 0 ? (
-            <p className="menu-empty">Menu sedang disiapkan. Silakan tanya admin lewat WhatsApp ya.</p>
+            <p className="menu-empty">Menu sedang disiapkan</p>
           ) : (
             <div className="menu-grid">
               {menuItems.map((item) => (
