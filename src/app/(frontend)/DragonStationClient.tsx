@@ -1170,13 +1170,9 @@ export default function App() {
             <h2>
               Pesan Makanan &amp; <em>Minuman.</em>
             </h2>
-            <p className="menu-intro">
-              Lagi asyik main dan lapar? Pesan langsung dari bilikmu, kami antar ke ruangan.
-              Bayar lewat QRIS atau cash saat pesanan diterima.
-            </p>
           </div>
           {menuItems.length === 0 ? (
-            <p className="menu-empty">Menu sedang disiapkan</p>
+            <p className="menu-empty">Menu sedang disiapkan, silakan langsung ke kasir untuk pembelian.</p>
           ) : (
             <div className="menu-grid">
               {menuItems.map((item) => (
