@@ -1520,7 +1520,7 @@ export default function App() {
                       </label>
                       <label>
                         <span className="form-label">Jam mulai</span>
-                        <input className="text-input" type="time" value={bookingTime} onChange={(e) => setBookingTime(e.target.value)} required />
+                        <input className="text-input" type="time" step={900} value={bookingTime} onChange={(e) => setBookingTime(e.target.value)} required />
                       </label>
                       <label>
                         <span className="form-label">Durasi</span>
